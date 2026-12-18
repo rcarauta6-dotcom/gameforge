@@ -1,0 +1,1133 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-12-17T23:55:32-03:00",
+  "projectName": "GameForge",
+  "nodes": [
+    {
+      "id": "src/gameforge/__init__.py",
+      "shortName": "__init__.py",
+      "folder": "src/gameforge",
+      "language": "python",
+      "type": "code",
+      "layer": "core-state",
+      "featureId": "001-cli-state-engine",
+      "loc": 3,
+      "complexity": 1,
+      "fanIn": 2,
+      "fanOut": 0
+    },
+    {
+      "id": "src/gameforge/__main__.py",
+      "shortName": "__main__.py",
+      "folder": "src/gameforge",
+      "language": "python",
+      "type": "code",
+      "layer": "cli-ui",
+      "featureId": "001-cli-state-engine",
+      "loc": 19,
+      "complexity": 3,
+      "fanIn": 0,
+      "fanOut": 1
+    },
+    {
+      "id": "src/gameforge/agents.py",
+      "shortName": "agents.py",
+      "folder": "src/gameforge",
+      "language": "python",
+      "type": "code",
+      "layer": "agents-skills",
+      "featureId": "003-studio-agents-registry",
+      "loc": 436,
+      "complexity": 23,
+      "fanIn": 5,
+      "fanOut": 2
+    },
+    {
+      "id": "src/gameforge/assets_gen.py",
+      "shortName": "assets_gen.py",
+      "folder": "src/gameforge",
+      "language": "python",
+      "type": "code",
+      "layer": "engines-assets",
+      "featureId": "007-procedural-assets-generator",
+      "loc": 424,
+      "complexity": 37,
+      "fanIn": 3,
+      "fanOut": 4
+    },
+    {
+      "id": "src/gameforge/checkpoints.py",
+      "shortName": "checkpoints.py",
+      "folder": "src/gameforge",
+      "language": "python",
+      "type": "code",
+      "layer": "core-state",
+      "featureId": "001-cli-state-engine",
+      "loc": 252,
+      "complexity": 39,
+      "fanIn": 10,
+      "fanOut": 3
+    },
+    {
+      "id": "src/gameforge/cli.py",
+      "shortName": "cli.py",
+      "folder": "src/gameforge",
+      "language": "python",
+      "type": "code",
+      "layer": "cli-ui",
+      "featureId": "001-cli-state-engine",
+      "loc": 890,
+      "complexity": 128,
+      "fanIn": 1,
+      "fanOut": 15
+    },
+    {
+      "id": "src/gameforge/context.py",
+      "shortName": "context.py",
+      "folder": "src/gameforge",
+      "language": "python",
+      "type": "code",
+      "layer": "core-state",
+      "featureId": "001-cli-state-engine",
+      "loc": 147,
+      "complexity": 31,
+      "fanIn": 5,
+      "fanOut": 2
+    },
+    {
+      "id": "src/gameforge/digest.py",
+      "shortName": "digest.py",
+      "folder": "src/gameforge",
+      "language": "python",
+      "type": "code",
+      "layer": "validation",
+      "featureId": "002-artifact-templates-validator",
+      "loc": 117,
+      "complexity": 28,
+      "fanIn": 3,
+      "fanOut": 5
+    },
+    {
+      "id": "src/gameforge/engine_advisor.py",
+      "shortName": "engine_advisor.py",
+      "folder": "src/gameforge",
+      "language": "python",
+      "type": "code",
+      "layer": "engines-assets",
+      "featureId": "004-engine-adapter-advisor",
+      "loc": 449,
+      "complexity": 65,
+      "fanIn": 5,
+      "fanOut": 3
+    },
+    {
+      "id": "src/gameforge/errors.py",
+      "shortName": "errors.py",
+      "folder": "src/gameforge",
+      "language": "python",
+      "type": "code",
+      "layer": "core-state",
+      "featureId": "001-cli-state-engine",
+      "loc": 73,
+      "complexity": 5,
+      "fanIn": 25,
+      "fanOut": 0
+    },
+    {
+      "id": "src/gameforge/io_utils.py",
+      "shortName": "io_utils.py",
+      "folder": "src/gameforge",
+      "language": "python",
+      "type": "code",
+      "layer": "core-state",
+      "featureId": "001-cli-state-engine",
+      "loc": 116,
+      "complexity": 27,
+      "fanIn": 12,
+      "fanOut": 1
+    },
+    {
+      "id": "src/gameforge/pipeline.py",
+      "shortName": "pipeline.py",
+      "folder": "src/gameforge",
+      "language": "python",
+      "type": "code",
+      "layer": "pipeline",
+      "featureId": "005-pipeline-orchestrator",
+      "loc": 534,
+      "complexity": 101,
+      "fanIn": 3,
+      "fanOut": 7
+    },
+    {
+      "id": "src/gameforge/scaffolder.py",
+      "shortName": "scaffolder.py",
+      "folder": "src/gameforge",
+      "language": "python",
+      "type": "code",
+      "layer": "engines-assets",
+      "featureId": "006-starter-scaffolding",
+      "loc": 373,
+      "complexity": 22,
+      "fanIn": 3,
+      "fanOut": 4
+    },
+    {
+      "id": "src/gameforge/skills_installer.py",
+      "shortName": "skills_installer.py",
+      "folder": "src/gameforge",
+      "language": "python",
+      "type": "code",
+      "layer": "agents-skills",
+      "featureId": "003-studio-agents-registry",
+      "loc": 414,
+      "complexity": 73,
+      "fanIn": 3,
+      "fanOut": 5
+    },
+    {
+      "id": "src/gameforge/state.py",
+      "shortName": "state.py",
+      "folder": "src/gameforge",
+      "language": "python",
+      "type": "code",
+      "layer": "core-state",
+      "featureId": "001-cli-state-engine",
+      "loc": 243,
+      "complexity": 42,
+      "fanIn": 24,
+      "fanOut": 2
+    },
+    {
+      "id": "src/gameforge/templates.py",
+      "shortName": "templates.py",
+      "folder": "src/gameforge",
+      "language": "python",
+      "type": "code",
+      "layer": "validation",
+      "featureId": "002-artifact-templates-validator",
+      "loc": 286,
+      "complexity": 13,
+      "fanIn": 6,
+      "fanOut": 3
+    },
+    {
+      "id": "src/gameforge/validator.py",
+      "shortName": "validator.py",
+      "folder": "src/gameforge",
+      "language": "python",
+      "type": "code",
+      "layer": "validation",
+      "featureId": "002-artifact-templates-validator",
+      "loc": 288,
+      "complexity": 79,
+      "fanIn": 5,
+      "fanOut": 4
+    },
+    {
+      "id": "src/gameforge/wizard.py",
+      "shortName": "wizard.py",
+      "folder": "src/gameforge",
+      "language": "python",
+      "type": "code",
+      "layer": "cli-ui",
+      "featureId": "008-interactive-wizard",
+      "loc": 289,
+      "complexity": 64,
+      "fanIn": 2,
+      "fanOut": 13
+    },
+    {
+      "id": "tests/__init__.py",
+      "shortName": "__init__.py",
+      "folder": "tests",
+      "language": "python",
+      "type": "test",
+      "layer": "tests",
+      "featureId": "tests",
+      "loc": 1,
+      "complexity": 1,
+      "fanIn": 0,
+      "fanOut": 0
+    },
+    {
+      "id": "tests/test_agents.py",
+      "shortName": "test_agents.py",
+      "folder": "tests",
+      "language": "python",
+      "type": "test",
+      "layer": "tests",
+      "featureId": "003-studio-agents-registry",
+      "loc": 53,
+      "complexity": 8,
+      "fanIn": 0,
+      "fanOut": 2
+    },
+    {
+      "id": "tests/test_assets_gen.py",
+      "shortName": "test_assets_gen.py",
+      "folder": "tests",
+      "language": "python",
+      "type": "test",
+      "layer": "tests",
+      "featureId": "007-procedural-assets-generator",
+      "loc": 113,
+      "complexity": 19,
+      "fanIn": 0,
+      "fanOut": 3
+    },
+    {
+      "id": "tests/test_checkpoints_and_rollback.py",
+      "shortName": "test_checkpoints_and_rollback.py",
+      "folder": "tests",
+      "language": "python",
+      "type": "test",
+      "layer": "tests",
+      "featureId": "001-cli-state-engine",
+      "loc": 88,
+      "complexity": 15,
+      "fanIn": 0,
+      "fanOut": 3
+    },
+    {
+      "id": "tests/test_cli_agents_skills.py",
+      "shortName": "test_cli_agents_skills.py",
+      "folder": "tests",
+      "language": "python",
+      "type": "test",
+      "layer": "tests",
+      "featureId": "001-cli-state-engine",
+      "loc": 51,
+      "complexity": 5,
+      "fanIn": 0,
+      "fanOut": 0
+    },
+    {
+      "id": "tests/test_cli_assets.py",
+      "shortName": "test_cli_assets.py",
+      "folder": "tests",
+      "language": "python",
+      "type": "test",
+      "layer": "tests",
+      "featureId": "001-cli-state-engine",
+      "loc": 52,
+      "complexity": 4,
+      "fanIn": 0,
+      "fanOut": 0
+    },
+    {
+      "id": "tests/test_cli_end_to_end.py",
+      "shortName": "test_cli_end_to_end.py",
+      "folder": "tests",
+      "language": "python",
+      "type": "test",
+      "layer": "tests",
+      "featureId": "001-cli-state-engine",
+      "loc": 134,
+      "complexity": 9,
+      "fanIn": 0,
+      "fanOut": 0
+    },
+    {
+      "id": "tests/test_cli_engine_advisor.py",
+      "shortName": "test_cli_engine_advisor.py",
+      "folder": "tests",
+      "language": "python",
+      "type": "test",
+      "layer": "tests",
+      "featureId": "001-cli-state-engine",
+      "loc": 77,
+      "complexity": 4,
+      "fanIn": 0,
+      "fanOut": 0
+    },
+    {
+      "id": "tests/test_cli_pipeline.py",
+      "shortName": "test_cli_pipeline.py",
+      "folder": "tests",
+      "language": "python",
+      "type": "test",
+      "layer": "tests",
+      "featureId": "001-cli-state-engine",
+      "loc": 86,
+      "complexity": 4,
+      "fanIn": 0,
+      "fanOut": 0
+    },
+    {
+      "id": "tests/test_cli_scaffolder.py",
+      "shortName": "test_cli_scaffolder.py",
+      "folder": "tests",
+      "language": "python",
+      "type": "test",
+      "layer": "tests",
+      "featureId": "001-cli-state-engine",
+      "loc": 45,
+      "complexity": 4,
+      "fanIn": 0,
+      "fanOut": 0
+    },
+    {
+      "id": "tests/test_cli_templates_validator.py",
+      "shortName": "test_cli_templates_validator.py",
+      "folder": "tests",
+      "language": "python",
+      "type": "test",
+      "layer": "tests",
+      "featureId": "001-cli-state-engine",
+      "loc": 64,
+      "complexity": 5,
+      "fanIn": 0,
+      "fanOut": 0
+    },
+    {
+      "id": "tests/test_cli_wizard.py",
+      "shortName": "test_cli_wizard.py",
+      "folder": "tests",
+      "language": "python",
+      "type": "test",
+      "layer": "tests",
+      "featureId": "001-cli-state-engine",
+      "loc": 34,
+      "complexity": 4,
+      "fanIn": 0,
+      "fanOut": 0
+    },
+    {
+      "id": "tests/test_context_manifest.py",
+      "shortName": "test_context_manifest.py",
+      "folder": "tests",
+      "language": "python",
+      "type": "test",
+      "layer": "tests",
+      "featureId": "001-cli-state-engine",
+      "loc": 75,
+      "complexity": 6,
+      "fanIn": 0,
+      "fanOut": 3
+    },
+    {
+      "id": "tests/test_digest.py",
+      "shortName": "test_digest.py",
+      "folder": "tests",
+      "language": "python",
+      "type": "test",
+      "layer": "tests",
+      "featureId": "002-artifact-templates-validator",
+      "loc": 57,
+      "complexity": 6,
+      "fanIn": 0,
+      "fanOut": 4
+    },
+    {
+      "id": "tests/test_engine_advisor.py",
+      "shortName": "test_engine_advisor.py",
+      "folder": "tests",
+      "language": "python",
+      "type": "test",
+      "layer": "tests",
+      "featureId": "004-engine-adapter-advisor",
+      "loc": 125,
+      "complexity": 13,
+      "fanIn": 0,
+      "fanOut": 3
+    },
+    {
+      "id": "tests/test_io_utils.py",
+      "shortName": "test_io_utils.py",
+      "folder": "tests",
+      "language": "python",
+      "type": "test",
+      "layer": "tests",
+      "featureId": "tests",
+      "loc": 62,
+      "complexity": 15,
+      "fanIn": 0,
+      "fanOut": 2
+    },
+    {
+      "id": "tests/test_pipeline.py",
+      "shortName": "test_pipeline.py",
+      "folder": "tests",
+      "language": "python",
+      "type": "test",
+      "layer": "tests",
+      "featureId": "005-pipeline-orchestrator",
+      "loc": 147,
+      "complexity": 10,
+      "fanIn": 0,
+      "fanOut": 5
+    },
+    {
+      "id": "tests/test_scaffolder.py",
+      "shortName": "test_scaffolder.py",
+      "folder": "tests",
+      "language": "python",
+      "type": "test",
+      "layer": "tests",
+      "featureId": "006-starter-scaffolding",
+      "loc": 116,
+      "complexity": 15,
+      "fanIn": 0,
+      "fanOut": 4
+    },
+    {
+      "id": "tests/test_skills_installer.py",
+      "shortName": "test_skills_installer.py",
+      "folder": "tests",
+      "language": "python",
+      "type": "test",
+      "layer": "tests",
+      "featureId": "003-studio-agents-registry",
+      "loc": 97,
+      "complexity": 20,
+      "fanIn": 0,
+      "fanOut": 2
+    },
+    {
+      "id": "tests/test_state_and_init.py",
+      "shortName": "test_state_and_init.py",
+      "folder": "tests",
+      "language": "python",
+      "type": "test",
+      "layer": "tests",
+      "featureId": "001-cli-state-engine",
+      "loc": 75,
+      "complexity": 10,
+      "fanIn": 0,
+      "fanOut": 3
+    },
+    {
+      "id": "tests/test_templates.py",
+      "shortName": "test_templates.py",
+      "folder": "tests",
+      "language": "python",
+      "type": "test",
+      "layer": "tests",
+      "featureId": "002-artifact-templates-validator",
+      "loc": 71,
+      "complexity": 11,
+      "fanIn": 0,
+      "fanOut": 3
+    },
+    {
+      "id": "tests/test_validator.py",
+      "shortName": "test_validator.py",
+      "folder": "tests",
+      "language": "python",
+      "type": "test",
+      "layer": "tests",
+      "featureId": "002-artifact-templates-validator",
+      "loc": 158,
+      "complexity": 12,
+      "fanIn": 0,
+      "fanOut": 4
+    },
+    {
+      "id": "tests/test_wizard.py",
+      "shortName": "test_wizard.py",
+      "folder": "tests",
+      "language": "python",
+      "type": "test",
+      "layer": "tests",
+      "featureId": "008-interactive-wizard",
+      "loc": 85,
+      "complexity": 7,
+      "fanIn": 0,
+      "fanOut": 2
+    }
+  ],
+  "edges": [
+    {
+      "from": "src/gameforge/__main__.py",
+      "to": "src/gameforge/cli.py",
+      "weight": 1
+    },
+    {
+      "from": "src/gameforge/agents.py",
+      "to": "src/gameforge/errors.py",
+      "weight": 1
+    },
+    {
+      "from": "src/gameforge/agents.py",
+      "to": "src/gameforge/state.py",
+      "weight": 1
+    },
+    {
+      "from": "src/gameforge/assets_gen.py",
+      "to": "src/gameforge/checkpoints.py",
+      "weight": 1
+    },
+    {
+      "from": "src/gameforge/assets_gen.py",
+      "to": "src/gameforge/errors.py",
+      "weight": 1
+    },
+    {
+      "from": "src/gameforge/assets_gen.py",
+      "to": "src/gameforge/io_utils.py",
+      "weight": 1
+    },
+    {
+      "from": "src/gameforge/assets_gen.py",
+      "to": "src/gameforge/state.py",
+      "weight": 1
+    },
+    {
+      "from": "src/gameforge/checkpoints.py",
+      "to": "src/gameforge/errors.py",
+      "weight": 1
+    },
+    {
+      "from": "src/gameforge/checkpoints.py",
+      "to": "src/gameforge/io_utils.py",
+      "weight": 1
+    },
+    {
+      "from": "src/gameforge/checkpoints.py",
+      "to": "src/gameforge/state.py",
+      "weight": 1
+    },
+    {
+      "from": "src/gameforge/cli.py",
+      "to": "src/gameforge/__init__.py",
+      "weight": 1
+    },
+    {
+      "from": "src/gameforge/cli.py",
+      "to": "src/gameforge/agents.py",
+      "weight": 1
+    },
+    {
+      "from": "src/gameforge/cli.py",
+      "to": "src/gameforge/assets_gen.py",
+      "weight": 1
+    },
+    {
+      "from": "src/gameforge/cli.py",
+      "to": "src/gameforge/checkpoints.py",
+      "weight": 1
+    },
+    {
+      "from": "src/gameforge/cli.py",
+      "to": "src/gameforge/context.py",
+      "weight": 1
+    },
+    {
+      "from": "src/gameforge/cli.py",
+      "to": "src/gameforge/digest.py",
+      "weight": 1
+    },
+    {
+      "from": "src/gameforge/cli.py",
+      "to": "src/gameforge/engine_advisor.py",
+      "weight": 1
+    },
+    {
+      "from": "src/gameforge/cli.py",
+      "to": "src/gameforge/errors.py",
+      "weight": 1
+    },
+    {
+      "from": "src/gameforge/cli.py",
+      "to": "src/gameforge/pipeline.py",
+      "weight": 1
+    },
+    {
+      "from": "src/gameforge/cli.py",
+      "to": "src/gameforge/scaffolder.py",
+      "weight": 1
+    },
+    {
+      "from": "src/gameforge/cli.py",
+      "to": "src/gameforge/skills_installer.py",
+      "weight": 1
+    },
+    {
+      "from": "src/gameforge/cli.py",
+      "to": "src/gameforge/state.py",
+      "weight": 1
+    },
+    {
+      "from": "src/gameforge/cli.py",
+      "to": "src/gameforge/templates.py",
+      "weight": 1
+    },
+    {
+      "from": "src/gameforge/cli.py",
+      "to": "src/gameforge/validator.py",
+      "weight": 1
+    },
+    {
+      "from": "src/gameforge/cli.py",
+      "to": "src/gameforge/wizard.py",
+      "weight": 1
+    },
+    {
+      "from": "src/gameforge/context.py",
+      "to": "src/gameforge/io_utils.py",
+      "weight": 1
+    },
+    {
+      "from": "src/gameforge/context.py",
+      "to": "src/gameforge/state.py",
+      "weight": 1
+    },
+    {
+      "from": "src/gameforge/digest.py",
+      "to": "src/gameforge/context.py",
+      "weight": 1
+    },
+    {
+      "from": "src/gameforge/digest.py",
+      "to": "src/gameforge/errors.py",
+      "weight": 1
+    },
+    {
+      "from": "src/gameforge/digest.py",
+      "to": "src/gameforge/io_utils.py",
+      "weight": 1
+    },
+    {
+      "from": "src/gameforge/digest.py",
+      "to": "src/gameforge/state.py",
+      "weight": 1
+    },
+    {
+      "from": "src/gameforge/digest.py",
+      "to": "src/gameforge/validator.py",
+      "weight": 1
+    },
+    {
+      "from": "src/gameforge/engine_advisor.py",
+      "to": "src/gameforge/errors.py",
+      "weight": 1
+    },
+    {
+      "from": "src/gameforge/engine_advisor.py",
+      "to": "src/gameforge/io_utils.py",
+      "weight": 1
+    },
+    {
+      "from": "src/gameforge/engine_advisor.py",
+      "to": "src/gameforge/state.py",
+      "weight": 1
+    },
+    {
+      "from": "src/gameforge/io_utils.py",
+      "to": "src/gameforge/errors.py",
+      "weight": 1
+    },
+    {
+      "from": "src/gameforge/pipeline.py",
+      "to": "src/gameforge/agents.py",
+      "weight": 1
+    },
+    {
+      "from": "src/gameforge/pipeline.py",
+      "to": "src/gameforge/checkpoints.py",
+      "weight": 1
+    },
+    {
+      "from": "src/gameforge/pipeline.py",
+      "to": "src/gameforge/errors.py",
+      "weight": 1
+    },
+    {
+      "from": "src/gameforge/pipeline.py",
+      "to": "src/gameforge/io_utils.py",
+      "weight": 1
+    },
+    {
+      "from": "src/gameforge/pipeline.py",
+      "to": "src/gameforge/state.py",
+      "weight": 1
+    },
+    {
+      "from": "src/gameforge/pipeline.py",
+      "to": "src/gameforge/templates.py",
+      "weight": 1
+    },
+    {
+      "from": "src/gameforge/pipeline.py",
+      "to": "src/gameforge/validator.py",
+      "weight": 1
+    },
+    {
+      "from": "src/gameforge/scaffolder.py",
+      "to": "src/gameforge/checkpoints.py",
+      "weight": 1
+    },
+    {
+      "from": "src/gameforge/scaffolder.py",
+      "to": "src/gameforge/errors.py",
+      "weight": 1
+    },
+    {
+      "from": "src/gameforge/scaffolder.py",
+      "to": "src/gameforge/io_utils.py",
+      "weight": 1
+    },
+    {
+      "from": "src/gameforge/scaffolder.py",
+      "to": "src/gameforge/state.py",
+      "weight": 1
+    },
+    {
+      "from": "src/gameforge/skills_installer.py",
+      "to": "src/gameforge/__init__.py",
+      "weight": 1
+    },
+    {
+      "from": "src/gameforge/skills_installer.py",
+      "to": "src/gameforge/agents.py",
+      "weight": 1
+    },
+    {
+      "from": "src/gameforge/skills_installer.py",
+      "to": "src/gameforge/errors.py",
+      "weight": 1
+    },
+    {
+      "from": "src/gameforge/skills_installer.py",
+      "to": "src/gameforge/io_utils.py",
+      "weight": 1
+    },
+    {
+      "from": "src/gameforge/skills_installer.py",
+      "to": "src/gameforge/state.py",
+      "weight": 1
+    },
+    {
+      "from": "src/gameforge/state.py",
+      "to": "src/gameforge/errors.py",
+      "weight": 1
+    },
+    {
+      "from": "src/gameforge/state.py",
+      "to": "src/gameforge/io_utils.py",
+      "weight": 1
+    },
+    {
+      "from": "src/gameforge/templates.py",
+      "to": "src/gameforge/errors.py",
+      "weight": 1
+    },
+    {
+      "from": "src/gameforge/templates.py",
+      "to": "src/gameforge/io_utils.py",
+      "weight": 1
+    },
+    {
+      "from": "src/gameforge/templates.py",
+      "to": "src/gameforge/state.py",
+      "weight": 1
+    },
+    {
+      "from": "src/gameforge/validator.py",
+      "to": "src/gameforge/errors.py",
+      "weight": 1
+    },
+    {
+      "from": "src/gameforge/validator.py",
+      "to": "src/gameforge/io_utils.py",
+      "weight": 1
+    },
+    {
+      "from": "src/gameforge/validator.py",
+      "to": "src/gameforge/state.py",
+      "weight": 1
+    },
+    {
+      "from": "src/gameforge/validator.py",
+      "to": "src/gameforge/templates.py",
+      "weight": 1
+    },
+    {
+      "from": "src/gameforge/wizard.py",
+      "to": "src/gameforge/agents.py",
+      "weight": 1
+    },
+    {
+      "from": "src/gameforge/wizard.py",
+      "to": "src/gameforge/assets_gen.py",
+      "weight": 1
+    },
+    {
+      "from": "src/gameforge/wizard.py",
+      "to": "src/gameforge/checkpoints.py",
+      "weight": 1
+    },
+    {
+      "from": "src/gameforge/wizard.py",
+      "to": "src/gameforge/context.py",
+      "weight": 1
+    },
+    {
+      "from": "src/gameforge/wizard.py",
+      "to": "src/gameforge/digest.py",
+      "weight": 1
+    },
+    {
+      "from": "src/gameforge/wizard.py",
+      "to": "src/gameforge/engine_advisor.py",
+      "weight": 1
+    },
+    {
+      "from": "src/gameforge/wizard.py",
+      "to": "src/gameforge/errors.py",
+      "weight": 1
+    },
+    {
+      "from": "src/gameforge/wizard.py",
+      "to": "src/gameforge/pipeline.py",
+      "weight": 1
+    },
+    {
+      "from": "src/gameforge/wizard.py",
+      "to": "src/gameforge/scaffolder.py",
+      "weight": 1
+    },
+    {
+      "from": "src/gameforge/wizard.py",
+      "to": "src/gameforge/skills_installer.py",
+      "weight": 1
+    },
+    {
+      "from": "src/gameforge/wizard.py",
+      "to": "src/gameforge/state.py",
+      "weight": 1
+    },
+    {
+      "from": "src/gameforge/wizard.py",
+      "to": "src/gameforge/templates.py",
+      "weight": 1
+    },
+    {
+      "from": "src/gameforge/wizard.py",
+      "to": "src/gameforge/validator.py",
+      "weight": 1
+    },
+    {
+      "from": "tests/test_agents.py",
+      "to": "src/gameforge/agents.py",
+      "weight": 1
+    },
+    {
+      "from": "tests/test_agents.py",
+      "to": "src/gameforge/errors.py",
+      "weight": 1
+    },
+    {
+      "from": "tests/test_assets_gen.py",
+      "to": "src/gameforge/assets_gen.py",
+      "weight": 1
+    },
+    {
+      "from": "tests/test_assets_gen.py",
+      "to": "src/gameforge/errors.py",
+      "weight": 1
+    },
+    {
+      "from": "tests/test_assets_gen.py",
+      "to": "src/gameforge/state.py",
+      "weight": 1
+    },
+    {
+      "from": "tests/test_checkpoints_and_rollback.py",
+      "to": "src/gameforge/checkpoints.py",
+      "weight": 1
+    },
+    {
+      "from": "tests/test_checkpoints_and_rollback.py",
+      "to": "src/gameforge/errors.py",
+      "weight": 1
+    },
+    {
+      "from": "tests/test_checkpoints_and_rollback.py",
+      "to": "src/gameforge/state.py",
+      "weight": 1
+    },
+    {
+      "from": "tests/test_context_manifest.py",
+      "to": "src/gameforge/checkpoints.py",
+      "weight": 1
+    },
+    {
+      "from": "tests/test_context_manifest.py",
+      "to": "src/gameforge/context.py",
+      "weight": 1
+    },
+    {
+      "from": "tests/test_context_manifest.py",
+      "to": "src/gameforge/state.py",
+      "weight": 1
+    },
+    {
+      "from": "tests/test_digest.py",
+      "to": "src/gameforge/checkpoints.py",
+      "weight": 1
+    },
+    {
+      "from": "tests/test_digest.py",
+      "to": "src/gameforge/context.py",
+      "weight": 1
+    },
+    {
+      "from": "tests/test_digest.py",
+      "to": "src/gameforge/digest.py",
+      "weight": 1
+    },
+    {
+      "from": "tests/test_digest.py",
+      "to": "src/gameforge/state.py",
+      "weight": 1
+    },
+    {
+      "from": "tests/test_engine_advisor.py",
+      "to": "src/gameforge/engine_advisor.py",
+      "weight": 1
+    },
+    {
+      "from": "tests/test_engine_advisor.py",
+      "to": "src/gameforge/errors.py",
+      "weight": 1
+    },
+    {
+      "from": "tests/test_engine_advisor.py",
+      "to": "src/gameforge/state.py",
+      "weight": 1
+    },
+    {
+      "from": "tests/test_io_utils.py",
+      "to": "src/gameforge/errors.py",
+      "weight": 1
+    },
+    {
+      "from": "tests/test_io_utils.py",
+      "to": "src/gameforge/io_utils.py",
+      "weight": 1
+    },
+    {
+      "from": "tests/test_pipeline.py",
+      "to": "src/gameforge/checkpoints.py",
+      "weight": 1
+    },
+    {
+      "from": "tests/test_pipeline.py",
+      "to": "src/gameforge/engine_advisor.py",
+      "weight": 1
+    },
+    {
+      "from": "tests/test_pipeline.py",
+      "to": "src/gameforge/errors.py",
+      "weight": 1
+    },
+    {
+      "from": "tests/test_pipeline.py",
+      "to": "src/gameforge/pipeline.py",
+      "weight": 1
+    },
+    {
+      "from": "tests/test_pipeline.py",
+      "to": "src/gameforge/state.py",
+      "weight": 1
+    },
+    {
+      "from": "tests/test_scaffolder.py",
+      "to": "src/gameforge/engine_advisor.py",
+      "weight": 1
+    },
+    {
+      "from": "tests/test_scaffolder.py",
+      "to": "src/gameforge/errors.py",
+      "weight": 1
+    },
+    {
+      "from": "tests/test_scaffolder.py",
+      "to": "src/gameforge/scaffolder.py",
+      "weight": 1
+    },
+    {
+      "from": "tests/test_scaffolder.py",
+      "to": "src/gameforge/state.py",
+      "weight": 1
+    },
+    {
+      "from": "tests/test_skills_installer.py",
+      "to": "src/gameforge/errors.py",
+      "weight": 1
+    },
+    {
+      "from": "tests/test_skills_installer.py",
+      "to": "src/gameforge/skills_installer.py",
+      "weight": 1
+    },
+    {
+      "from": "tests/test_state_and_init.py",
+      "to": "src/gameforge/checkpoints.py",
+      "weight": 1
+    },
+    {
+      "from": "tests/test_state_and_init.py",
+      "to": "src/gameforge/errors.py",
+      "weight": 1
+    },
+    {
+      "from": "tests/test_state_and_init.py",
+      "to": "src/gameforge/state.py",
+      "weight": 1
+    },
+    {
+      "from": "tests/test_templates.py",
+      "to": "src/gameforge/errors.py",
+      "weight": 1
+    },
+    {
+      "from": "tests/test_templates.py",
+      "to": "src/gameforge/state.py",
+      "weight": 1
+    },
+    {
+      "from": "tests/test_templates.py",
+      "to": "src/gameforge/templates.py",
+      "weight": 1
+    },
+    {
+      "from": "tests/test_validator.py",
+      "to": "src/gameforge/errors.py",
+      "weight": 1
+    },
+    {
+      "from": "tests/test_validator.py",
+      "to": "src/gameforge/state.py",
+      "weight": 1
+    },
+    {
+      "from": "tests/test_validator.py",
+      "to": "src/gameforge/templates.py",
+      "weight": 1
+    },
+    {
+      "from": "tests/test_validator.py",
+      "to": "src/gameforge/validator.py",
+      "weight": 1
+    },
+    {
+      "from": "tests/test_wizard.py",
+      "to": "src/gameforge/state.py",
+      "weight": 1
+    },
+    {
+      "from": "tests/test_wizard.py",
+      "to": "src/gameforge/wizard.py",
+      "weight": 1
+    }
+  ],
+  "cycles": [],
+  "summary": {
+    "nodeCount": 41,
+    "edgeCount": 117,
+    "cycleCount": 0
+  }
+}

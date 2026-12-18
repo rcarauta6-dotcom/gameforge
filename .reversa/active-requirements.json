@@ -1,0 +1,10 @@
+{
+  "schema-version": 1,
+  "feature-dir": "_reversa_forward/010-unity-unreal-mcp-support",
+  "feature-id": "010",
+  "short-name": "unity-unreal-mcp-support",
+  "started-at": "2026-12-18T09:53:00-03:00",
+  "current-stage": "done",
+  "stages-completed": ["requirements", "plan", "to-do", "coding", "sync"],
+  "paused-features": []
+}

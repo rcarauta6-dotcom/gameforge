@@ -1,0 +1,8 @@
+{"ts": "2026-12-18T02:32:18Z", "action": "T001", "status": "done", "files": ["src/gameforge/io_utils.py"]}
+{"ts": "2026-12-18T02:32:18Z", "action": "T002", "status": "done", "files": ["src/gameforge/errors.py"]}
+{"ts": "2026-12-18T02:32:18Z", "action": "T003", "status": "done", "files": ["tests/test_assets_gen.py"]}
+{"ts": "2026-12-18T02:32:18Z", "action": "T004", "status": "done", "files": ["src/gameforge/assets_gen.py"]}
+{"ts": "2026-12-18T02:32:18Z", "action": "T005", "status": "done", "files": ["src/gameforge/cli.py"]}
+{"ts": "2026-12-18T02:32:18Z", "action": "T006", "status": "done", "files": ["src/gameforge/skills_installer.py"]}
+{"ts": "2026-12-18T02:32:18Z", "action": "T007", "status": "done", "files": ["tests/test_cli_assets.py"]}
+{"ts": "2026-12-18T02:32:18Z", "action": "T008", "status": "done", "files": ["README.md"]}

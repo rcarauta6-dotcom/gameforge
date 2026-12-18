@@ -1,0 +1,11 @@
+ {                                                                                                                                                                                                    
+      "version": 1,
+      "allowLegacyEdits": true,
+      "allowedPaths": [
+        "pyproject.toml",
+        "README.md",
+        "src/**",
+        "tests/**",
+        "skills/**"
+      ]
+    }

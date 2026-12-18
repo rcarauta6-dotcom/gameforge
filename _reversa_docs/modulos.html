@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="reversa-category" content="diagram">
+  <meta name="reversa-producer-agent" content="reversa-docs-mapper">
+  <meta name="reversa-template" content="modulos">
+  <meta name="reversa-visual-style" content="exploratory">
+  <title>Mapa de Modulos 2D | GameForge</title>
+  <link rel="stylesheet" href="assets/css/reversa-docs.css">
+  <script src="assets/vendor/d3.v7.min.js"></script>
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/nav.js"></script>
+  <script src="assets/js/sidebar.js"></script>
+</head>
+<body class="rv-viewer" data-page-id="modulos" data-style="exploratory">
+  <header class="rv-header">
+    <a class="rv-brand" href="index.html">
+      <span class="rv-brand-seal"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="Selo generativo GameForge (8a35f152)">
+<defs>
+  <radialGradient id="gfMini-bg" cx="50%" cy="45%" r="60%">
+    <stop offset="0%" stop-color="#172544"/>
+    <stop offset="65%" stop-color="#0b1224"/>
+    <stop offset="100%" stop-color="#070b14"/>
+  </radialGradient>
+  <linearGradient id="gfMini-stroke" x1="0%" y1="0%" x2="100%" y2="100%">
+    <stop offset="0%" stop-color="#38bdf8"/>
+    <stop offset="55%" stop-color="#a78bfa"/>
+    <stop offset="100%" stop-color="#fb7185"/>
+  </linearGradient>
+</defs>
+<rect width="64" height="64" rx="10.2" fill="url(#gfMini-bg)"/>
+<circle cx="32.0" cy="32.0" r="10.8" fill="none" stroke="#38bdf8" stroke-width="2.05" stroke-opacity="0.72"/>
+<circle cx="32.0" cy="32.0" r="16.6" fill="none" stroke="#a78bfa" stroke-width="2.05" stroke-opacity="0.65"/>
+<circle cx="32.0" cy="32.0" r="22.4" fill="none" stroke="#fb7185" stroke-width="2.05" stroke-opacity="0.57"/>
+<circle cx="32.0" cy="32.0" r="28.2" fill="none" stroke="#38bdf8" stroke-width="2.05" stroke-opacity="0.50"/>
+<polygon points="44.6,36.8 36.1,44.9 24.5,43.2 18.5,33.1 22.7,22.2 33.9,18.6 43.7,25.2" fill="rgba(56,189,248,0.12)" stroke="url(#gfMini-stroke)" stroke-width="2.88" stroke-linejoin="round"/>
+<polygon points="36.8,37.1 31.0,39.0 25.9,35.6 25.4,29.5 29.9,25.3 35.9,26.2 39.0,31.4" fill="rgba(167,139,250,0.18)" stroke="#f8fafc" stroke-width="1.79" stroke-opacity="0.75" stroke-linejoin="round"/>
+<circle cx="52.5" cy="39.9" r="3.5" fill="#38bdf8" fill-opacity="0.92"/>
+<circle cx="14.9" cy="45.8" r="3.5" fill="#a78bfa" fill-opacity="0.92"/>
+<circle cx="28.6" cy="10.3" r="3.5" fill="#fb7185" fill-opacity="0.92"/>
+<circle cx="32.0" cy="32.0" r="5.8" fill="#f8fafc"/>
+</svg></span>
+      <span>GameForge</span>
+      <span class="rv-brand-badge">Grafo 2D</span>
+    </a>
+    <nav class="rv-nav" aria-label="Navegacao principal">
+      <a href="index.html" data-page="index">Inicio</a>
+      <a href="arquitetura.html" data-page="arquitetura">Arquitetura 3D</a>
+      <a href="modulos.html" data-page="modulos">Modulos 2D</a>
+      <a href="metricas.html" data-page="metricas">Metricas</a>
+      <a href="glossario.html" data-page="glossario">Glossario</a>
+      <a href="deck.html" data-page="deck">Apresentacao</a>
+    </nav>
+  </header>
+
+  <main class="rv-stage" aria-label="Grafo interativo de dependencias entre modulos">
+    <div id="rv-loader" class="rv-loader">
+      <div class="rv-spinner" aria-hidden="true"></div>
+      <div>Calculando layout de forcas D3...</div>
+    </div>
+
+    <div class="rv-hud-top">
+      <div class="rv-pill">Nos visiveis: <strong id="hud-nodes">-</strong></div>
+      <div class="rv-pill">Arestas: <strong id="hud-links">-</strong></div>
+      <div class="rv-pill">Ciclos: <strong id="hud-cycles">-</strong></div>
+      <div class="rv-pill">Arraste nos, scroll para zoom, clique para fixar vizinhanca</div>
+    </div>
+
+    <div id="rv-tooltip" class="rv-tooltip" role="status" aria-live="polite"></div>
+    <svg id="graph" aria-label="Grafo force-directed de modulos"></svg>
+  </main>
+
+  <aside class="rv-sidebar" aria-label="Filtros do Mapa de Modulos">
+    <h2>Filtros do Grafo</h2>
+
+    <section class="rv-panel">
+      <h3 class="rv-panel-title">Filtragem</h3>
+
+      <div class="rv-field">
+        <label for="param-search">Buscar modulo</label>
+        <input id="param-search" type="search" placeholder="ex: pipeline, state, cli..." data-param="search">
+      </div>
+
+      <div class="rv-field">
+        <label for="param-type">Tipo de arquivo</label>
+        <select id="param-type" data-param="typeFilter">
+          <option value="code">Apenas codigo de producao (18)</option>
+          <option value="all">Codigo e testes (41)</option>
+          <option value="test">Apenas testes (23)</option>
+        </select>
+      </div>
+
+      <div class="rv-field">
+        <label for="param-layer">Camada</label>
+        <select id="param-layer" data-param="layerFilter">
+          <option value="all">Todas as camadas</option>
+          <option value="core-state">Estado e Persistencia</option>
+          <option value="cli-ui">CLI e Interface</option>
+          <option value="pipeline">Orquestrador Pipeline</option>
+          <option value="validation">Templates e Validacao</option>
+          <option value="agents-skills">Agentes e Skills</option>
+          <option value="engines-assets">Engines e Assets</option>
+          <option value="tests">Suite de Testes</option>
+        </select>
+      </div>
+    </section>
+
+    <section class="rv-panel">
+      <h3 class="rv-panel-title">Fisica da Simulacao</h3>
+
+      <div class="rv-field">
+        <label for="param-charge">Forca de repulsao <output data-output="charge">-380</output></label>
+        <input id="param-charge" type="range" min="-900" max="-100" step="20" value="-380" data-param="charge">
+      </div>
+
+      <div class="rv-field">
+        <label for="param-dist">Distancia minima <output data-output="linkDistance">120</output></label>
+        <input id="param-dist" type="range" min="50" max="240" step="10" value="120" data-param="linkDistance">
+      </div>
+
+      <label class="rv-check">
+        <input type="checkbox" checked data-param="showLabels">
+        Exibir rotulos nos nos
+      </label>
+
+      <div class="rv-actions">
+        <button type="button" class="rv-btn" id="rv-reset-zoom">Centralizar</button>
+        <button type="button" class="rv-btn" id="rv-reset-params">Resetar</button>
+      </div>
+      <button type="button" class="rv-btn rv-btn-primary" id="rv-export-svg">Exportar SVG</button>
+    </section>
+
+    <section class="rv-panel">
+      <h3 class="rv-panel-title">Detalhes do No</h3>
+      <div id="rv-inspector" class="rv-inspector">
+        Passe o mouse ou clique em um modulo para destacar quem ele importa e quem depende dele.
+      </div>
+    </section>
+
+    <section class="rv-panel">
+      <h3 class="rv-panel-title">Legenda</h3>
+      <div class="rv-legend" id="rv-legend"></div>
+    </section>
+  </aside>
+
+  <script>
+  (function () {
+    var loader = document.getElementById("rv-loader");
+    var svgEl = document.getElementById("graph");
+    var tooltip = document.getElementById("rv-tooltip");
+    var inspector = document.getElementById("rv-inspector");
+    var legendEl = document.getElementById("rv-legend");
+
+    function showError(msg) {
+      loader.classList.remove("hidden");
+      loader.innerHTML = '<div style="max-width:420px;text-align:center;padding:24px;background:#0e1526;border:1px solid rgba(251,113,133,0.4);border-radius:12px;">' +
+        '<strong style="color:#fb7185;display:block;margin-bottom:8px;">Grafo 2D indisponivel</strong>' +
+        '<span style="color:#cbd5e1;font-size:14px;">' + msg + '</span></div>';
+    }
+
+    if (typeof d3 === "undefined") {
+      showError("Esta visualizacao requer a biblioteca local D3 v7 em assets/vendor/d3.v7.min.js.");
+      return;
+    }
+
+    var rv = window.RV_DATA || {};
+    var modulesDoc = rv.modules || null;
+    var depsDoc = rv.deps || null;
+    if (!modulesDoc || !depsDoc || !Array.isArray(depsDoc.nodes)) {
+      showError("Dados de dependencias ausentes em window.RV_DATA. Execute o Publisher para gerar assets/js/data.js.");
+      return;
+    }
+
+    var modById = {};
+    (modulesDoc.modules || []).forEach(function (m) { modById[m.id] = m; });
+
+    var cycleNodes = new Set();
+    (depsDoc.cycles || []).forEach(function (cyc) {
+      cyc.forEach(function (id) { cycleNodes.add(id); });
+    });
+
+    document.getElementById("hud-cycles").textContent = String((depsDoc.cycles || []).length);
+
+    var LAYER_COLORS = {
+      "cli-ui": "#38bdf8",
+      "core-state": "#a78bfa",
+      "pipeline": "#fb7185",
+      "validation": "#34d399",
+      "agents-skills": "#fbbf24",
+      "engines-assets": "#f97316",
+      "tests": "#64748b"
+    };
+
+    var LAYER_LABELS = {
+      "core-state": "Estado e Persistencia",
+      "cli-ui": "CLI e Interface",
+      "pipeline": "Orquestrador Pipeline",
+      "validation": "Templates e Validacao",
+      "agents-skills": "Agentes e Skills",
+      "engines-assets": "Engines e Assets",
+      "tests": "Suite de Testes"
+    };
+
+    Object.keys(LAYER_LABELS).forEach(function (key) {
+      var row = document.createElement("div");
+      row.className = "rv-legend-item";
+      row.innerHTML = '<span class="rv-legend-label"><span class="rv-swatch" style="background:' + LAYER_COLORS[key] + '"></span>' + LAYER_LABELS[key] + '</span>';
+      legendEl.appendChild(row);
+    });
+    var cycRow = document.createElement("div");
+    cycRow.className = "rv-legend-item";
+    cycRow.innerHTML = '<span class="rv-legend-label"><span class="rv-swatch" style="background:#ef4444"></span>Modulo em ciclo</span>';
+    legendEl.appendChild(cycRow);
+
+    var stage = svgEl.parentElement;
+    var svg = d3.select(svgEl);
+    var defs = svg.append("defs");
+    defs.append("marker")
+      .attr("id", "rv-arrow")
+      .attr("viewBox", "0 -5 10 10")
+      .attr("refX", 22)
+      .attr("refY", 0)
+      .attr("markerWidth", 6)
+      .attr("markerHeight", 6)
+      .attr("orient", "auto")
+      .append("path")
+      .attr("d", "M0,-5L10,0L0,5")
+      .attr("fill", "#64748b");
+
+    defs.append("marker")
+      .attr("id", "rv-arrow-active")
+      .attr("viewBox", "0 -5 10 10")
+      .attr("refX", 22)
+      .attr("refY", 0)
+      .attr("markerWidth", 7)
+      .attr("markerHeight", 7)
+      .attr("orient", "auto")
+      .append("path")
+      .attr("d", "M0,-5L10,0L0,5")
+      .attr("fill", "#38bdf8");
+
+    var container = svg.append("g");
+    var linkLayer = container.append("g").attr("class", "links");
+    var nodeLayer = container.append("g").attr("class", "nodes");
+
+    var zoom = d3.zoom()
+      .scaleExtent([0.25, 4])
+      .on("zoom", function (event) {
+        container.attr("transform", event.transform);
+      });
+    svg.call(zoom);
+
+    var simulation = null;
+    var pinnedId = null;
+
+    // Escala linear para raio do no proporcional ao LOC
+    var maxLoc = d3.max(depsDoc.nodes, function (d) { return d.loc || 1; }) || 100;
+    var radiusScale = d3.scaleSqrt().domain([1, maxLoc]).range([7, 24]);
+
+    function render(params) {
+      var query = (params.search || "").trim().toLowerCase();
+      var nodes = depsDoc.nodes
+        .filter(function (n) {
+          if (params.typeFilter !== "all" && n.type !== params.typeFilter) return false;
+          if (params.layerFilter !== "all" && n.layer !== params.layerFilter) return false;
+          if (query && n.id.toLowerCase().indexOf(query) === -1) return false;
+          return true;
+        })
+        .map(function (n) { return Object.assign({}, n); });
+
+      var idSet = new Set(nodes.map(function (n) { return n.id; }));
+      var links = (depsDoc.edges || [])
+        .filter(function (e) { return idSet.has(e.from) && idSet.has(e.to); })
+        .map(function (e) { return { source: e.from, target: e.to, weight: e.weight || 1 }; });
+
+      document.getElementById("hud-nodes").textContent = String(nodes.length);
+      document.getElementById("hud-links").textContent = String(links.length);
+
+      var w = stage.clientWidth || 960;
+      var h = stage.clientHeight || 640;
+
+      if (simulation) simulation.stop();
+
+      var linkSel = linkLayer.selectAll("line")
+        .data(links, function (d) { return d.source + "->" + d.target; })
+        .join("line")
+        .attr("stroke", function (d) {
+          return (cycleNodes.has(d.source) && cycleNodes.has(d.target)) ? "#ef4444" : "rgba(148, 163, 184, 0.35)";
+        })
+        .attr("stroke-width", function (d) { return Math.min(3.5, 1 + Math.sqrt(d.weight) * 0.5); })
+        .attr("marker-end", "url(#rv-arrow)");
+
+      var nodeSel = nodeLayer.selectAll("g.node")
+        .data(nodes, function (d) { return d.id; })
+        .join(function (enter) {
+          var g = enter.append("g").attr("class", "node").style("cursor", "pointer");
+          g.append("circle");
+          g.append("text")
+            .attr("dy", 4)
+            .attr("font-size", "11.5px")
+            .attr("font-family", "var(--font-mono)")
+            .attr("fill", "#e2e8f0")
+            .attr("pointer-events", "none");
+          return g;
+        });
+
+      nodeSel.select("circle")
+        .attr("r", function (d) { return radiusScale(d.loc || 10); })
+        .attr("fill", function (d) { return cycleNodes.has(d.id) ? "#ef4444" : (LAYER_COLORS[d.layer] || "#38bdf8"); })
+        .attr("stroke", "#070b14")
+        .attr("stroke-width", 2);
+
+      nodeSel.select("text")
+        .attr("x", function (d) { return radiusScale(d.loc || 10) + 6; })
+        .text(function (d) { return d.shortName; })
+        .style("display", params.showLabels ? null : "none");
+
+      function applyHighlight(focusId) {
+        if (!focusId) {
+          nodeSel.style("opacity", 1);
+          linkSel.style("opacity", 1)
+            .attr("stroke", "rgba(148, 163, 184, 0.35)")
+            .attr("marker-end", "url(#rv-arrow)");
+          return;
+        }
+        var neighbors = new Set([focusId]);
+        links.forEach(function (l) {
+          var s = typeof l.source === "object" ? l.source.id : l.source;
+          var t = typeof l.target === "object" ? l.target.id : l.target;
+          if (s === focusId) neighbors.add(t);
+          if (t === focusId) neighbors.add(s);
+        });
+
+        nodeSel.style("opacity", function (d) { return neighbors.has(d.id) ? 1 : 0.16; });
+        linkSel
+          .style("opacity", function (l) {
+            var s = typeof l.source === "object" ? l.source.id : l.source;
+            var t = typeof l.target === "object" ? l.target.id : l.target;
+            return (s === focusId || t === focusId) ? 0.95 : 0.08;
+          })
+          .attr("stroke", function (l) {
+            var s = typeof l.source === "object" ? l.source.id : l.source;
+            var t = typeof l.target === "object" ? l.target.id : l.target;
+            if (s === focusId) return "#38bdf8";
+            if (t === focusId) return "#fbbf24";
+            return "rgba(148, 163, 184, 0.2)";
+          })
+          .attr("marker-end", function (l) {
+            var s = typeof l.source === "object" ? l.source.id : l.source;
+            var t = typeof l.target === "object" ? l.target.id : l.target;
+            return (s === focusId || t === focusId) ? "url(#rv-arrow-active)" : "url(#rv-arrow)";
+          });
+      }
+
+      function updateInspector(d) {
+        if (!d) {
+          inspector.innerHTML = "Passe o mouse ou clique em um modulo para destacar quem ele importa e quem depende dele.";
+          return;
+        }
+        var full = modById[d.id] || d;
+        var outList = (depsDoc.edges || []).filter(function (e) { return e.from === d.id; }).map(function (e) { return e.to.split("/").pop(); });
+        var inList = (depsDoc.edges || []).filter(function (e) { return e.to === d.id; }).map(function (e) { return e.from.split("/").pop(); });
+        inspector.innerHTML =
+          '<div><code>' + d.id + '</code></div>' +
+          '<div style="margin:6px 0 8px;color:#cbd5e1;">' + (full.summary || "") + '</div>' +
+          '<div><strong>LOC:</strong> ' + d.loc + ' | <strong>Complexidade:</strong> ' + d.complexity + '</div>' +
+          '<div><strong>Feature:</strong> ' + d.featureId + '</div>' +
+          '<div style="margin-top:8px;"><strong>Depende de (' + outList.length + '):</strong> ' + (outList.length ? outList.join(", ") : "nenhum interno") + '</div>' +
+          '<div style="margin-top:4px;"><strong>Usado por (' + inList.length + '):</strong> ' + (inList.length ? inList.slice(0, 12).join(", ") + (inList.length > 12 ? " +" + (inList.length - 12) : "") : "nenhum") + '</div>';
+      }
+
+      nodeSel
+        .on("mouseenter", function (event, d) {
+          if (!pinnedId) applyHighlight(d.id);
+          tooltip.innerHTML =
+            '<div class="rv-tooltip-title">' + d.id + '</div>' +
+            '<div class="rv-tooltip-grid">' +
+            '<span>LOC: <strong>' + d.loc + '</strong></span>' +
+            '<span>Cx: <strong>' + d.complexity + '</strong></span>' +
+            '<span>Fan-in: <strong>' + d.fanIn + '</strong></span>' +
+            '<span>Fan-out: <strong>' + d.fanOut + '</strong></span>' +
+            '</div>';
+          tooltip.classList.add("visible");
+          var rect = stage.getBoundingClientRect();
+          tooltip.style.left = Math.min(rect.width - 240, Math.max(12, event.clientX - rect.left + 14)) + "px";
+          tooltip.style.top = Math.min(rect.height - 110, Math.max(12, event.clientY - rect.top + 14)) + "px";
+        })
+        .on("mouseleave", function () {
+          tooltip.classList.remove("visible");
+          if (!pinnedId) applyHighlight(null);
+        })
+        .on("click", function (event, d) {
+          event.stopPropagation();
+          pinnedId = pinnedId === d.id ? null : d.id;
+          applyHighlight(pinnedId);
+          updateInspector(pinnedId ? d : null);
+        })
+        .call(d3.drag()
+          .on("start", function (event, d) {
+            if (!event.active) simulation.alphaTarget(0.3).restart();
+            d.fx = d.x;
+            d.fy = d.y;
+          })
+          .on("drag", function (event, d) {
+            d.fx = event.x;
+            d.fy = event.y;
+          })
+          .on("end", function (event, d) {
+            if (!event.active) simulation.alphaTarget(0);
+            d.fx = null;
+            d.fy = null;
+          })
+        );
+
+      svg.on("click", function () {
+        pinnedId = null;
+        applyHighlight(null);
+        updateInspector(null);
+      });
+
+      simulation = d3.forceSimulation(nodes)
+        .force("link", d3.forceLink(links).id(function (d) { return d.id; }).distance(params.linkDistance))
+        .force("charge", d3.forceManyBody().strength(params.charge))
+        .force("center", d3.forceCenter(w / 2, h / 2))
+        .force("collide", d3.forceCollide().radius(function (d) { return radiusScale(d.loc || 10) + 14; }))
+        .on("tick", function () {
+          linkSel
+            .attr("x1", function (d) { return d.source.x; })
+            .attr("y1", function (d) { return d.source.y; })
+            .attr("x2", function (d) { return d.target.x; })
+            .attr("y2", function (d) { return d.target.y; });
+          nodeSel.attr("transform", function (d) { return "translate(" + d.x + "," + d.y + ")"; });
+        });
+
+      loader.classList.add("hidden");
+    }
+
+    var params = RVSidebar.init("modulos", render);
+    render(params);
+
+    document.getElementById("rv-reset-zoom").addEventListener("click", function () {
+      svg.transition().duration(350).call(zoom.transform, d3.zoomIdentity);
+    });
+
+    document.getElementById("rv-export-svg").addEventListener("click", function () {
+      var serializer = new XMLSerializer();
+      var src = serializer.serializeToString(svgEl);
+      var blob = new Blob([src], { type: "image/svg+xml;charset=utf-8" });
+      var a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "gameforge-modulos-2d.svg";
+      a.click();
+      setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
+    });
+  })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,14 @@
+{"ts": "2026-12-18T01:34:35Z", "action": "T001", "status": "done", "files": ["pyproject.toml"]}
+{"ts": "2026-12-18T01:34:35Z", "action": "T002", "status": "done", "files": ["src/gameforge/__init__.py", "src/gameforge/__main__.py"]}
+{"ts": "2026-12-18T01:34:35Z", "action": "T003", "status": "done", "files": ["src/gameforge/errors.py"]}
+{"ts": "2026-12-18T01:34:35Z", "action": "T004", "status": "done", "files": ["tests/__init__.py", "tests/test_io_utils.py"]}
+{"ts": "2026-12-18T01:34:35Z", "action": "T005", "status": "done", "files": ["tests/test_state_and_init.py"]}
+{"ts": "2026-12-18T01:34:35Z", "action": "T006", "status": "done", "files": ["tests/test_checkpoints_and_rollback.py"]}
+{"ts": "2026-12-18T01:34:35Z", "action": "T007", "status": "done", "files": ["tests/test_context_manifest.py"]}
+{"ts": "2026-12-18T01:34:35Z", "action": "T008", "status": "done", "files": ["src/gameforge/io_utils.py"]}
+{"ts": "2026-12-18T01:34:35Z", "action": "T009", "status": "done", "files": ["src/gameforge/state.py"]}
+{"ts": "2026-12-18T01:34:35Z", "action": "T010", "status": "done", "files": ["src/gameforge/checkpoints.py"]}
+{"ts": "2026-12-18T01:34:35Z", "action": "T011", "status": "done", "files": ["src/gameforge/context.py"]}
+{"ts": "2026-12-18T01:34:35Z", "action": "T012", "status": "done", "files": ["src/gameforge/cli.py"]}
+{"ts": "2026-12-18T01:34:35Z", "action": "T013", "status": "done", "files": ["tests/test_cli_end_to_end.py"]}
+{"ts": "2026-12-18T01:34:35Z", "action": "T014", "status": "done", "files": ["README.md"]}

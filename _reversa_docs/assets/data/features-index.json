@@ -1,0 +1,201 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-12-18T00:02:01-03:00",
+  "projectName": "GameForge",
+  "totalFeatures": 8,
+  "specs": [
+    {
+      "slug": "001-cli-state-engine",
+      "number": "001",
+      "version": "v1.0",
+      "title": "CLI e Motor de Estado",
+      "summary": "Base executavel em Python 3.10+ (zero dependencias) com inicializacao de projetos, escrita atomica de state.json, checkpoints com rotacao, rollback seguro e manifesto minimo de contexto.",
+      "commands": [
+        "gameforge init",
+        "gameforge status",
+        "gameforge resume",
+        "gameforge checkpoint save/list",
+        "gameforge rollback",
+        "gameforge context"
+      ],
+      "href": "features/001-cli-state-engine.html",
+      "codeModules": 8,
+      "testModules": 11,
+      "codeLoc": 1743,
+      "testLoc": 781,
+      "complexity": 276,
+      "tests": 24,
+      "files": [
+        "src/gameforge/__init__.py",
+        "src/gameforge/__main__.py",
+        "src/gameforge/checkpoints.py",
+        "src/gameforge/cli.py",
+        "src/gameforge/context.py",
+        "src/gameforge/errors.py",
+        "src/gameforge/io_utils.py",
+        "src/gameforge/state.py"
+      ]
+    },
+    {
+      "slug": "002-artifact-templates-validator",
+      "number": "002",
+      "version": "v1.0",
+      "title": "Templates e Validador de Artefatos",
+      "summary": "8 templates Markdown oficiais das 7 fases, validador deterministico local (score 0 a 100 >= 80, bloqueadores de QA e pendencias de release) e gerador compacto de context-digest.md (<= 120 linhas).",
+      "commands": [
+        "gameforge template list",
+        "gameforge template init",
+        "gameforge validate",
+        "gameforge digest build"
+      ],
+      "href": "features/002-artifact-templates-validator.html",
+      "codeModules": 3,
+      "testModules": 3,
+      "codeLoc": 691,
+      "testLoc": 286,
+      "complexity": 120,
+      "tests": 14,
+      "files": [
+        "src/gameforge/digest.py",
+        "src/gameforge/templates.py",
+        "src/gameforge/validator.py"
+      ]
+    },
+    {
+      "slug": "003-studio-agents-registry",
+      "number": "003",
+      "version": "v1.0",
+      "title": "Registro de 19 Agentes e Instalador de Skills",
+      "summary": "Catalogo completo dos 19 agentes de estudio em 3 Tiers e instalador transacional de Agent Skills (8 skills raiz + 19 agentes) com protecao SHA-256 contra sobrescrita e remocao limpa.",
+      "commands": [
+        "gameforge agents list",
+        "gameforge agents show",
+        "gameforge skills install",
+        "gameforge skills status",
+        "gameforge skills uninstall"
+      ],
+      "href": "features/003-studio-agents-registry.html",
+      "codeModules": 2,
+      "testModules": 2,
+      "codeLoc": 850,
+      "testLoc": 150,
+      "complexity": 96,
+      "tests": 11,
+      "files": [
+        "src/gameforge/agents.py",
+        "src/gameforge/skills_installer.py"
+      ]
+    },
+    {
+      "slug": "004-engine-adapter-advisor",
+      "number": "004",
+      "version": "v1.0",
+      "title": "Engine Advisor e Wrappers 2D",
+      "summary": "Recomendacao agnostica de engine 2D (web-html5 com build desktop Electron/Tauri, pygame, godot4-2d, custom), verificacao de ambiente e comandos unificados de execucao, teste e build.",
+      "commands": [
+        "gameforge env check",
+        "gameforge env verify",
+        "gameforge engine recommend/select",
+        "gameforge run",
+        "gameforge test",
+        "gameforge build"
+      ],
+      "href": "features/004-engine-adapter-advisor.html",
+      "codeModules": 1,
+      "testModules": 1,
+      "codeLoc": 449,
+      "testLoc": 125,
+      "complexity": 65,
+      "tests": 7,
+      "files": [
+        "src/gameforge/engine_advisor.py"
+      ]
+    },
+    {
+      "slug": "005-pipeline-orchestrator",
+      "number": "005",
+      "version": "v1.0",
+      "title": "Orquestrador do Pipeline de 7 Fases",
+      "summary": "Maquina de estados das 7 fases com gates rigorosos, plano de arte/audio sempre exigido (aceitando N/A com justificativa), fila de 1 feature por vez sincronizada em backlog.md e reabertura segura de fases.",
+      "commands": [
+        "gameforge next",
+        "gameforge phase advance",
+        "gameforge phase reopen",
+        "gameforge feature add/start/complete/list"
+      ],
+      "href": "features/005-pipeline-orchestrator.html",
+      "codeModules": 1,
+      "testModules": 1,
+      "codeLoc": 534,
+      "testLoc": 147,
+      "complexity": 101,
+      "tests": 5,
+      "files": [
+        "src/gameforge/pipeline.py"
+      ]
+    },
+    {
+      "slug": "006-starter-scaffolding",
+      "number": "006",
+      "version": "v1.1",
+      "title": "Starter Scaffolding Jogavel",
+      "summary": "Gerador automatico de esqueleto jogavel minimo adaptado a engine escolhida (web-html5, pygame ou godot4-2d), eliminando a barreira inicial da tela em branco na Fase 3.",
+      "commands": [
+        "gameforge scaffold"
+      ],
+      "href": "features/006-starter-scaffolding.html",
+      "codeModules": 1,
+      "testModules": 1,
+      "codeLoc": 373,
+      "testLoc": 116,
+      "complexity": 22,
+      "tests": 5,
+      "files": [
+        "src/gameforge/scaffolder.py"
+      ]
+    },
+    {
+      "slug": "007-procedural-assets-generator",
+      "number": "007",
+      "version": "v1.2",
+      "title": "Gerador Procedural de Assets (PNG e WAV)",
+      "summary": "Encoder PNG RGBA e sintetizador WAV 16-bit PCM 100% em Python stdlib (6 sprites pixel art x 4 paletas e 6 efeitos sonoros), escrita binaria atomica e manifesto assets/assets-manifest.json.",
+      "commands": [
+        "gameforge assets list",
+        "gameforge assets sprite",
+        "gameforge assets sfx",
+        "gameforge assets generate-pack"
+      ],
+      "href": "features/007-procedural-assets-generator.html",
+      "codeModules": 1,
+      "testModules": 1,
+      "codeLoc": 424,
+      "testLoc": 113,
+      "complexity": 37,
+      "tests": 5,
+      "files": [
+        "src/gameforge/assets_gen.py"
+      ]
+    },
+    {
+      "slug": "008-interactive-wizard",
+      "number": "008",
+      "version": "v1.3",
+      "title": "Wizard Interativo para Iniciantes",
+      "summary": "Interface de menus numerados em portugues simples que unifica todos os 7 modulos anteriores, guiando criadores leigos passo a passo sem precisar decorar subcomandos ou flags.",
+      "commands": [
+        "gameforge wizard"
+      ],
+      "href": "features/008-interactive-wizard.html",
+      "codeModules": 1,
+      "testModules": 1,
+      "codeLoc": 289,
+      "testLoc": 85,
+      "complexity": 64,
+      "tests": 4,
+      "files": [
+        "src/gameforge/wizard.py"
+      ]
+    }
+  ]
+}

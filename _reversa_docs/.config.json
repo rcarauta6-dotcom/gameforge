@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-12-17T23:52:48-03:00",
+  "reversa": {
+    "version": "1.3.6"
+  },
+  "projectName": "GameForge",
+  "interview": {
+    "readerProfile": "novo_dev",
+    "depth": "full",
+    "visualStyle": "exploratory"
+  },
+  "seed": {
+    "hash": "sha256:8a35f152d405a825accb18cda73897abf2a5de8bffb9918d32dde6f5b2f274ec",
+    "source": "project_name",
+    "explicitOverride": null
+  },
+  "knowledgeSources": {
+    "soul": false,
+    "chronicle": false,
+    "topology": false,
+    "sddSpecs": [
+      "001-cli-state-engine",
+      "002-artifact-templates-validator",
+      "003-studio-agents-registry",
+      "004-engine-adapter-advisor",
+      "005-pipeline-orchestrator",
+      "006-starter-scaffolding",
+      "007-procedural-assets-generator",
+      "008-interactive-wizard"
+    ],
+    "sourceCode": true
+  },
+  "pagesPlanned": [
+    "arquitetura.html",
+    "modulos.html",
+    "metricas.html",
+    "glossario.html",
+    "deck.html",
+    "features/001-cli-state-engine.html",
+    "features/002-artifact-templates-validator.html",
+    "features/003-studio-agents-registry.html",
+    "features/004-engine-adapter-advisor.html",
+    "features/005-pipeline-orchestrator.html",
+    "features/006-starter-scaffolding.html",
+    "features/007-procedural-assets-generator.html",
+    "features/008-interactive-wizard.html",
+    "index.html"
+  ],
+  "pagesOmitted": [
+    {
+      "page": "topologia.html",
+      "reason": "_reversa_sdd/architecture.md ausente (projeto greenfield sem extração reversa)"
+    },
+    {
+      "page": "timeline.html",
+      "reason": ".reversa/chronicle.md ausente (nenhuma crônica gerada)"
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+{"ts": "2026-12-18T12:54:00Z", "action": "T001", "status": "done", "files": ["src/gameforge/state.py"]}
+{"ts": "2026-12-18T12:54:30Z", "action": "T002", "status": "done", "files": ["src/gameforge/engine_advisor.py"]}
+{"ts": "2026-12-18T12:55:00Z", "action": "T003", "status": "done", "files": ["src/gameforge/scaffolder.py"]}
+{"ts": "2026-12-18T12:56:00Z", "action": "T004", "status": "done", "files": ["src/gameforge/mcp_server.py"]}
+{"ts": "2026-12-18T12:56:30Z", "action": "T005", "status": "done", "files": ["src/gameforge/skills_installer.py"]}
+{"ts": "2026-12-18T12:57:00Z", "action": "T006", "status": "done", "files": ["src/gameforge/cli.py", "src/gameforge/wizard.py"]}
+{"ts": "2026-12-18T12:58:00Z", "action": "T007", "status": "done", "files": ["tests/test_mcp_server.py", "tests/test_cli_mcp.py", "tests/test_scaffolder.py", "tests/test_engine_advisor.py", "tests/test_cli_engine_advisor.py", "tests/test_skills_installer.py", "tests/test_cli_agents_skills.py"]}
+{"ts": "2026-12-18T12:59:00Z", "action": "T008", "status": "done", "files": ["README.md", "_reversa_sdd/addenda/010-unity-unreal-mcp-support.md"]}

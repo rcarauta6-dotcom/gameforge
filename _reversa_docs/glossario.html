@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="reversa-category" content="diagram">
+  <meta name="reversa-producer-agent" content="reversa-docs-storyteller">
+  <meta name="reversa-template" content="glossario">
+  <meta name="reversa-visual-style" content="exploratory">
+  <title>Glossario do Dominio | GameForge</title>
+  <link rel="stylesheet" href="assets/css/reversa-docs.css">
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/nav.js"></script>
+  <style>
+    .rv-search-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      margin-bottom: 18px;
+    }
+    .rv-search-bar input {
+      flex: 1 1 280px;
+      padding: 11px 14px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      font-size: 14.5px;
+    }
+    .rv-cat-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 22px;
+    }
+    .rv-cat-btn {
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-surface);
+      color: var(--text-secondary);
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .rv-cat-btn.active {
+      background: var(--accent-cyan);
+      color: #04121f;
+      border-color: transparent;
+    }
+    .rv-concept-card {
+      scroll-margin-top: 84px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .rv-concept-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    .rv-concept-head h3 {
+      margin: 0;
+      font-size: 17px;
+      color: var(--text-primary);
+    }
+    .rv-concept-anchor {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--text-muted);
+      margin-top: 10px;
+    }
+  </style>
+</head>
+<body data-page-id="glossario" data-style="exploratory">
+  <header class="rv-header">
+    <a class="rv-brand" href="index.html">
+      <span class="rv-brand-seal"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="Selo generativo GameForge (8a35f152)">
+<defs>
+  <radialGradient id="gfMini-bg" cx="50%" cy="45%" r="60%">
+    <stop offset="0%" stop-color="#172544"/>
+    <stop offset="65%" stop-color="#0b1224"/>
+    <stop offset="100%" stop-color="#070b14"/>
+  </radialGradient>
+  <linearGradient id="gfMini-stroke" x1="0%" y1="0%" x2="100%" y2="100%">
+    <stop offset="0%" stop-color="#38bdf8"/>
+    <stop offset="55%" stop-color="#a78bfa"/>
+    <stop offset="100%" stop-color="#fb7185"/>
+  </linearGradient>
+</defs>
+<rect width="64" height="64" rx="10.2" fill="url(#gfMini-bg)"/>
+<circle cx="32.0" cy="32.0" r="10.8" fill="none" stroke="#38bdf8" stroke-width="2.05" stroke-opacity="0.72"/>
+<circle cx="32.0" cy="32.0" r="16.6" fill="none" stroke="#a78bfa" stroke-width="2.05" stroke-opacity="0.65"/>
+<circle cx="32.0" cy="32.0" r="22.4" fill="none" stroke="#fb7185" stroke-width="2.05" stroke-opacity="0.57"/>
+<circle cx="32.0" cy="32.0" r="28.2" fill="none" stroke="#38bdf8" stroke-width="2.05" stroke-opacity="0.50"/>
+<polygon points="44.6,36.8 36.1,44.9 24.5,43.2 18.5,33.1 22.7,22.2 33.9,18.6 43.7,25.2" fill="rgba(56,189,248,0.12)" stroke="url(#gfMini-stroke)" stroke-width="2.88" stroke-linejoin="round"/>
+<polygon points="36.8,37.1 31.0,39.0 25.9,35.6 25.4,29.5 29.9,25.3 35.9,26.2 39.0,31.4" fill="rgba(167,139,250,0.18)" stroke="#f8fafc" stroke-width="1.79" stroke-opacity="0.75" stroke-linejoin="round"/>
+<circle cx="52.5" cy="39.9" r="3.5" fill="#38bdf8" fill-opacity="0.92"/>
+<circle cx="14.9" cy="45.8" r="3.5" fill="#a78bfa" fill-opacity="0.92"/>
+<circle cx="28.6" cy="10.3" r="3.5" fill="#fb7185" fill-opacity="0.92"/>
+<circle cx="32.0" cy="32.0" r="5.8" fill="#f8fafc"/>
+</svg></span>
+      <span>GameForge</span>
+      <span class="rv-brand-badge">Glossario</span>
+    </a>
+    <nav class="rv-nav" aria-label="Navegacao principal">
+      <a href="index.html" data-page="index">Inicio</a>
+      <a href="arquitetura.html" data-page="arquitetura">Arquitetura 3D</a>
+      <a href="modulos.html" data-page="modulos">Modulos 2D</a>
+      <a href="metricas.html" data-page="metricas">Metricas</a>
+      <a href="glossario.html" data-page="glossario">Glossario</a>
+      <a href="deck.html" data-page="deck">Apresentacao</a>
+    </nav>
+  </header>
+
+  <main class="rv-main">
+    <section class="rv-hero" style="grid-template-columns: 1fr;">
+      <div>
+        <span class="rv-eyebrow">Vocabulario do Sistema</span>
+        <h1>Glossario Interativo do GameForge</h1>
+        <p>
+          Guia rapido de conceitos, agentes, fases e artefatos para qualquer pessoa entender como o GameForge funciona em poucos minutos.
+          Cada termo possui ancora direta para compartilhamento.
+        </p>
+      </div>
+    </section>
+
+    <div class="rv-search-bar">
+      <input id="rv-glossary-search" type="search" placeholder="Buscar por termo, agente, fase ou definicao (ex: checkpoint, tier, gdd)...">
+      <span class="rv-badge" id="rv-glossary-count">0 conceitos</span>
+    </div>
+
+    <div class="rv-cat-pills" id="rv-cat-pills" role="tablist" aria-label="Categorias do glossario"></div>
+
+    <section class="rv-grid-3" id="rv-glossary-grid" aria-live="polite"></section>
+
+    <footer class="rv-footer">
+      <span>GameForge | Glossario do dominio</span>
+      <span>Busca 100% cliente-side e offline (window.RV_DATA.glossary)</span>
+    </footer>
+  </main>
+
+  <script>
+  (function () {
+    var rv = window.RV_DATA || {};
+    var doc = rv.glossary;
+    var grid = document.getElementById("rv-glossary-grid");
+    var pillsEl = document.getElementById("rv-cat-pills");
+    var searchEl = document.getElementById("rv-glossary-search");
+    var countEl = document.getElementById("rv-glossary-count");
+
+    if (!doc || !Array.isArray(doc.concepts)) {
+      grid.innerHTML = '<div class="rv-card">Dados do glossario indisponiveis em window.RV_DATA.glossary.</div>';
+      return;
+    }
+
+    var activeCategory = "Todas";
+    var categories = ["Todas"].concat(doc.categories || []);
+
+    function renderPills() {
+      pillsEl.innerHTML = "";
+      categories.forEach(function (cat) {
+        var btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "rv-cat-btn" + (cat === activeCategory ? " active" : "");
+        btn.textContent = cat;
+        btn.addEventListener("click", function () {
+          activeCategory = cat;
+          renderPills();
+          renderCards();
+        });
+        pillsEl.appendChild(btn);
+      });
+    }
+
+    function renderCards() {
+      var q = (searchEl.value || "").trim().toLowerCase();
+      var list = doc.concepts.filter(function (c) {
+        if (activeCategory !== "Todas" && c.category !== activeCategory) return false;
+        if (!q) return true;
+        return c.term.toLowerCase().indexOf(q) !== -1 ||
+          c.definition.toLowerCase().indexOf(q) !== -1 ||
+          c.category.toLowerCase().indexOf(q) !== -1;
+      });
+
+      countEl.textContent = list.length + " de " + doc.concepts.length + " conceitos";
+      if (list.length === 0) {
+        grid.innerHTML = '<div class="rv-card" style="grid-column:1/-1;">Nenhum conceito encontrado para o filtro atual.</div>';
+        return;
+      }
+
+      grid.innerHTML = list.map(function (c) {
+        return '<article class="rv-card rv-concept-card" id="concept-' + c.slug + '">' +
+          '<div>' +
+            '<div class="rv-concept-head">' +
+              '<h3>' + c.term + '</h3>' +
+              '<span class="rv-badge violet">' + c.category + '</span>' +
+            '</div>' +
+            '<p>' + c.definition + '</p>' +
+          '</div>' +
+          '<a class="rv-concept-anchor" href="#concept-' + c.slug + '">#concept-' + c.slug + '</a>' +
+        '</article>';
+      }).join("");
+    }
+
+    searchEl.addEventListener("input", renderCards);
+    renderPills();
+    renderCards();
+  })();
+  </script>
+</body>
+</html>

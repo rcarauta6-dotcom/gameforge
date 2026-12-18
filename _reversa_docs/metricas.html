@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="reversa-category" content="diagram">
+  <meta name="reversa-producer-agent" content="reversa-docs-analyst">
+  <meta name="reversa-template" content="metricas">
+  <meta name="reversa-visual-style" content="exploratory">
+  <title>Metricas e Dashboards | GameForge</title>
+  <link rel="stylesheet" href="assets/css/reversa-docs.css">
+  <script src="assets/vendor/highcharts.js"></script>
+  <script src="assets/vendor/highcharts-accessibility.js"></script>
+  <script src="assets/vendor/highcharts-exporting.js"></script>
+  <script src="assets/vendor/highcharts-treemap.js"></script>
+  <script src="assets/vendor/highcharts-sankey.js"></script>
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/nav.js"></script>
+  <style>
+    .rv-chart-box {
+      width: 100%;
+      height: 390px;
+    }
+    .rv-chart-box.tall {
+      height: 430px;
+    }
+    .rv-chart-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    .rv-chart-head h2 {
+      font-size: 17px;
+      margin: 0;
+    }
+    .rv-table-wrap {
+      overflow-x: auto;
+    }
+    .rv-filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+      align-items: center;
+    }
+    .rv-filter-bar input,
+    .rv-filter-bar select {
+      padding: 8px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-canvas);
+      color: var(--text-primary);
+      font-size: 13.5px;
+    }
+  </style>
+</head>
+<body data-page-id="metricas" data-style="exploratory">
+  <header class="rv-header">
+    <a class="rv-brand" href="index.html">
+      <span class="rv-brand-seal"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="Selo generativo GameForge (8a35f152)">
+<defs>
+  <radialGradient id="gfMini-bg" cx="50%" cy="45%" r="60%">
+    <stop offset="0%" stop-color="#172544"/>
+    <stop offset="65%" stop-color="#0b1224"/>
+    <stop offset="100%" stop-color="#070b14"/>
+  </radialGradient>
+  <linearGradient id="gfMini-stroke" x1="0%" y1="0%" x2="100%" y2="100%">
+    <stop offset="0%" stop-color="#38bdf8"/>
+    <stop offset="55%" stop-color="#a78bfa"/>
+    <stop offset="100%" stop-color="#fb7185"/>
+  </linearGradient>
+</defs>
+<rect width="64" height="64" rx="10.2" fill="url(#gfMini-bg)"/>
+<circle cx="32.0" cy="32.0" r="10.8" fill="none" stroke="#38bdf8" stroke-width="2.05" stroke-opacity="0.72"/>
+<circle cx="32.0" cy="32.0" r="16.6" fill="none" stroke="#a78bfa" stroke-width="2.05" stroke-opacity="0.65"/>
+<circle cx="32.0" cy="32.0" r="22.4" fill="none" stroke="#fb7185" stroke-width="2.05" stroke-opacity="0.57"/>
+<circle cx="32.0" cy="32.0" r="28.2" fill="none" stroke="#38bdf8" stroke-width="2.05" stroke-opacity="0.50"/>
+<polygon points="44.6,36.8 36.1,44.9 24.5,43.2 18.5,33.1 22.7,22.2 33.9,18.6 43.7,25.2" fill="rgba(56,189,248,0.12)" stroke="url(#gfMini-stroke)" stroke-width="2.88" stroke-linejoin="round"/>
+<polygon points="36.8,37.1 31.0,39.0 25.9,35.6 25.4,29.5 29.9,25.3 35.9,26.2 39.0,31.4" fill="rgba(167,139,250,0.18)" stroke="#f8fafc" stroke-width="1.79" stroke-opacity="0.75" stroke-linejoin="round"/>
+<circle cx="52.5" cy="39.9" r="3.5" fill="#38bdf8" fill-opacity="0.92"/>
+<circle cx="14.9" cy="45.8" r="3.5" fill="#a78bfa" fill-opacity="0.92"/>
+<circle cx="28.6" cy="10.3" r="3.5" fill="#fb7185" fill-opacity="0.92"/>
+<circle cx="32.0" cy="32.0" r="5.8" fill="#f8fafc"/>
+</svg></span>
+      <span>GameForge</span>
+      <span class="rv-brand-badge">Metricas</span>
+    </a>
+    <nav class="rv-nav" aria-label="Navegacao principal">
+      <a href="index.html" data-page="index">Inicio</a>
+      <a href="arquitetura.html" data-page="arquitetura">Arquitetura 3D</a>
+      <a href="modulos.html" data-page="modulos">Modulos 2D</a>
+      <a href="metricas.html" data-page="metricas">Metricas</a>
+      <a href="glossario.html" data-page="glossario">Glossario</a>
+      <a href="deck.html" data-page="deck">Apresentacao</a>
+    </nav>
+  </header>
+
+  <main class="rv-main">
+    <section class="rv-hero" style="grid-template-columns: 1fr;">
+      <div>
+        <span class="rv-eyebrow">Analise Quantitativa do Codigo</span>
+        <h1>Dashboard de Metricas do GameForge</h1>
+        <p>
+          Raio-X completo extraido por analise estatica AST do codigo Python e da suite de testes unitarios.
+          Todos os graficos rodam 100% offline com exportacao interativa em PNG, SVG e CSV.
+        </p>
+      </div>
+    </section>
+
+    <section class="rv-kpi-grid" id="kpi-grid" aria-label="Indicadores principais"></section>
+
+    <section class="rv-grid-2">
+      <article class="rv-card">
+        <div class="rv-chart-head">
+          <h2>1. Treemap de LOC por Camada e Modulo</h2>
+          <span class="rv-badge">Drill-down</span>
+        </div>
+        <div id="chart-treemap" class="rv-chart-box"></div>
+      </article>
+
+      <article class="rv-card">
+        <div class="rv-chart-head">
+          <h2>2. Complexidade Ciclomatica (Modulos de Producao)</h2>
+          <span class="rv-badge violet">AST</span>
+        </div>
+        <div id="chart-complexity" class="rv-chart-box"></div>
+      </article>
+    </section>
+
+    <section class="rv-grid-2">
+      <article class="rv-card">
+        <div class="rv-chart-head">
+          <h2>3. Distribuicao de Tamanho (Histograma LOC)</h2>
+          <span class="rv-badge emerald">Codigo vs Testes</span>
+        </div>
+        <div id="chart-histogram" class="rv-chart-box"></div>
+      </article>
+
+      <article class="rv-card">
+        <div class="rv-chart-head">
+          <h2>4. Fluxo de Dependencias entre Camadas</h2>
+          <span class="rv-badge amber">0 Ciclos</span>
+        </div>
+        <div id="chart-sankey" class="rv-chart-box"></div>
+      </article>
+    </section>
+
+    <section class="rv-grid-2">
+      <article class="rv-card">
+        <div class="rv-chart-head">
+          <h2>5. Volume e Testes por Feature (001 a 008)</h2>
+          <span class="rv-badge">8 Modulos</span>
+        </div>
+        <div id="chart-features" class="rv-chart-box tall"></div>
+      </article>
+
+      <article class="rv-card">
+        <div class="rv-chart-head">
+          <h2>6. Mapa de Acoplamento (Fan-out vs Fan-in)</h2>
+          <span class="rv-badge violet">Nucleo vs Entrada</span>
+        </div>
+        <div id="chart-coupling" class="rv-chart-box tall"></div>
+      </article>
+    </section>
+
+    <section class="rv-card">
+      <div class="rv-chart-head">
+        <h2>Tabela Detalhada dos Modulos de Producao</h2>
+        <span class="rv-badge" id="table-count">18 modulos</span>
+      </div>
+      <div class="rv-filter-bar">
+        <input id="tbl-search" type="search" placeholder="Filtrar modulo por nome ou camada...">
+        <select id="tbl-sort">
+          <option value="complexity">Ordenar por Complexidade</option>
+          <option value="loc">Ordenar por LOC</option>
+          <option value="fanIn">Ordenar por Fan-in</option>
+          <option value="fanOut">Ordenar por Fan-out</option>
+          <option value="functions">Ordenar por Funcoes</option>
+        </select>
+      </div>
+      <div class="rv-table-wrap">
+        <table class="rv-table">
+          <thead>
+            <tr>
+              <th>Modulo</th>
+              <th>Camada</th>
+              <th>LOC</th>
+              <th>Complexidade</th>
+              <th>Funcoes</th>
+              <th>Fan-in</th>
+              <th>Fan-out</th>
+            </tr>
+          </thead>
+          <tbody id="modules-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <footer class="rv-footer">
+      <span>GameForge | Metricas geradas pelo Reversa Docs Analyst</span>
+      <span>Highcharts 11.4.8 local (100% offline)</span>
+    </footer>
+  </main>
+
+  <script>
+  (function () {
+    var rv = window.RV_DATA || {};
+    var metrics = rv.metrics;
+    var kpiGrid = document.getElementById("kpi-grid");
+
+    if (!metrics || typeof Highcharts === "undefined") {
+      kpiGrid.innerHTML = '<div class="rv-card" style="grid-column:1/-1;border-color:rgba(251,113,133,0.45);">' +
+        '<strong style="color:#fb7185;">Dados ou Highcharts indisponiveis.</strong> ' +
+        'Verifique assets/vendor/highcharts.js e assets/js/data.js.</div>';
+      return;
+    }
+
+    var s = metrics.summary || {};
+    var kpis = [
+      { label: "Codigo de Producao", value: (s.codeLoc || 0).toLocaleString("pt-BR"), sub: (s.codeModules || 0) + " arquivos Python" },
+      { label: "Suite de Testes", value: String(s.totalTests || 0) + " / " + String(s.totalTests || 0), sub: (s.testLoc || 0).toLocaleString("pt-BR") + " LOC em " + (s.testModules || 0) + " arquivos" },
+      { label: "Complexidade Media", value: String(s.avgComplexity || 0), sub: (s.totalFunctions || 0) + " funcoes e " + (s.totalClasses || 0) + " classes" },
+      { label: "Dependencias Internas", value: String(s.totalEdges || 0), sub: String(s.cycles || 0) + " ciclos arquiteturais" },
+      { label: "Dependencias Externas", value: String(s.externalDeps || 0), sub: "100% Python stdlib" },
+      { label: "Nota Media das Specs", value: String(s.specScoreAvg || 100) + "/100", sub: "5 specs SDD + 8 adendos" }
+    ];
+
+    kpis.forEach(function (k) {
+      var el = document.createElement("div");
+      el.className = "rv-kpi-card";
+      el.innerHTML = '<div class="rv-kpi-label">' + k.label + '</div>' +
+        '<div class="rv-kpi-value">' + k.value + '</div>' +
+        '<div class="rv-kpi-sub">' + k.sub + '</div>';
+      kpiGrid.appendChild(el);
+    });
+
+    // Tema escuro global Highcharts consistente com o tema Exploratory
+    Highcharts.setOptions({
+      chart: {
+        backgroundColor: "transparent",
+        style: { fontFamily: "Inter, Segoe UI, system-ui, sans-serif" }
+      },
+      title: { text: null },
+      credits: { enabled: false },
+      legend: {
+        itemStyle: { color: "#cbd5e1", fontWeight: "500" },
+        itemHoverStyle: { color: "#ffffff" }
+      },
+      xAxis: {
+        labels: { style: { color: "#94a3b8", fontSize: "11px" } },
+        lineColor: "rgba(148,163,184,0.22)",
+        tickColor: "rgba(148,163,184,0.22)",
+        title: { style: { color: "#94a3b8" } }
+      },
+      yAxis: {
+        gridLineColor: "rgba(148,163,184,0.12)",
+        labels: { style: { color: "#94a3b8", fontSize: "11px" } },
+        title: { style: { color: "#94a3b8" } }
+      },
+      tooltip: {
+        backgroundColor: "rgba(7, 11, 20, 0.95)",
+        borderColor: "rgba(56, 189, 248, 0.5)",
+        style: { color: "#f1f5f9", fontSize: "12.5px" }
+      },
+      exporting: {
+        buttons: {
+          contextButton: {
+            symbolStroke: "#94a3b8",
+            theme: { fill: "rgba(21, 32, 56, 0.7)", states: { hover: { fill: "rgba(56, 189, 248, 0.25)" } } }
+          }
+        }
+      },
+      lang: {
+        thousandsSep: ".",
+        decimalPoint: ","
+      }
+    });
+
+    // 1. Treemap hierarquico (Camada -> Modulos)
+    var treemapPoints = [];
+    (metrics.treemap_loc_by_folder || []).forEach(function (grp) {
+      treemapPoints.push({
+        id: "layer_" + grp.folder,
+        name: grp.label,
+        color: grp.color
+      });
+      (grp.children || []).forEach(function (ch) {
+        treemapPoints.push({
+          name: ch.name,
+          parent: "layer_" + grp.folder,
+          value: Math.max(1, ch.loc),
+          custom: { id: ch.id, complexity: ch.complexity, functions: ch.functions }
+        });
+      });
+    });
+
+    Highcharts.chart("chart-treemap", {
+      series: [{
+        type: "treemap",
+        layoutAlgorithm: "squarified",
+        allowTraversingTree: true,
+        animationLimit: 500,
+        dataLabels: { enabled: false },
+        levels: [{
+          level: 1,
+          dataLabels: {
+            enabled: true,
+            align: "left",
+            verticalAlign: "top",
+            style: { fontSize: "12px", fontWeight: "700", textOutline: "none", color: "#ffffff" }
+          },
+          borderWidth: 2,
+          borderColor: "#070b14"
+        }, {
+          level: 2,
+          borderWidth: 1,
+          borderColor: "rgba(7,11,20,0.65)",
+          dataLabels: {
+            enabled: true,
+            style: { fontSize: "10.5px", fontWeight: "500", textOutline: "none", color: "#f8fafc" }
+          }
+        }],
+        data: treemapPoints
+      }],
+      tooltip: {
+        pointFormatter: function () {
+          if (this.custom) {
+            return "<b>" + this.custom.id + "</b><br/>LOC: <b>" + this.value + "</b> | Complexidade: <b>" + this.custom.complexity + "</b> | Funcoes: <b>" + this.custom.functions + "</b>";
+          }
+          return "<b>" + this.name + "</b><br/>LOC acumulado: <b>" + this.value + "</b> (clique para abrir)";
+        }
+      }
+    });
+
+    // 2. Top Complexidade
+    var topCx = (metrics.top_complexity || []).slice(0, 14);
+    Highcharts.chart("chart-complexity", {
+      chart: { type: "bar" },
+      xAxis: {
+        categories: topCx.map(function (m) { return m.shortName; })
+      },
+      yAxis: {
+        min: 0,
+        title: { text: "Complexidade ciclomatica (AST)" }
+      },
+      legend: { enabled: false },
+      series: [{
+        name: "Complexidade",
+        data: topCx.map(function (m) {
+          var color = m.complexity > 90 ? "#fb7185" : (m.complexity > 50 ? "#fbbf24" : (m.complexity > 25 ? "#38bdf8" : "#34d399"));
+          return { y: m.complexity, color: color, custom: m };
+        }),
+        dataLabels: {
+          enabled: true,
+          style: { color: "#e2e8f0", textOutline: "none", fontSize: "11px" }
+        }
+      }],
+      tooltip: {
+        pointFormatter: function () {
+          var m = this.custom;
+          return "<b>" + m.id + "</b><br/>Complexidade: <b>" + m.complexity + "</b><br/>LOC: <b>" + m.loc + "</b> | Funcoes: <b>" + m.functions + "</b>";
+        }
+      }
+    });
+
+    // 3. Histograma de LOC
+    var hist = metrics.loc_histogram || { labels: [], countsCode: [], countsTest: [] };
+    Highcharts.chart("chart-histogram", {
+      chart: { type: "column" },
+      xAxis: {
+        categories: hist.labels,
+        title: { text: "Faixa de linhas de codigo (LOC)" }
+      },
+      yAxis: {
+        min: 0,
+        allowDecimals: false,
+        title: { text: "Quantidade de modulos" }
+      },
+      plotOptions: {
+        column: { stacking: "normal", borderWidth: 0, borderRadius: 4 }
+      },
+      series: [
+        { name: "Codigo de producao", data: hist.countsCode, color: "#38bdf8" },
+        { name: "Arquivos de teste", data: hist.countsTest, color: "#a78bfa" }
+      ]
+    });
+
+    // 4. Sankey Dependencias entre Camadas
+    var sk = metrics.dependency_sankey || { nodes: [], links: [] };
+    Highcharts.chart("chart-sankey", {
+      series: [{
+        type: "sankey",
+        name: "Imports entre camadas",
+        keys: ["from", "to", "weight"],
+        data: (sk.links || []).map(function (l) { return [l.source, l.target, l.value]; }),
+        colors: ["#38bdf8", "#a78bfa", "#fb7185", "#34d399", "#fbbf24", "#f97316", "#64748b"],
+        dataLabels: {
+          style: { color: "#f8fafc", textOutline: "1px #070b14", fontSize: "11.5px" }
+        }
+      }],
+      tooltip: {
+        nodeFormat: "<b>{point.name}</b>: {point.sum} referencias",
+        pointFormat: "<b>{point.fromNode.name}</b> para <b>{point.toNode.name}</b>: <b>{point.weight}</b> imports"
+      }
+    });
+
+    // 5. Volume e Testes por Feature (001 a 008)
+    var feats = metrics.feature_breakdown || [];
+    Highcharts.chart("chart-features", {
+      chart: { type: "column" },
+      xAxis: {
+        categories: feats.map(function (f) { return f.label; }),
+        labels: { rotation: -22 }
+      },
+      yAxis: [{
+        min: 0,
+        title: { text: "Linhas de codigo (LOC)" }
+      }, {
+        min: 0,
+        opposite: true,
+        title: { text: "Testes unitarios" }
+      }],
+      plotOptions: {
+        column: { borderWidth: 0, borderRadius: 3 }
+      },
+      series: [
+        { name: "LOC Producao", data: feats.map(function (f) { return f.codeLoc; }), color: "#38bdf8", yAxis: 0 },
+        { name: "LOC Testes", data: feats.map(function (f) { return f.testLoc; }), color: "#64748b", yAxis: 0 },
+        { name: "Testes unitarios", type: "spline", data: feats.map(function (f) { return f.tests; }), color: "#34d399", yAxis: 1, marker: { radius: 5 } }
+      ]
+    });
+
+    // 6. Dispersao Acoplamento (Fan-out vs Fan-in)
+    var scatterPts = (metrics.coupling_scatter || []).map(function (m) {
+      return {
+        x: m.fanOut,
+        y: m.fanIn,
+        color: m.color,
+        marker: { radius: Math.max(5, Math.min(15, Math.sqrt(m.loc) * 0.45)) },
+        custom: m
+      };
+    });
+
+    Highcharts.chart("chart-coupling", {
+      chart: { type: "scatter", zoomType: "xy" },
+      xAxis: {
+        min: -0.5,
+        title: { text: "Fan-out (quantos modulos importa)" }
+      },
+      yAxis: {
+        min: -0.5,
+        title: { text: "Fan-in (por quantos modulos e importado)" }
+      },
+      legend: { enabled: false },
+      plotOptions: {
+        scatter: {
+          dataLabels: {
+            enabled: true,
+            format: "{point.custom.shortName}",
+            style: { color: "#cbd5e1", textOutline: "none", fontSize: "10.5px", fontWeight: "500" }
+          }
+        }
+      },
+      series: [{
+        name: "Modulos de producao",
+        data: scatterPts
+      }],
+      tooltip: {
+        pointFormatter: function () {
+          var m = this.custom;
+          return "<b>" + m.id + "</b> (" + m.layer + ")<br/>Fan-in: <b>" + m.fanIn + "</b> | Fan-out: <b>" + m.fanOut + "</b><br/>LOC: <b>" + m.loc + "</b> | Complexidade: <b>" + m.complexity + "</b>";
+        }
+      }
+    });
+
+    // Tabela interativa
+    var tbody = document.getElementById("modules-tbody");
+    var searchInput = document.getElementById("tbl-search");
+    var sortSelect = document.getElementById("tbl-sort");
+    var tableCount = document.getElementById("table-count");
+    var rowsData = (metrics.top_complexity || []).slice();
+
+    function renderTable() {
+      var q = (searchInput.value || "").trim().toLowerCase();
+      var key = sortSelect.value || "complexity";
+      var filtered = rowsData
+        .filter(function (m) {
+          return !q || m.id.toLowerCase().indexOf(q) !== -1 || m.layer.toLowerCase().indexOf(q) !== -1;
+        })
+        .sort(function (a, b) { return (b[key] || 0) - (a[key] || 0); });
+
+      tableCount.textContent = filtered.length + " modulos";
+      tbody.innerHTML = filtered.map(function (m) {
+        return "<tr>" +
+          "<td><code>" + m.id + "</code></td>" +
+          "<td>" + m.layer + "</td>" +
+          "<td>" + m.loc + "</td>" +
+          "<td><strong>" + m.complexity + "</strong></td>" +
+          "<td>" + m.functions + "</td>" +
+          "<td>" + m.fanIn + "</td>" +
+          "<td>" + m.fanOut + "</td>" +
+          "</tr>";
+      }).join("");
+    }
+
+    searchInput.addEventListener("input", renderTable);
+    sortSelect.addEventListener("change", renderTable);
+    renderTable();
+  })();
+  </script>
+</body>
+</html>

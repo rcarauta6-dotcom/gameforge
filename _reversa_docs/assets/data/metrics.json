@@ -1,0 +1,989 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-12-17T23:59:15-03:00",
+  "projectName": "GameForge",
+  "summary": {
+    "totalModules": 41,
+    "codeModules": 18,
+    "testModules": 23,
+    "totalLoc": 7219,
+    "codeLoc": 5353,
+    "testLoc": 1866,
+    "totalFunctions": 167,
+    "totalClasses": 30,
+    "totalComplexity": 781,
+    "avgComplexity": 43.4,
+    "totalEdges": 117,
+    "cycles": 0,
+    "totalTests": 80,
+    "externalDeps": 0,
+    "specScoreAvg": 100.0
+  },
+  "treemap_loc_by_folder": [
+    {
+      "folder": "tests",
+      "label": "Suite de Testes",
+      "color": "#64748b",
+      "loc": 1866,
+      "modules": 23,
+      "complexity": 207,
+      "children": [
+        {
+          "id": "tests/test_validator.py",
+          "name": "test_validator.py",
+          "loc": 158,
+          "complexity": 12,
+          "functions": 8
+        },
+        {
+          "id": "tests/test_pipeline.py",
+          "name": "test_pipeline.py",
+          "loc": 147,
+          "complexity": 10,
+          "functions": 5
+        },
+        {
+          "id": "tests/test_cli_end_to_end.py",
+          "name": "test_cli_end_to_end.py",
+          "loc": 134,
+          "complexity": 9,
+          "functions": 5
+        },
+        {
+          "id": "tests/test_engine_advisor.py",
+          "name": "test_engine_advisor.py",
+          "loc": 125,
+          "complexity": 13,
+          "functions": 7
+        },
+        {
+          "id": "tests/test_scaffolder.py",
+          "name": "test_scaffolder.py",
+          "loc": 116,
+          "complexity": 15,
+          "functions": 6
+        },
+        {
+          "id": "tests/test_assets_gen.py",
+          "name": "test_assets_gen.py",
+          "loc": 113,
+          "complexity": 19,
+          "functions": 6
+        },
+        {
+          "id": "tests/test_skills_installer.py",
+          "name": "test_skills_installer.py",
+          "loc": 97,
+          "complexity": 20,
+          "functions": 7
+        },
+        {
+          "id": "tests/test_checkpoints_and_rollback.py",
+          "name": "test_checkpoints_and_rollback.py",
+          "loc": 88,
+          "complexity": 15,
+          "functions": 5
+        },
+        {
+          "id": "tests/test_cli_pipeline.py",
+          "name": "test_cli_pipeline.py",
+          "loc": 86,
+          "complexity": 4,
+          "functions": 2
+        },
+        {
+          "id": "tests/test_wizard.py",
+          "name": "test_wizard.py",
+          "loc": 85,
+          "complexity": 7,
+          "functions": 8
+        },
+        {
+          "id": "tests/test_cli_engine_advisor.py",
+          "name": "test_cli_engine_advisor.py",
+          "loc": 77,
+          "complexity": 4,
+          "functions": 2
+        },
+        {
+          "id": "tests/test_context_manifest.py",
+          "name": "test_context_manifest.py",
+          "loc": 75,
+          "complexity": 6,
+          "functions": 2
+        },
+        {
+          "id": "tests/test_state_and_init.py",
+          "name": "test_state_and_init.py",
+          "loc": 75,
+          "complexity": 10,
+          "functions": 5
+        },
+        {
+          "id": "tests/test_templates.py",
+          "name": "test_templates.py",
+          "loc": 71,
+          "complexity": 11,
+          "functions": 5
+        },
+        {
+          "id": "tests/test_cli_templates_validator.py",
+          "name": "test_cli_templates_validator.py",
+          "loc": 64,
+          "complexity": 5,
+          "functions": 3
+        },
+        {
+          "id": "tests/test_io_utils.py",
+          "name": "test_io_utils.py",
+          "loc": 62,
+          "complexity": 15,
+          "functions": 5
+        },
+        {
+          "id": "tests/test_digest.py",
+          "name": "test_digest.py",
+          "loc": 57,
+          "complexity": 6,
+          "functions": 1
+        },
+        {
+          "id": "tests/test_agents.py",
+          "name": "test_agents.py",
+          "loc": 53,
+          "complexity": 8,
+          "functions": 5
+        },
+        {
+          "id": "tests/test_cli_assets.py",
+          "name": "test_cli_assets.py",
+          "loc": 52,
+          "complexity": 4,
+          "functions": 2
+        },
+        {
+          "id": "tests/test_cli_agents_skills.py",
+          "name": "test_cli_agents_skills.py",
+          "loc": 51,
+          "complexity": 5,
+          "functions": 2
+        },
+        {
+          "id": "tests/test_cli_scaffolder.py",
+          "name": "test_cli_scaffolder.py",
+          "loc": 45,
+          "complexity": 4,
+          "functions": 2
+        },
+        {
+          "id": "tests/test_cli_wizard.py",
+          "name": "test_cli_wizard.py",
+          "loc": 34,
+          "complexity": 4,
+          "functions": 1
+        },
+        {
+          "id": "tests/__init__.py",
+          "name": "__init__.py",
+          "loc": 1,
+          "complexity": 1,
+          "functions": 0
+        }
+      ]
+    },
+    {
+      "folder": "engines-assets",
+      "label": "Engines e Assets",
+      "color": "#f97316",
+      "loc": 1246,
+      "modules": 3,
+      "complexity": 124,
+      "children": [
+        {
+          "id": "src/gameforge/engine_advisor.py",
+          "name": "engine_advisor.py",
+          "loc": 449,
+          "complexity": 65,
+          "functions": 12
+        },
+        {
+          "id": "src/gameforge/assets_gen.py",
+          "name": "assets_gen.py",
+          "loc": 424,
+          "complexity": 37,
+          "functions": 8
+        },
+        {
+          "id": "src/gameforge/scaffolder.py",
+          "name": "scaffolder.py",
+          "loc": 373,
+          "complexity": 22,
+          "functions": 6
+        }
+      ]
+    },
+    {
+      "folder": "cli-ui",
+      "label": "CLI e Interface",
+      "color": "#38bdf8",
+      "loc": 1198,
+      "modules": 3,
+      "complexity": 195,
+      "children": [
+        {
+          "id": "src/gameforge/cli.py",
+          "name": "cli.py",
+          "loc": 890,
+          "complexity": 128,
+          "functions": 45
+        },
+        {
+          "id": "src/gameforge/wizard.py",
+          "name": "wizard.py",
+          "loc": 289,
+          "complexity": 64,
+          "functions": 10
+        },
+        {
+          "id": "src/gameforge/__main__.py",
+          "name": "__main__.py",
+          "loc": 19,
+          "complexity": 3,
+          "functions": 2
+        }
+      ]
+    },
+    {
+      "folder": "agents-skills",
+      "label": "Agentes e Skills",
+      "color": "#fbbf24",
+      "loc": 850,
+      "modules": 2,
+      "complexity": 96,
+      "children": [
+        {
+          "id": "src/gameforge/agents.py",
+          "name": "agents.py",
+          "loc": 436,
+          "complexity": 23,
+          "functions": 7
+        },
+        {
+          "id": "src/gameforge/skills_installer.py",
+          "name": "skills_installer.py",
+          "loc": 414,
+          "complexity": 73,
+          "functions": 11
+        }
+      ]
+    },
+    {
+      "folder": "core-state",
+      "label": "Estado e Persistencia",
+      "color": "#a78bfa",
+      "loc": 834,
+      "modules": 6,
+      "complexity": 145,
+      "children": [
+        {
+          "id": "src/gameforge/checkpoints.py",
+          "name": "checkpoints.py",
+          "loc": 252,
+          "complexity": 39,
+          "functions": 9
+        },
+        {
+          "id": "src/gameforge/state.py",
+          "name": "state.py",
+          "loc": 243,
+          "complexity": 42,
+          "functions": 12
+        },
+        {
+          "id": "src/gameforge/context.py",
+          "name": "context.py",
+          "loc": 147,
+          "complexity": 31,
+          "functions": 7
+        },
+        {
+          "id": "src/gameforge/io_utils.py",
+          "name": "io_utils.py",
+          "loc": 116,
+          "complexity": 27,
+          "functions": 5
+        },
+        {
+          "id": "src/gameforge/errors.py",
+          "name": "errors.py",
+          "loc": 73,
+          "complexity": 5,
+          "functions": 3
+        },
+        {
+          "id": "src/gameforge/__init__.py",
+          "name": "__init__.py",
+          "loc": 3,
+          "complexity": 1,
+          "functions": 0
+        }
+      ]
+    },
+    {
+      "folder": "validation",
+      "label": "Templates e Validacao",
+      "color": "#34d399",
+      "loc": 691,
+      "modules": 3,
+      "complexity": 120,
+      "children": [
+        {
+          "id": "src/gameforge/validator.py",
+          "name": "validator.py",
+          "loc": 288,
+          "complexity": 79,
+          "functions": 11
+        },
+        {
+          "id": "src/gameforge/templates.py",
+          "name": "templates.py",
+          "loc": 286,
+          "complexity": 13,
+          "functions": 3
+        },
+        {
+          "id": "src/gameforge/digest.py",
+          "name": "digest.py",
+          "loc": 117,
+          "complexity": 28,
+          "functions": 3
+        }
+      ]
+    },
+    {
+      "folder": "pipeline",
+      "label": "Orquestrador Pipeline",
+      "color": "#fb7185",
+      "loc": 534,
+      "modules": 1,
+      "complexity": 101,
+      "children": [
+        {
+          "id": "src/gameforge/pipeline.py",
+          "name": "pipeline.py",
+          "loc": 534,
+          "complexity": 101,
+          "functions": 13
+        }
+      ]
+    }
+  ],
+  "top_complexity": [
+    {
+      "id": "src/gameforge/cli.py",
+      "shortName": "cli.py",
+      "layer": "cli-ui",
+      "complexity": 128,
+      "loc": 890,
+      "functions": 45,
+      "fanIn": 1,
+      "fanOut": 15
+    },
+    {
+      "id": "src/gameforge/pipeline.py",
+      "shortName": "pipeline.py",
+      "layer": "pipeline",
+      "complexity": 101,
+      "loc": 534,
+      "functions": 13,
+      "fanIn": 3,
+      "fanOut": 7
+    },
+    {
+      "id": "src/gameforge/validator.py",
+      "shortName": "validator.py",
+      "layer": "validation",
+      "complexity": 79,
+      "loc": 288,
+      "functions": 11,
+      "fanIn": 5,
+      "fanOut": 4
+    },
+    {
+      "id": "src/gameforge/skills_installer.py",
+      "shortName": "skills_installer.py",
+      "layer": "agents-skills",
+      "complexity": 73,
+      "loc": 414,
+      "functions": 11,
+      "fanIn": 3,
+      "fanOut": 5
+    },
+    {
+      "id": "src/gameforge/engine_advisor.py",
+      "shortName": "engine_advisor.py",
+      "layer": "engines-assets",
+      "complexity": 65,
+      "loc": 449,
+      "functions": 12,
+      "fanIn": 5,
+      "fanOut": 3
+    },
+    {
+      "id": "src/gameforge/wizard.py",
+      "shortName": "wizard.py",
+      "layer": "cli-ui",
+      "complexity": 64,
+      "loc": 289,
+      "functions": 10,
+      "fanIn": 2,
+      "fanOut": 13
+    },
+    {
+      "id": "src/gameforge/state.py",
+      "shortName": "state.py",
+      "layer": "core-state",
+      "complexity": 42,
+      "loc": 243,
+      "functions": 12,
+      "fanIn": 24,
+      "fanOut": 2
+    },
+    {
+      "id": "src/gameforge/checkpoints.py",
+      "shortName": "checkpoints.py",
+      "layer": "core-state",
+      "complexity": 39,
+      "loc": 252,
+      "functions": 9,
+      "fanIn": 10,
+      "fanOut": 3
+    },
+    {
+      "id": "src/gameforge/assets_gen.py",
+      "shortName": "assets_gen.py",
+      "layer": "engines-assets",
+      "complexity": 37,
+      "loc": 424,
+      "functions": 8,
+      "fanIn": 3,
+      "fanOut": 4
+    },
+    {
+      "id": "src/gameforge/context.py",
+      "shortName": "context.py",
+      "layer": "core-state",
+      "complexity": 31,
+      "loc": 147,
+      "functions": 7,
+      "fanIn": 5,
+      "fanOut": 2
+    },
+    {
+      "id": "src/gameforge/digest.py",
+      "shortName": "digest.py",
+      "layer": "validation",
+      "complexity": 28,
+      "loc": 117,
+      "functions": 3,
+      "fanIn": 3,
+      "fanOut": 5
+    },
+    {
+      "id": "src/gameforge/io_utils.py",
+      "shortName": "io_utils.py",
+      "layer": "core-state",
+      "complexity": 27,
+      "loc": 116,
+      "functions": 5,
+      "fanIn": 12,
+      "fanOut": 1
+    },
+    {
+      "id": "src/gameforge/agents.py",
+      "shortName": "agents.py",
+      "layer": "agents-skills",
+      "complexity": 23,
+      "loc": 436,
+      "functions": 7,
+      "fanIn": 5,
+      "fanOut": 2
+    },
+    {
+      "id": "src/gameforge/scaffolder.py",
+      "shortName": "scaffolder.py",
+      "layer": "engines-assets",
+      "complexity": 22,
+      "loc": 373,
+      "functions": 6,
+      "fanIn": 3,
+      "fanOut": 4
+    },
+    {
+      "id": "src/gameforge/templates.py",
+      "shortName": "templates.py",
+      "layer": "validation",
+      "complexity": 13,
+      "loc": 286,
+      "functions": 3,
+      "fanIn": 6,
+      "fanOut": 3
+    },
+    {
+      "id": "src/gameforge/errors.py",
+      "shortName": "errors.py",
+      "layer": "core-state",
+      "complexity": 5,
+      "loc": 73,
+      "functions": 3,
+      "fanIn": 25,
+      "fanOut": 0
+    },
+    {
+      "id": "src/gameforge/__main__.py",
+      "shortName": "__main__.py",
+      "layer": "cli-ui",
+      "complexity": 3,
+      "loc": 19,
+      "functions": 2,
+      "fanIn": 0,
+      "fanOut": 1
+    },
+    {
+      "id": "src/gameforge/__init__.py",
+      "shortName": "__init__.py",
+      "layer": "core-state",
+      "complexity": 1,
+      "loc": 3,
+      "functions": 0,
+      "fanIn": 2,
+      "fanOut": 0
+    }
+  ],
+  "loc_histogram": {
+    "bins": [
+      0,
+      50,
+      100,
+      200,
+      350,
+      500,
+      1000
+    ],
+    "labels": [
+      "1-50",
+      "51-100",
+      "101-200",
+      "201-350",
+      "351-500",
+      "501-1000"
+    ],
+    "counts": [
+      5,
+      15,
+      9,
+      5,
+      5,
+      2
+    ],
+    "countsCode": [
+      2,
+      1,
+      3,
+      5,
+      5,
+      2
+    ],
+    "countsTest": [
+      3,
+      14,
+      6,
+      0,
+      0,
+      0
+    ]
+  },
+  "dependency_sankey": {
+    "nodes": [
+      {
+        "id": "Agentes e Skills"
+      },
+      {
+        "id": "CLI e Interface"
+      },
+      {
+        "id": "Engines e Assets"
+      },
+      {
+        "id": "Estado e Persistencia"
+      },
+      {
+        "id": "Orquestrador Pipeline"
+      },
+      {
+        "id": "Suite de Testes"
+      },
+      {
+        "id": "Templates e Validacao"
+      }
+    ],
+    "links": [
+      {
+        "source": "Suite de Testes",
+        "target": "Estado e Persistencia",
+        "value": 30
+      },
+      {
+        "source": "Engines e Assets",
+        "target": "Estado e Persistencia",
+        "value": 11
+      },
+      {
+        "source": "Templates e Validacao",
+        "target": "Estado e Persistencia",
+        "value": 10
+      },
+      {
+        "source": "CLI e Interface",
+        "target": "Estado e Persistencia",
+        "value": 9
+      },
+      {
+        "source": "Agentes e Skills",
+        "target": "Estado e Persistencia",
+        "value": 6
+      },
+      {
+        "source": "CLI e Interface",
+        "target": "Engines e Assets",
+        "value": 6
+      },
+      {
+        "source": "CLI e Interface",
+        "target": "Templates e Validacao",
+        "value": 6
+      },
+      {
+        "source": "Suite de Testes",
+        "target": "Engines e Assets",
+        "value": 5
+      },
+      {
+        "source": "CLI e Interface",
+        "target": "Agentes e Skills",
+        "value": 4
+      },
+      {
+        "source": "Orquestrador Pipeline",
+        "target": "Estado e Persistencia",
+        "value": 4
+      },
+      {
+        "source": "Suite de Testes",
+        "target": "Templates e Validacao",
+        "value": 4
+      },
+      {
+        "source": "CLI e Interface",
+        "target": "Orquestrador Pipeline",
+        "value": 2
+      },
+      {
+        "source": "Orquestrador Pipeline",
+        "target": "Templates e Validacao",
+        "value": 2
+      },
+      {
+        "source": "Suite de Testes",
+        "target": "Agentes e Skills",
+        "value": 2
+      },
+      {
+        "source": "Orquestrador Pipeline",
+        "target": "Agentes e Skills",
+        "value": 1
+      },
+      {
+        "source": "Suite de Testes",
+        "target": "Orquestrador Pipeline",
+        "value": 1
+      },
+      {
+        "source": "Suite de Testes",
+        "target": "CLI e Interface",
+        "value": 1
+      }
+    ]
+  },
+  "feature_breakdown": [
+    {
+      "featureId": "001-cli-state-engine",
+      "label": "001 CLI e Estado",
+      "codeModules": 8,
+      "testModules": 11,
+      "codeLoc": 1743,
+      "testLoc": 781,
+      "complexity": 276,
+      "tests": 24
+    },
+    {
+      "featureId": "002-artifact-templates-validator",
+      "label": "002 Templates e Validacao",
+      "codeModules": 3,
+      "testModules": 3,
+      "codeLoc": 691,
+      "testLoc": 286,
+      "complexity": 120,
+      "tests": 14
+    },
+    {
+      "featureId": "003-studio-agents-registry",
+      "label": "003 Agentes e Skills",
+      "codeModules": 2,
+      "testModules": 2,
+      "codeLoc": 850,
+      "testLoc": 150,
+      "complexity": 96,
+      "tests": 11
+    },
+    {
+      "featureId": "004-engine-adapter-advisor",
+      "label": "004 Engine Advisor",
+      "codeModules": 1,
+      "testModules": 1,
+      "codeLoc": 449,
+      "testLoc": 125,
+      "complexity": 65,
+      "tests": 7
+    },
+    {
+      "featureId": "005-pipeline-orchestrator",
+      "label": "005 Pipeline 7 Fases",
+      "codeModules": 1,
+      "testModules": 1,
+      "codeLoc": 534,
+      "testLoc": 147,
+      "complexity": 101,
+      "tests": 5
+    },
+    {
+      "featureId": "006-starter-scaffolding",
+      "label": "006 Starter Scaffolding",
+      "codeModules": 1,
+      "testModules": 1,
+      "codeLoc": 373,
+      "testLoc": 116,
+      "complexity": 22,
+      "tests": 5
+    },
+    {
+      "featureId": "007-procedural-assets-generator",
+      "label": "007 Assets Procedurais",
+      "codeModules": 1,
+      "testModules": 1,
+      "codeLoc": 424,
+      "testLoc": 113,
+      "complexity": 37,
+      "tests": 5
+    },
+    {
+      "featureId": "008-interactive-wizard",
+      "label": "008 Wizard Interativo",
+      "codeModules": 1,
+      "testModules": 1,
+      "codeLoc": 289,
+      "testLoc": 85,
+      "complexity": 64,
+      "tests": 4
+    }
+  ],
+  "coupling_scatter": [
+    {
+      "id": "src/gameforge/__init__.py",
+      "shortName": "__init__.py",
+      "layer": "Estado e Persistencia",
+      "color": "#a78bfa",
+      "fanIn": 2,
+      "fanOut": 0,
+      "loc": 3,
+      "complexity": 1
+    },
+    {
+      "id": "src/gameforge/__main__.py",
+      "shortName": "__main__.py",
+      "layer": "CLI e Interface",
+      "color": "#38bdf8",
+      "fanIn": 0,
+      "fanOut": 1,
+      "loc": 19,
+      "complexity": 3
+    },
+    {
+      "id": "src/gameforge/agents.py",
+      "shortName": "agents.py",
+      "layer": "Agentes e Skills",
+      "color": "#fbbf24",
+      "fanIn": 5,
+      "fanOut": 2,
+      "loc": 436,
+      "complexity": 23
+    },
+    {
+      "id": "src/gameforge/assets_gen.py",
+      "shortName": "assets_gen.py",
+      "layer": "Engines e Assets",
+      "color": "#f97316",
+      "fanIn": 3,
+      "fanOut": 4,
+      "loc": 424,
+      "complexity": 37
+    },
+    {
+      "id": "src/gameforge/checkpoints.py",
+      "shortName": "checkpoints.py",
+      "layer": "Estado e Persistencia",
+      "color": "#a78bfa",
+      "fanIn": 10,
+      "fanOut": 3,
+      "loc": 252,
+      "complexity": 39
+    },
+    {
+      "id": "src/gameforge/cli.py",
+      "shortName": "cli.py",
+      "layer": "CLI e Interface",
+      "color": "#38bdf8",
+      "fanIn": 1,
+      "fanOut": 15,
+      "loc": 890,
+      "complexity": 128
+    },
+    {
+      "id": "src/gameforge/context.py",
+      "shortName": "context.py",
+      "layer": "Estado e Persistencia",
+      "color": "#a78bfa",
+      "fanIn": 5,
+      "fanOut": 2,
+      "loc": 147,
+      "complexity": 31
+    },
+    {
+      "id": "src/gameforge/digest.py",
+      "shortName": "digest.py",
+      "layer": "Templates e Validacao",
+      "color": "#34d399",
+      "fanIn": 3,
+      "fanOut": 5,
+      "loc": 117,
+      "complexity": 28
+    },
+    {
+      "id": "src/gameforge/engine_advisor.py",
+      "shortName": "engine_advisor.py",
+      "layer": "Engines e Assets",
+      "color": "#f97316",
+      "fanIn": 5,
+      "fanOut": 3,
+      "loc": 449,
+      "complexity": 65
+    },
+    {
+      "id": "src/gameforge/errors.py",
+      "shortName": "errors.py",
+      "layer": "Estado e Persistencia",
+      "color": "#a78bfa",
+      "fanIn": 25,
+      "fanOut": 0,
+      "loc": 73,
+      "complexity": 5
+    },
+    {
+      "id": "src/gameforge/io_utils.py",
+      "shortName": "io_utils.py",
+      "layer": "Estado e Persistencia",
+      "color": "#a78bfa",
+      "fanIn": 12,
+      "fanOut": 1,
+      "loc": 116,
+      "complexity": 27
+    },
+    {
+      "id": "src/gameforge/pipeline.py",
+      "shortName": "pipeline.py",
+      "layer": "Orquestrador Pipeline",
+      "color": "#fb7185",
+      "fanIn": 3,
+      "fanOut": 7,
+      "loc": 534,
+      "complexity": 101
+    },
+    {
+      "id": "src/gameforge/scaffolder.py",
+      "shortName": "scaffolder.py",
+      "layer": "Engines e Assets",
+      "color": "#f97316",
+      "fanIn": 3,
+      "fanOut": 4,
+      "loc": 373,
+      "complexity": 22
+    },
+    {
+      "id": "src/gameforge/skills_installer.py",
+      "shortName": "skills_installer.py",
+      "layer": "Agentes e Skills",
+      "color": "#fbbf24",
+      "fanIn": 3,
+      "fanOut": 5,
+      "loc": 414,
+      "complexity": 73
+    },
+    {
+      "id": "src/gameforge/state.py",
+      "shortName": "state.py",
+      "layer": "Estado e Persistencia",
+      "color": "#a78bfa",
+      "fanIn": 24,
+      "fanOut": 2,
+      "loc": 243,
+      "complexity": 42
+    },
+    {
+      "id": "src/gameforge/templates.py",
+      "shortName": "templates.py",
+      "layer": "Templates e Validacao",
+      "color": "#34d399",
+      "fanIn": 6,
+      "fanOut": 3,
+      "loc": 286,
+      "complexity": 13
+    },
+    {
+      "id": "src/gameforge/validator.py",
+      "shortName": "validator.py",
+      "layer": "Templates e Validacao",
+      "color": "#34d399",
+      "fanIn": 5,
+      "fanOut": 4,
+      "loc": 288,
+      "complexity": 79
+    },
+    {
+      "id": "src/gameforge/wizard.py",
+      "shortName": "wizard.py",
+      "layer": "CLI e Interface",
+      "color": "#38bdf8",
+      "fanIn": 2,
+      "fanOut": 13,
+      "loc": 289,
+      "complexity": 64
+    }
+  ],
+  "language_distribution": [
+    {
+      "language": "python",
+      "modules": 41,
+      "loc": 7219
+    }
+  ]
+}

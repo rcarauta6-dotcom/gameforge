@@ -1,0 +1,144 @@
+{
+  "schemaVersion": 1,
+  "updatedAt": "2026-12-18T00:04:45-03:00",
+  "completedAgents": [
+    "mapper",
+    "analyst",
+    "storyteller",
+    "publisher"
+  ],
+  "pages": {
+    "arquitetura.html": {
+      "status": "published",
+      "agent": "reversa-docs-mapper",
+      "hash": "sha256:054bd829dcc9256c70878214e751e239fa5eff637b053b79156ecf4c3f5596e3"
+    },
+    "modulos.html": {
+      "status": "published",
+      "agent": "reversa-docs-mapper",
+      "hash": "sha256:d8147276b76ad3e642e56e56301ef4dd70cc495cf22e7c2148f807e417e4a3fc"
+    },
+    "metricas.html": {
+      "status": "published",
+      "agent": "reversa-docs-analyst",
+      "hash": "sha256:6cb980c06d3dc3e2f81fbe765cec345fbac9c90b5d971014988df18ab6d26b99"
+    },
+    "glossario.html": {
+      "status": "published",
+      "agent": "reversa-docs-storyteller",
+      "hash": "sha256:fca25aed4533234af23f5d4def68859cfa74351fc4667fbab93e95210c35ff8d"
+    },
+    "deck.html": {
+      "status": "published",
+      "agent": "reversa-docs-storyteller",
+      "hash": "sha256:5857906a9568b9c3be121a558ecc6e1e2ba6ee38d42b2295d75a0018b722c30f"
+    },
+    "features/001-cli-state-engine.html": {
+      "status": "published",
+      "agent": "reversa-docs-storyteller",
+      "hash": "sha256:9850175e5f485bf676bf7a5689d3c262d2c6af0c90f95d9c0e8c92ac67e195e4"
+    },
+    "features/002-artifact-templates-validator.html": {
+      "status": "published",
+      "agent": "reversa-docs-storyteller",
+      "hash": "sha256:48e4b8fbf7950693d6bc0a41440497a7a8c909cf6563d4a809f6e70b49f28e00"
+    },
+    "features/003-studio-agents-registry.html": {
+      "status": "published",
+      "agent": "reversa-docs-storyteller",
+      "hash": "sha256:daba713ceb89cd75ff209b9458ef5cfd85eb5024ca78bb39c77c8e0b6360a6bc"
+    },
+    "features/004-engine-adapter-advisor.html": {
+      "status": "published",
+      "agent": "reversa-docs-storyteller",
+      "hash": "sha256:cd0ab891cd1f3166c7f1e8ac1f46bbfaf15466bccb06b8202a15aca72947dd57"
+    },
+    "features/005-pipeline-orchestrator.html": {
+      "status": "published",
+      "agent": "reversa-docs-storyteller",
+      "hash": "sha256:0dce1126191a14051209e4420a3f01a70d4b6d7b69a71ecb7ae0fd8f7df2284d"
+    },
+    "features/006-starter-scaffolding.html": {
+      "status": "published",
+      "agent": "reversa-docs-storyteller",
+      "hash": "sha256:713522305efd2b4741379e8e6e66cf5f48c89699c74333987cf1ef3830258dfe"
+    },
+    "features/007-procedural-assets-generator.html": {
+      "status": "published",
+      "agent": "reversa-docs-storyteller",
+      "hash": "sha256:b8a9bb4351dcf70d4c9946ce9567d31e59c3f037e3ed8f230168611aae8a0efe"
+    },
+    "features/008-interactive-wizard.html": {
+      "status": "published",
+      "agent": "reversa-docs-storyteller",
+      "hash": "sha256:fcde39c966509180626bc6d1a27d5861a9e88b3854b1c0edaba27b379414965f"
+    },
+    "index.html": {
+      "status": "published",
+      "agent": "reversa-docs-publisher",
+      "hash": "sha256:0a076030891e9e529bb9591323682963a0d71c3a66b277827a56246dad71a8b0"
+    }
+  },
+  "pagesGenerated": [
+    "arquitetura.html",
+    "deck.html",
+    "features/001-cli-state-engine.html",
+    "features/002-artifact-templates-validator.html",
+    "features/003-studio-agents-registry.html",
+    "features/004-engine-adapter-advisor.html",
+    "features/005-pipeline-orchestrator.html",
+    "features/006-starter-scaffolding.html",
+    "features/007-procedural-assets-generator.html",
+    "features/008-interactive-wizard.html",
+    "glossario.html",
+    "index.html",
+    "metricas.html",
+    "modulos.html"
+  ],
+  "pagesOmitted": [
+    {
+      "page": "topologia.html",
+      "reason": "_reversa_sdd/architecture.md ausente (projeto greenfield sem extração reversa)"
+    },
+    {
+      "page": "timeline.html",
+      "reason": ".reversa/chronicle.md ausente (nenhuma crônica gerada)"
+    }
+  ],
+  "vendorMissing": [],
+  "cdnFallbackUsed": true,
+  "cdnFallbackDetails": [
+    {
+      "lib": "highcharts",
+      "primary": "https://code.highcharts.com/11.4.8/highcharts.js",
+      "used": "https://cdn.jsdelivr.net/npm/highcharts@11.4.8/highcharts.js"
+    },
+    {
+      "lib": "highcharts_accessibility",
+      "primary": "https://code.highcharts.com/11.4.8/modules/accessibility.js",
+      "used": "https://cdn.jsdelivr.net/npm/highcharts@11.4.8/modules/accessibility.js"
+    },
+    {
+      "lib": "highcharts_exporting",
+      "primary": "https://code.highcharts.com/11.4.8/modules/exporting.js",
+      "used": "https://cdn.jsdelivr.net/npm/highcharts@11.4.8/modules/exporting.js"
+    },
+    {
+      "lib": "highcharts_treemap",
+      "primary": "https://code.highcharts.com/11.4.8/modules/treemap.js",
+      "used": "https://cdn.jsdelivr.net/npm/highcharts@11.4.8/modules/treemap.js"
+    },
+    {
+      "lib": "highcharts_sankey",
+      "primary": "https://code.highcharts.com/11.4.8/modules/sankey.js",
+      "used": "https://cdn.jsdelivr.net/npm/highcharts@11.4.8/modules/sankey.js"
+    }
+  ],
+  "brokenLinks": [],
+  "smokeTestFailed": false,
+  "smokeTestErrors": [],
+  "sealPattern": "wave-interference",
+  "seedShort": "8a35f152",
+  "auxiliaryFound": [],
+  "smokeTestCheckedUrls": 26
+}

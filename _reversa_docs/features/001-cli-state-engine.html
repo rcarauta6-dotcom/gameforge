@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="reversa-category" content="feature">
+  <meta name="reversa-producer-agent" content="reversa-docs-storyteller">
+  <meta name="reversa-template" content="feature">
+  <meta name="reversa-visual-style" content="exploratory">
+  <title>CLI e Motor de Estado | GameForge</title>
+  <link rel="stylesheet" href="../assets/css/reversa-docs.css">
+  <script src="../assets/js/data.js"></script>
+  <script src="../assets/js/nav.js"></script>
+  <style>
+    .rv-breadcrumb { font-size: 13px; color: var(--text-secondary); margin-bottom: 16px; display: flex; gap: 8px; align-items: center; }
+    .rv-cmd-list { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+    .rv-cmd-chip { padding: 6px 11px; border-radius: 8px; background: rgba(56, 189, 248, 0.12); border: 1px solid rgba(56, 189, 248, 0.28); font-size: 12.5px; }
+    .rv-cmd-chip code { font-family: var(--font-mono); color: var(--accent-cyan); }
+    .rv-acc { background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: var(--radius-md); margin-bottom: 12px; overflow: hidden; }
+    .rv-acc summary { padding: 14px 18px; cursor: pointer; font-weight: 600; color: var(--text-primary); list-style: none; display: flex; justify-content: space-between; align-items: center; }
+    .rv-acc summary::after { content: "+"; color: var(--accent-cyan); font-size: 18px; font-weight: 700; }
+    .rv-acc[open] summary::after { content: "-"; }
+    .rv-acc-body { padding: 12px 18px 16px; color: var(--text-secondary); border-top: 1px solid var(--border-subtle); }
+    .rv-acc-body h4 { margin: 12px 0 6px; color: var(--text-primary); font-size: 14px; }
+    .rv-acc-body p { margin: 0 0 10px; }
+    .rv-acc-body code { font-family: var(--font-mono); font-size: 12.5px; color: var(--accent-cyan); }
+    .rv-list { margin: 6px 0 12px; padding-left: 20px; }
+    .rv-list li { margin-bottom: 6px; }
+    .rv-pager { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+  </style>
+</head>
+<body data-page-id="feature-001-cli-state-engine" data-nav-prefix="../" data-style="exploratory">
+  <header class="rv-header">
+    <a class="rv-brand" href="../index.html">
+      <span class="rv-brand-seal"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="Selo generativo GameForge (8a35f152)">
+<defs>
+  <radialGradient id="gfMini-bg" cx="50%" cy="45%" r="60%">
+    <stop offset="0%" stop-color="#172544"/>
+    <stop offset="65%" stop-color="#0b1224"/>
+    <stop offset="100%" stop-color="#070b14"/>
+  </radialGradient>
+  <linearGradient id="gfMini-stroke" x1="0%" y1="0%" x2="100%" y2="100%">
+    <stop offset="0%" stop-color="#38bdf8"/>
+    <stop offset="55%" stop-color="#a78bfa"/>
+    <stop offset="100%" stop-color="#fb7185"/>
+  </linearGradient>
+</defs>
+<rect width="64" height="64" rx="10.2" fill="url(#gfMini-bg)"/>
+<circle cx="32.0" cy="32.0" r="10.8" fill="none" stroke="#38bdf8" stroke-width="2.05" stroke-opacity="0.72"/>
+<circle cx="32.0" cy="32.0" r="16.6" fill="none" stroke="#a78bfa" stroke-width="2.05" stroke-opacity="0.65"/>
+<circle cx="32.0" cy="32.0" r="22.4" fill="none" stroke="#fb7185" stroke-width="2.05" stroke-opacity="0.57"/>
+<circle cx="32.0" cy="32.0" r="28.2" fill="none" stroke="#38bdf8" stroke-width="2.05" stroke-opacity="0.50"/>
+<polygon points="44.6,36.8 36.1,44.9 24.5,43.2 18.5,33.1 22.7,22.2 33.9,18.6 43.7,25.2" fill="rgba(56,189,248,0.12)" stroke="url(#gfMini-stroke)" stroke-width="2.88" stroke-linejoin="round"/>
+<polygon points="36.8,37.1 31.0,39.0 25.9,35.6 25.4,29.5 29.9,25.3 35.9,26.2 39.0,31.4" fill="rgba(167,139,250,0.18)" stroke="#f8fafc" stroke-width="1.79" stroke-opacity="0.75" stroke-linejoin="round"/>
+<circle cx="52.5" cy="39.9" r="3.5" fill="#38bdf8" fill-opacity="0.92"/>
+<circle cx="14.9" cy="45.8" r="3.5" fill="#a78bfa" fill-opacity="0.92"/>
+<circle cx="28.6" cy="10.3" r="3.5" fill="#fb7185" fill-opacity="0.92"/>
+<circle cx="32.0" cy="32.0" r="5.8" fill="#f8fafc"/>
+</svg></span>
+      <span>GameForge</span>
+      <span class="rv-brand-badge">Modulo 001</span>
+    </a>
+    <nav class="rv-nav" aria-label="Navegacao principal">
+      <a href="../index.html" data-page="index">Inicio</a>
+      <a href="../arquitetura.html" data-page="arquitetura">Arquitetura 3D</a>
+      <a href="../modulos.html" data-page="modulos">Modulos 2D</a>
+      <a href="../metricas.html" data-page="metricas">Metricas</a>
+      <a href="../glossario.html" data-page="glossario">Glossario</a>
+      <a href="../deck.html" data-page="deck">Apresentacao</a>
+    </nav>
+  </header>
+
+  <main class="rv-main">
+    <div class="rv-breadcrumb">
+      <a href="../index.html">Inicio</a>
+      <span>/</span>
+      <span>Features</span>
+      <span>/</span>
+      <strong>001-cli-state-engine</strong>
+    </div>
+
+    <section class="rv-hero" style="grid-template-columns: 1fr;">
+      <div>
+        <span class="rv-eyebrow">Modulo 001 | Release v1.0 | Concluido e Sincronizado</span>
+        <h1>CLI e Motor de Estado</h1>
+        <p>Base executavel em Python 3.10+ (zero dependencias) com inicializacao de projetos, escrita atomica de state.json, checkpoints com rotacao, rollback seguro e manifesto minimo de contexto.</p>
+        <div class="rv-cmd-list"><span class="rv-cmd-chip"><code>gameforge init</code></span><span class="rv-cmd-chip"><code>gameforge status</code></span><span class="rv-cmd-chip"><code>gameforge resume</code></span><span class="rv-cmd-chip"><code>gameforge checkpoint save/list</code></span><span class="rv-cmd-chip"><code>gameforge rollback</code></span><span class="rv-cmd-chip"><code>gameforge context</code></span></div>
+      </div>
+    </section>
+
+    <section class="rv-kpi-grid">
+      <div class="rv-kpi-card">
+        <div class="rv-kpi-label">Arquivos de Producao</div>
+        <div class="rv-kpi-value">8</div>
+        <div class="rv-kpi-sub">1743 linhas de codigo</div>
+      </div>
+      <div class="rv-kpi-card">
+        <div class="rv-kpi-label">Complexidade AST</div>
+        <div class="rv-kpi-value">276</div>
+        <div class="rv-kpi-sub">Soma ciclomatica do modulo</div>
+      </div>
+      <div class="rv-kpi-card">
+        <div class="rv-kpi-label">Testes Unitarios</div>
+        <div class="rv-kpi-value">24</div>
+        <div class="rv-kpi-sub">11 arquivos (781 LOC)</div>
+      </div>
+      <div class="rv-kpi-card">
+        <div class="rv-kpi-label">Estado da Entrega</div>
+        <div class="rv-kpi-value">100%</div>
+        <div class="rv-kpi-sub">Adendo sincronizado em _reversa_sdd</div>
+      </div>
+    </section>
+
+    <section class="rv-grid-2">
+      <article class="rv-card">
+        <h2>Arquivos de Codigo</h2>
+        <div style="overflow-x:auto;">
+          <table class="rv-table">
+            <thead>
+              <tr><th>Arquivo</th><th>Camada</th><th>LOC</th><th>Cx</th><th>Funcoes</th><th>In / Out</th></tr>
+            </thead>
+            <tbody><tr><td><code>src/gameforge/cli.py</code></td><td>cli-ui</td><td>890</td><td>128</td><td>45</td><td>1 / 15</td></tr><tr><td><code>src/gameforge/checkpoints.py</code></td><td>core-state</td><td>252</td><td>39</td><td>9</td><td>10 / 3</td></tr><tr><td><code>src/gameforge/state.py</code></td><td>core-state</td><td>243</td><td>42</td><td>12</td><td>24 / 2</td></tr><tr><td><code>src/gameforge/context.py</code></td><td>core-state</td><td>147</td><td>31</td><td>7</td><td>5 / 2</td></tr><tr><td><code>src/gameforge/io_utils.py</code></td><td>core-state</td><td>116</td><td>27</td><td>5</td><td>12 / 1</td></tr><tr><td><code>src/gameforge/errors.py</code></td><td>core-state</td><td>73</td><td>5</td><td>3</td><td>25 / 0</td></tr><tr><td><code>src/gameforge/__main__.py</code></td><td>cli-ui</td><td>19</td><td>3</td><td>2</td><td>0 / 1</td></tr><tr><td><code>src/gameforge/__init__.py</code></td><td>core-state</td><td>3</td><td>1</td><td>0</td><td>2 / 0</td></tr></tbody>
+          </table>
+        </div>
+      </article>
+
+      <article class="rv-card">
+        <h2>Cobertura de Testes</h2>
+        <div style="overflow-x:auto;">
+          <table class="rv-table">
+            <thead>
+              <tr><th>Suite de Teste</th><th>LOC</th><th>Metodos</th></tr>
+            </thead>
+            <tbody><tr><td><code>tests/test_checkpoints_and_rollback.py</code></td><td>88</td><td>5</td></tr><tr><td><code>tests/test_cli_agents_skills.py</code></td><td>51</td><td>2</td></tr><tr><td><code>tests/test_cli_assets.py</code></td><td>52</td><td>2</td></tr><tr><td><code>tests/test_cli_end_to_end.py</code></td><td>134</td><td>5</td></tr><tr><td><code>tests/test_cli_engine_advisor.py</code></td><td>77</td><td>2</td></tr><tr><td><code>tests/test_cli_pipeline.py</code></td><td>86</td><td>2</td></tr><tr><td><code>tests/test_cli_scaffolder.py</code></td><td>45</td><td>2</td></tr><tr><td><code>tests/test_cli_templates_validator.py</code></td><td>64</td><td>3</td></tr><tr><td><code>tests/test_cli_wizard.py</code></td><td>34</td><td>1</td></tr><tr><td><code>tests/test_context_manifest.py</code></td><td>75</td><td>2</td></tr><tr><td><code>tests/test_state_and_init.py</code></td><td>75</td><td>5</td></tr></tbody>
+          </table>
+        </div>
+      </article>
+    </section>
+
+    <section style="margin-top: 8px;">
+      <h2 style="margin: 0 0 14px; font-size: 20px;">Como esta Feature Funciona (Especificacao e Entrega)</h2>
+      <details class="rv-acc" open><summary>Resumo da entrega (Adendo de Entrega)</summary><div class="rv-acc-body"><p>Foi implementado o Módulo 1 do GameForge (<code>cli-state-engine</code>), entregando a base executável em Python 3.10+ (biblioteca padrão pura, zero dependências externas) em <code>src/gameforge/</code> para inicialização de projetos (<code>gameforge init</code>), leitura de progresso e retomada (<code>gameforge status</code> / <code>resume</code>), gravação atômica de checkpoints com rotação automática dos últimos 50 regulares preservando backups (<code>gameforge checkpoint save</code> / <code>list</code>), restauração segura com backup prévio (<code>gameforge rollback</code>) e montagem do manifesto mínimo de contexto (<code>gameforge context</code>, ≤ 4 arquivos <code>.md</code> na Fase 5), todos com suporte a <code>--json</code>.</p>
+<ul class="rv-list">
+<li><strong>Ações concluídas:</strong> 14 de 14 (<code>T001</code>–<code>T014</code>) em <code>_reversa_forward/001-cli-state-engine/actions.md</code> e <code>progress.jsonl</code>.</li>
+<li><strong>Verificação:</strong> 21 de 21 testes automatizados (<code>unittest</code>) aprovados e latência local validada abaixo de 200 ms.</li>
+</ul></div></details><details class="rv-acc"><summary>1. Resumo executivo (Requisitos)</summary><div class="rv-acc-body"><p>O módulo <code>cli-state-engine</code> entrega a base de Interface de Linha de Comando (CLI) do GameForge para inicializar projetos de jogos, gravar e restaurar checkpoints (pontos de salvamento) de forma segura e montar o manifesto mínimo de documentação Markdown (<code>.md</code>) necessária em cada sessão. Ele atende o Criador de Jogos Iniciante e os assistentes de Inteligência Artificial (IA) que operam sobre o projeto, resolvendo a perda de contexto entre sessões curtas e o desperdício da cota diária de tokens.</p></div></details><details class="rv-acc"><summary>4. Regras de negócio novas ou alteradas (Requisitos)</summary><div class="rv-acc-body"><p>1. <strong>RN-01:</strong> O estado oficial do projeto de jogo reside em um arquivo local de metadados (<code>.gameforge/state.json</code>) no padrão JavaScript Object Notation (JSON) codificado em formato Unicode UTF-8 sem marca de ordem de bytes (BOM), contendo versão de esquema, nome do projeto, fase atual, status da fase, feature ativa, mapa de artefatos e identificador do último checkpoint. 🟡</p>
+<ul class="rv-list">
+<li>Origem no legado: <code>_reversa_sdd/sdd/cli-state-engine.md#9-modelo-de-dados</code></li>
+<li>Tipo: nova</li>
+</ul>
+<p>2. <strong>RN-02:</strong> Toda gravação do arquivo de estado e de snapshots de checkpoint deve ser atômica (substituição completa do arquivo sem escrita parcial), garantindo preservação do estado anterior em caso de interrupção abrupta ou falha de disco. 🟡</p>
+<ul class="rv-list">
+<li>Origem no legado: <code>_reversa_sdd/sdd/cli-state-engine.md#61-requisitos-principais</code></li>
+<li>Tipo: nova</li>
+</ul>
+<p>3. <strong>RN-03:</strong> O comando de inicialização nunca sobrescreve silenciosamente um projeto já inicializado; quando detecta estado pré-existente, aborta a criação e orienta o usuário a consultar o status ou retomar o projeto. 🟡</p>
+<ul class="rv-list">
+<li>Origem no legado: <code>_reversa_sdd/sdd/cli-state-engine.md#63-fluxos-alternativos</code></li>
+<li>Tipo: nova</li>
+</ul>
+<p>4. <strong>RN-04:</strong> O manifesto mínimo de contexto da fase de produção (Fase 5) deve restringir a leitura obrigatória aos documentos indispensáveis da sessão ativa (resumo do jogo, documento de design ou seu resumo compacto, especificação da feature ativa e estado atual), mantendo no máximo 4 arquivos <code>.md</code> essenciais por feature ativa para economizar tokens. 🟡</p>
+<ul class="rv-list">
+<li>Origem no legado: <code>_reversa_sdd/sdd/cli-state-engine.md#3-goals-objetivos</code></li>
+<li>Tipo: nova</li>
+</ul>
+<p>5. <strong>RN-05:</strong> Toda operação de restauração para um checkpoint anterior (rollback) deve criar previamente uma cópia de segurança (backup) do estado atual descartado antes de aplicar o snapshot escolhido. 🟡</p>
+<ul class="rv-list">
+<li>Origem no legado: <code>_reversa_sdd/sdd/cli-state-engine.md#61-requisitos-principais</code></li>
+<li>Tipo: nova</li>
+</ul>
+<p>6. <strong>RN-06:</strong> O sistema nunca solicita, lê ou armazena credenciais pessoais, senhas ou chaves de acesso de serviços externos de modelos de linguagem no estado do projeto. 🟡</p>
+<ul class="rv-list">
+<li>Origem no legado: <code>_reversa_sdd/sdd/cli-state-engine.md#12-seguranca-e-privacidade</code></li>
+<li>Tipo: nova</li>
+</ul>
+<p>7. <strong>RN-07:</strong> O diretório <code>.gameforge/checkpoints/</code> deve aplicar rotação automática mantendo os últimos 50 checkpoints regulares (removendo apenas os excedentes mais antigos) e preservando sempre todos os snapshots de backup criados por operações de rollback. 🟢</p>
+<ul class="rv-list">
+<li>Origem no legado: <code>_reversa_sdd/sdd/cli-state-engine.md#14-open-questions</code></li>
+<li>Tipo: nova</li>
+</ul></div></details>
+    </section>
+
+    <nav class="rv-pager" aria-label="Navegacao entre features">
+      <a class="rv-btn" href="../index.html">&larr; Voltar ao Inicio</a>
+      <a class="rv-btn rv-btn-primary" href="002-artifact-templates-validator.html">Templates e Validador de Artefatos &rarr;</a>
+    </nav>
+
+    <footer class="rv-footer">
+      <span>GameForge | Feature 001-cli-state-engine</span>
+      <span>Gerado pelo Reversa Docs Storyteller</span>
+    </footer>
+  </main>
+</body>
+</html>

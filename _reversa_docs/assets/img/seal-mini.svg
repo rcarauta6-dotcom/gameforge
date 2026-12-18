@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="Selo generativo GameForge (8a35f152)">
+<defs>
+  <radialGradient id="gfMini-bg" cx="50%" cy="45%" r="60%">
+    <stop offset="0%" stop-color="#172544"/>
+    <stop offset="65%" stop-color="#0b1224"/>
+    <stop offset="100%" stop-color="#070b14"/>
+  </radialGradient>
+  <linearGradient id="gfMini-stroke" x1="0%" y1="0%" x2="100%" y2="100%">
+    <stop offset="0%" stop-color="#38bdf8"/>
+    <stop offset="55%" stop-color="#a78bfa"/>
+    <stop offset="100%" stop-color="#fb7185"/>
+  </linearGradient>
+</defs>
+<rect width="64" height="64" rx="10.2" fill="url(#gfMini-bg)"/>
+<circle cx="32.0" cy="32.0" r="10.8" fill="none" stroke="#38bdf8" stroke-width="2.05" stroke-opacity="0.72"/>
+<circle cx="32.0" cy="32.0" r="16.6" fill="none" stroke="#a78bfa" stroke-width="2.05" stroke-opacity="0.65"/>
+<circle cx="32.0" cy="32.0" r="22.4" fill="none" stroke="#fb7185" stroke-width="2.05" stroke-opacity="0.57"/>
+<circle cx="32.0" cy="32.0" r="28.2" fill="none" stroke="#38bdf8" stroke-width="2.05" stroke-opacity="0.50"/>
+<polygon points="44.6,36.8 36.1,44.9 24.5,43.2 18.5,33.1 22.7,22.2 33.9,18.6 43.7,25.2" fill="rgba(56,189,248,0.12)" stroke="url(#gfMini-stroke)" stroke-width="2.88" stroke-linejoin="round"/>
+<polygon points="36.8,37.1 31.0,39.0 25.9,35.6 25.4,29.5 29.9,25.3 35.9,26.2 39.0,31.4" fill="rgba(167,139,250,0.18)" stroke="#f8fafc" stroke-width="1.79" stroke-opacity="0.75" stroke-linejoin="round"/>
+<circle cx="52.5" cy="39.9" r="3.5" fill="#38bdf8" fill-opacity="0.92"/>
+<circle cx="14.9" cy="45.8" r="3.5" fill="#a78bfa" fill-opacity="0.92"/>
+<circle cx="28.6" cy="10.3" r="3.5" fill="#fb7185" fill-opacity="0.92"/>
+<circle cx="32.0" cy="32.0" r="5.8" fill="#f8fafc"/>
+</svg>

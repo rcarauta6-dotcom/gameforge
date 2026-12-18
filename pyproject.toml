@@ -1,0 +1,17 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "gameforge"
+version = "0.1.0"
+description = "Orquestrador modular de desenvolvimento de jogos passo a passo (CLI Python + Agent Skills)"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = []
+
+[project.scripts]
+gameforge = "gameforge.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

@@ -1,0 +1,5 @@
+{"ts": "2026-12-18T02:50:11Z", "action": "T001", "status": "done", "files": ["tests/test_wizard.py"]}
+{"ts": "2026-12-18T02:50:11Z", "action": "T002", "status": "done", "files": ["src/gameforge/wizard.py"]}
+{"ts": "2026-12-18T02:50:11Z", "action": "T003", "status": "done", "files": ["src/gameforge/cli.py"]}
+{"ts": "2026-12-18T02:50:11Z", "action": "T004", "status": "done", "files": ["tests/test_cli_wizard.py"]}
+{"ts": "2026-12-18T02:50:11Z", "action": "T005", "status": "done", "files": ["README.md"]}

@@ -1,0 +1,152 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-12-18T00:02:01-03:00",
+  "projectName": "GameForge",
+  "conceptCount": 22,
+  "categories": [
+    "Agentes",
+    "Arquitetura",
+    "Artefatos",
+    "Contexto e Tokens",
+    "Engines e Assets",
+    "Estado",
+    "Experiencia",
+    "Pipeline",
+    "Validacao",
+    "Visao Geral"
+  ],
+  "concepts": [
+    {
+      "slug": "gameforge",
+      "term": "GameForge",
+      "category": "Visao Geral",
+      "definition": "Orquestrador modular para desenvolvimento greenfield de jogos 2D single-player. Combina um CLI deterministico em Python 3.10+ (zero dependencias) com Agent Skills portaveis em Markdown para guiar iniciantes do conceito ao lancamento sem perder contexto."
+    },
+    {
+      "slug": "arquitetura-hibrida",
+      "term": "Arquitetura Hibrida (CLI + Skills)",
+      "category": "Arquitetura",
+      "definition": "Separacao clara de responsabilidades: o CLI Python gerencia estado, validacao, checkpoints, scaffolding e assets de forma deterministica, enquanto os Agent Skills em Markdown orientam qualquer assistente de IA (Gemini CLI, Antigravity, Claude Code, Codex) sem exigir API paga separada."
+    },
+    {
+      "slug": "tres-tiers-agentes",
+      "term": "Hierarquia de 3 Tiers (19 Agentes)",
+      "category": "Agentes",
+      "definition": "Organizacao inspirada em estudios reais de jogos: Tier 1 Diretores (3), Tier 2 Lideres de Departamento (7) e Tier 3 Especialistas (9). Cada agente e acionado pelo orquestrador apenas na fase em que e necessario."
+    },
+    {
+      "slug": "tier-1-diretores",
+      "term": "Tier 1: Diretores",
+      "category": "Agentes",
+      "definition": "Creative Director (visao criativa e resolucao de conflitos), Technical Director (escolha de engine 2D e arquitetura) e Producer (escopo, cronograma e gestao de riscos)."
+    },
+    {
+      "slug": "tier-2-lideres",
+      "term": "Tier 2: Lideres de Departamento",
+      "category": "Agentes",
+      "definition": "Donos de dominio: Game Designer, Lead Programmer, Art Director, Audio Director, Narrative Director, QA Lead e Release Manager."
+    },
+    {
+      "slug": "tier-3-especialistas",
+      "term": "Tier 3: Especialistas",
+      "category": "Agentes",
+      "definition": "Executores focados em tarefas pontuais: Gameplay Programmer, Engine Programmer, AI Programmer, UI/UX Designer, 2D Artist, Animator, Sound Designer, Composer e QA Tester."
+    },
+    {
+      "slug": "pipeline-7-fases",
+      "term": "Pipeline de 7 Fases",
+      "category": "Pipeline",
+      "definition": "Sequencia obrigatoria que guia o jogo do zero ao lancamento: 1. Ideacao (/start), 2. Design (/design-gdd), 3. Prototipagem (/prototype), 4. Arte e Audio (/art-pipeline), 5. Implementacao (/implement-feature), 6. QA e Testes (/qa-run) e 7. Polimento e Lancamento (/polish-release)."
+    },
+    {
+      "slug": "gate-de-fase",
+      "term": "Gate de Fase",
+      "category": "Pipeline",
+      "definition": "Portao de qualidade que bloqueia o avanco para a fase seguinte ate que os artefatos obrigatorios atinjam a pontuacao minima (ex: score >= 80 no game-brief.md e gdd.md, 0 bugs bloqueantes no QA e 0 pendencias no release-checklist.md)."
+    },
+    {
+      "slug": "reabertura-de-fase",
+      "term": "Reabertura de Fase (phase reopen)",
+      "category": "Pipeline",
+      "definition": "Permite voltar a uma fase anterior ja concluida para corrigir design ou requisitos. Marca automaticamente as fases posteriores ja iniciadas em needs_revalidation para manter consistencia."
+    },
+    {
+      "slug": "fila-feature-por-vez",
+      "term": "Fila de 1 Feature por Vez",
+      "category": "Pipeline",
+      "definition": "Na Fase 5 (Implementacao), apenas uma feature pode estar ativa (in_progress) por vez, sincronizada em docs/features/backlog.md. Isso evita perda de contexto e respeita limites diarios de tokens."
+    },
+    {
+      "slug": "checkpoint-atomico",
+      "term": "Checkpoint Atomico",
+      "category": "Estado",
+      "definition": "Instantaneo completo do estado do projeto gravado via arquivo temporario + os.replace em .gameforge/checkpoints/<id>.json. Mantem rotacao dos ultimos 50 checkpoints regulares preservando 100% dos backups de rollback."
+    },
+    {
+      "slug": "rollback-seguro",
+      "term": "Rollback Seguro",
+      "category": "Estado",
+      "definition": "Restauracao para qualquer checkpoint anterior com criacao obrigatoria de um backup automatico (tipo rollback_backup) antes de sobrescrever o estado atual, evitando perda acidental de progresso."
+    },
+    {
+      "slug": "manifesto-contexto",
+      "term": "Manifesto Minimo de Contexto",
+      "category": "Contexto e Tokens",
+      "definition": "Lista enxuta retornada por gameforge context indicando exatamente quais arquivos Markdown a IA deve ler na etapa ativa (no maximo 4 arquivos na Fase 5), reduzindo drasticamente o consumo de tokens."
+    },
+    {
+      "slug": "context-digest",
+      "term": "Context Digest (<= 120 linhas)",
+      "category": "Contexto e Tokens",
+      "definition": "Resumo estruturado gerado em docs/game/context-digest.md a partir do game-brief.md, gdd.md e estado atual. Garante memoria documental compacta entre sessoes curtas."
+    },
+    {
+      "slug": "game-brief",
+      "term": "Game Brief (game-brief.md)",
+      "category": "Artefatos",
+      "definition": "Documento de uma pagina produzido na Fase 1 com visao, genero, plataforma 2D, pilares criativos, publico-alvo e escopo inicial. Validado com score deterministico de 0 a 100."
+    },
+    {
+      "slug": "gdd",
+      "term": "GDD (Game Design Document)",
+      "category": "Artefatos",
+      "definition": "Documento central de design da Fase 2 cobrindo core loop, mecanicas, controles, progressao, narrativa, direcao de arte, audio e especificacao tecnica."
+    },
+    {
+      "slug": "na-justificativa",
+      "term": "Padrao N/A com Justificativa",
+      "category": "Validacao",
+      "definition": "Convencao suportada pelo validador deterministico: quando uma secao opcional ou o plano de arte/audio nao se aplica ao projeto, o criador pode declarar N/A com justificativa explicita sem quebrar o gate."
+    },
+    {
+      "slug": "agent-skills",
+      "term": "Agent Skills (.md)",
+      "category": "Agentes",
+      "definition": "Pacote de 8 skills raiz de comando + 19 definicoes de agentes instalados via gameforge skills install com protecao SHA-256 contra sobrescrita e rollback transacional."
+    },
+    {
+      "slug": "engine-advisor",
+      "term": "Engine Advisor (Agnostico)",
+      "category": "Engines e Assets",
+      "definition": "Motor de recomendacao e wrappers (run, test, build) para engines 2D gratuitas: web-html5 (com empacotamento desktop Electron/Tauri), pygame, godot4-2d e custom, com diagnostico automatico de ambiente (env check)."
+    },
+    {
+      "slug": "starter-scaffolding",
+      "term": "Starter Scaffolding",
+      "category": "Engines e Assets",
+      "definition": "Comando gameforge scaffold que gera um projeto 2D jogavel minimo pronto para rodar em segundos na engine escolhida (HTML5 Canvas, Pygame ou Godot 4 2D)."
+    },
+    {
+      "slug": "assets-procedurais",
+      "term": "Assets Procedurais (Zero Dependencias)",
+      "category": "Engines e Assets",
+      "definition": "Gerador puro em Python stdlib (assets_gen.py) que sintetiza sprites pixel art PNG RGBA (6 presets x 4 paletas) e efeitos sonoros WAV 16-bit PCM (6 presets) com manifesto assets/assets-manifest.json."
+    },
+    {
+      "slug": "wizard-interativo",
+      "term": "Wizard Interativo (gameforge wizard)",
+      "category": "Experiencia",
+      "definition": "Menu numerado em portugues simples no terminal criado para iniciantes leigos em programacao. Conecta todos os 7 modulos sem exigir memorizacao de subcomandos ou flags."
+    }
+  ]
+}

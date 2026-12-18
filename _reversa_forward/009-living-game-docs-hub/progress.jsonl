@@ -1,0 +1,7 @@
+{"ts": "2026-12-18T12:48:00Z", "action": "T001", "status": "done", "files": ["src/gameforge/state.py"]}
+{"ts": "2026-12-18T12:48:30Z", "action": "T002", "status": "done", "files": ["src/gameforge/docs_hub.py"]}
+{"ts": "2026-12-18T12:49:00Z", "action": "T003", "status": "done", "files": ["src/gameforge/context.py", "src/gameforge/checkpoints.py", "src/gameforge/engine_advisor.py", "src/gameforge/pipeline.py"]}
+{"ts": "2026-12-18T12:49:30Z", "action": "T004", "status": "done", "files": ["src/gameforge/skills_installer.py"]}
+{"ts": "2026-12-18T12:50:00Z", "action": "T005", "status": "done", "files": ["src/gameforge/cli.py", "src/gameforge/wizard.py"]}
+{"ts": "2026-12-18T12:50:30Z", "action": "T006", "status": "done", "files": ["tests/test_docs_hub.py", "tests/test_cli_docs_hub.py", "tests/test_skills_installer.py", "tests/test_cli_agents_skills.py"]}
+{"ts": "2026-12-18T12:51:00Z", "action": "T007", "status": "done", "files": ["_reversa_sdd/addenda/009-living-game-docs-hub.md"]}

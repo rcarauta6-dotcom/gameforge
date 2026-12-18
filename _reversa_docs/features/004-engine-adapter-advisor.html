@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="reversa-category" content="feature">
+  <meta name="reversa-producer-agent" content="reversa-docs-storyteller">
+  <meta name="reversa-template" content="feature">
+  <meta name="reversa-visual-style" content="exploratory">
+  <title>Engine Advisor e Wrappers 2D | GameForge</title>
+  <link rel="stylesheet" href="../assets/css/reversa-docs.css">
+  <script src="../assets/js/data.js"></script>
+  <script src="../assets/js/nav.js"></script>
+  <style>
+    .rv-breadcrumb { font-size: 13px; color: var(--text-secondary); margin-bottom: 16px; display: flex; gap: 8px; align-items: center; }
+    .rv-cmd-list { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+    .rv-cmd-chip { padding: 6px 11px; border-radius: 8px; background: rgba(56, 189, 248, 0.12); border: 1px solid rgba(56, 189, 248, 0.28); font-size: 12.5px; }
+    .rv-cmd-chip code { font-family: var(--font-mono); color: var(--accent-cyan); }
+    .rv-acc { background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: var(--radius-md); margin-bottom: 12px; overflow: hidden; }
+    .rv-acc summary { padding: 14px 18px; cursor: pointer; font-weight: 600; color: var(--text-primary); list-style: none; display: flex; justify-content: space-between; align-items: center; }
+    .rv-acc summary::after { content: "+"; color: var(--accent-cyan); font-size: 18px; font-weight: 700; }
+    .rv-acc[open] summary::after { content: "-"; }
+    .rv-acc-body { padding: 12px 18px 16px; color: var(--text-secondary); border-top: 1px solid var(--border-subtle); }
+    .rv-acc-body h4 { margin: 12px 0 6px; color: var(--text-primary); font-size: 14px; }
+    .rv-acc-body p { margin: 0 0 10px; }
+    .rv-acc-body code { font-family: var(--font-mono); font-size: 12.5px; color: var(--accent-cyan); }
+    .rv-list { margin: 6px 0 12px; padding-left: 20px; }
+    .rv-list li { margin-bottom: 6px; }
+    .rv-pager { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+  </style>
+</head>
+<body data-page-id="feature-004-engine-adapter-advisor" data-nav-prefix="../" data-style="exploratory">
+  <header class="rv-header">
+    <a class="rv-brand" href="../index.html">
+      <span class="rv-brand-seal"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="Selo generativo GameForge (8a35f152)">
+<defs>
+  <radialGradient id="gfMini-bg" cx="50%" cy="45%" r="60%">
+    <stop offset="0%" stop-color="#172544"/>
+    <stop offset="65%" stop-color="#0b1224"/>
+    <stop offset="100%" stop-color="#070b14"/>
+  </radialGradient>
+  <linearGradient id="gfMini-stroke" x1="0%" y1="0%" x2="100%" y2="100%">
+    <stop offset="0%" stop-color="#38bdf8"/>
+    <stop offset="55%" stop-color="#a78bfa"/>
+    <stop offset="100%" stop-color="#fb7185"/>
+  </linearGradient>
+</defs>
+<rect width="64" height="64" rx="10.2" fill="url(#gfMini-bg)"/>
+<circle cx="32.0" cy="32.0" r="10.8" fill="none" stroke="#38bdf8" stroke-width="2.05" stroke-opacity="0.72"/>
+<circle cx="32.0" cy="32.0" r="16.6" fill="none" stroke="#a78bfa" stroke-width="2.05" stroke-opacity="0.65"/>
+<circle cx="32.0" cy="32.0" r="22.4" fill="none" stroke="#fb7185" stroke-width="2.05" stroke-opacity="0.57"/>
+<circle cx="32.0" cy="32.0" r="28.2" fill="none" stroke="#38bdf8" stroke-width="2.05" stroke-opacity="0.50"/>
+<polygon points="44.6,36.8 36.1,44.9 24.5,43.2 18.5,33.1 22.7,22.2 33.9,18.6 43.7,25.2" fill="rgba(56,189,248,0.12)" stroke="url(#gfMini-stroke)" stroke-width="2.88" stroke-linejoin="round"/>
+<polygon points="36.8,37.1 31.0,39.0 25.9,35.6 25.4,29.5 29.9,25.3 35.9,26.2 39.0,31.4" fill="rgba(167,139,250,0.18)" stroke="#f8fafc" stroke-width="1.79" stroke-opacity="0.75" stroke-linejoin="round"/>
+<circle cx="52.5" cy="39.9" r="3.5" fill="#38bdf8" fill-opacity="0.92"/>
+<circle cx="14.9" cy="45.8" r="3.5" fill="#a78bfa" fill-opacity="0.92"/>
+<circle cx="28.6" cy="10.3" r="3.5" fill="#fb7185" fill-opacity="0.92"/>
+<circle cx="32.0" cy="32.0" r="5.8" fill="#f8fafc"/>
+</svg></span>
+      <span>GameForge</span>
+      <span class="rv-brand-badge">Modulo 004</span>
+    </a>
+    <nav class="rv-nav" aria-label="Navegacao principal">
+      <a href="../index.html" data-page="index">Inicio</a>
+      <a href="../arquitetura.html" data-page="arquitetura">Arquitetura 3D</a>
+      <a href="../modulos.html" data-page="modulos">Modulos 2D</a>
+      <a href="../metricas.html" data-page="metricas">Metricas</a>
+      <a href="../glossario.html" data-page="glossario">Glossario</a>
+      <a href="../deck.html" data-page="deck">Apresentacao</a>
+    </nav>
+  </header>
+
+  <main class="rv-main">
+    <div class="rv-breadcrumb">
+      <a href="../index.html">Inicio</a>
+      <span>/</span>
+      <span>Features</span>
+      <span>/</span>
+      <strong>004-engine-adapter-advisor</strong>
+    </div>
+
+    <section class="rv-hero" style="grid-template-columns: 1fr;">
+      <div>
+        <span class="rv-eyebrow">Modulo 004 | Release v1.0 | Concluido e Sincronizado</span>
+        <h1>Engine Advisor e Wrappers 2D</h1>
+        <p>Recomendacao agnostica de engine 2D (web-html5 com build desktop Electron/Tauri, pygame, godot4-2d, custom), verificacao de ambiente e comandos unificados de execucao, teste e build.</p>
+        <div class="rv-cmd-list"><span class="rv-cmd-chip"><code>gameforge env check</code></span><span class="rv-cmd-chip"><code>gameforge env verify</code></span><span class="rv-cmd-chip"><code>gameforge engine recommend/select</code></span><span class="rv-cmd-chip"><code>gameforge run</code></span><span class="rv-cmd-chip"><code>gameforge test</code></span><span class="rv-cmd-chip"><code>gameforge build</code></span></div>
+      </div>
+    </section>
+
+    <section class="rv-kpi-grid">
+      <div class="rv-kpi-card">
+        <div class="rv-kpi-label">Arquivos de Producao</div>
+        <div class="rv-kpi-value">1</div>
+        <div class="rv-kpi-sub">449 linhas de codigo</div>
+      </div>
+      <div class="rv-kpi-card">
+        <div class="rv-kpi-label">Complexidade AST</div>
+        <div class="rv-kpi-value">65</div>
+        <div class="rv-kpi-sub">Soma ciclomatica do modulo</div>
+      </div>
+      <div class="rv-kpi-card">
+        <div class="rv-kpi-label">Testes Unitarios</div>
+        <div class="rv-kpi-value">7</div>
+        <div class="rv-kpi-sub">1 arquivos (125 LOC)</div>
+      </div>
+      <div class="rv-kpi-card">
+        <div class="rv-kpi-label">Estado da Entrega</div>
+        <div class="rv-kpi-value">100%</div>
+        <div class="rv-kpi-sub">Adendo sincronizado em _reversa_sdd</div>
+      </div>
+    </section>
+
+    <section class="rv-grid-2">
+      <article class="rv-card">
+        <h2>Arquivos de Codigo</h2>
+        <div style="overflow-x:auto;">
+          <table class="rv-table">
+            <thead>
+              <tr><th>Arquivo</th><th>Camada</th><th>LOC</th><th>Cx</th><th>Funcoes</th><th>In / Out</th></tr>
+            </thead>
+            <tbody><tr><td><code>src/gameforge/engine_advisor.py</code></td><td>engines-assets</td><td>449</td><td>65</td><td>12</td><td>5 / 3</td></tr></tbody>
+          </table>
+        </div>
+      </article>
+
+      <article class="rv-card">
+        <h2>Cobertura de Testes</h2>
+        <div style="overflow-x:auto;">
+          <table class="rv-table">
+            <thead>
+              <tr><th>Suite de Teste</th><th>LOC</th><th>Metodos</th></tr>
+            </thead>
+            <tbody><tr><td><code>tests/test_engine_advisor.py</code></td><td>125</td><td>7</td></tr></tbody>
+          </table>
+        </div>
+      </article>
+    </section>
+
+    <section style="margin-top: 8px;">
+      <h2 style="margin: 0 0 14px; font-size: 20px;">Como esta Feature Funciona (Especificacao e Entrega)</h2>
+      <details class="rv-acc" open><summary>Resumo da entrega (Adendo de Entrega)</summary><div class="rv-acc-body"><p>Foi implementado o Módulo 4 do GameForge (<code>engine-adapter-advisor</code>), entregando diagnóstico local somente leitura (<code>gameforge env check</code> com timeout de 0,5s por ferramenta), perfis 2D de referência (<code>web-html5</code> já incluindo empacotamento desktop Electron/Tauri no <code>build</code>, <code>pygame</code>, <code>godot4-2d</code>) + modo agnóstico <code>custom</code>, recomendação ranqueada por ambiente/gênero (<code>engine recommend</code>), geração automática de <code>docs/game/tech-stack.md</code> (<code>engine select</code>), verificação com guias de instalação por SO (<code>env verify</code>) e wrappers transparentes (<code>gameforge run</code>, <code>test</code>, <code>build</code>).</p>
+<ul class="rv-list">
+<li><strong>Ações concluídas:</strong> 8 de 8 (<code>T001</code>–<code>T008</code>) em <code>_reversa_forward/004-engine-adapter-advisor/actions.md</code> e <code>progress.jsonl</code>.</li>
+<li><strong>Verificação:</strong> 57 de 57 testes automatizados (<code>unittest</code>, Módulos 1 + 2 + 3 + 4) aprovados.</li>
+</ul></div></details><details class="rv-acc"><summary>1. Resumo executivo (Requisitos)</summary><div class="rv-acc-body"><p>O módulo <code>engine-adapter-advisor</code> fornece ao *Technical Director* e ao Criador de Jogos Iniciante o diagnóstico automático do ambiente local, perfis de referência para motores (engines) de jogos 2D mais um modo agnóstico customizado, a geração do documento técnico <code>docs/game/tech-stack.md</code> e comandos uniformes (<code>gameforge run</code>, <code>gameforge test</code>, <code>gameforge build</code>). Ele resolve o principal ponto de travamento de iniciantes ao sair do Game Design Document (GDD) para o primeiro protótipo jogável sem precisar decorar comandos específicos de cada engine.</p></div></details><details class="rv-acc"><summary>4. Regras de negócio novas ou alteradas (Requisitos)</summary><div class="rv-acc-body"><p>1. <strong>RN-01:</strong> O diagnóstico de ambiente (<code>gameforge env check</code>) opera em modo estritamente somente leitura: detecta Sistema Operacional (SO), versão do runtime local e disponibilidade na variável de busca de executáveis (PATH) de ferramentas comuns (<code>python3</code>, <code>node</code>, <code>npm</code>, <code>godot</code>, <code>love</code>, <code>git</code>) sem instalar nem alterar arquivos do computador do usuário. 🟡</p>
+<ul class="rv-list">
+<li>Origem no legado: <code>_reversa_sdd/sdd/engine-adapter-advisor.md#61-requisitos-principais</code></li>
+<li>Tipo: nova</li>
+</ul>
+<p>2. <strong>RN-02:</strong> O catálogo de perfis 2D de referência contém ao menos 3 perfis gratuitos e acessíveis (<code>web-html5</code>, <code>pygame</code>, <code>godot4-2d</code>) com requisitos de ambiente, gêneros recomendados, dificuldade de setup, plataformas de exportação e comandos padrão (<code>verify</code>, <code>run</code>, <code>test</code>, <code>build</code>), mantendo suporte aberto ao modo agnóstico <code>custom</code>. 🟡</p>
+<ul class="rv-list">
+<li>Origem no legado: <code>_reversa_sdd/sdd/engine-adapter-advisor.md#61-requisitos-principais</code></li>
+<li>Tipo: nova</li>
+</ul>
+<p>3. <strong>RN-03:</strong> A seleção de engine (<code>gameforge engine select</code>) grava atomicamente <code>selected_engine</code> e o mapa <code>engine_commands</code> (<code>setup</code>, <code>verify</code>, <code>run</code>, <code>test</code>, <code>build</code>) em <code>.gameforge/state.json</code>, gera <code>docs/game/tech-stack.md</code> com justificativa da escolha e registra <code>&quot;tech-stack&quot;</code> em <code>state.artifacts</code>. 🟡</p>
+<ul class="rv-list">
+<li>Origem no legado: <code>_reversa_sdd/sdd/engine-adapter-advisor.md#61-requisitos-principais</code></li>
+<li>Tipo: nova</li>
+</ul>
+<p>4. <strong>RN-04:</strong> Nenhum comando externo executado por <code>gameforge run</code>, <code>gameforge test</code>, <code>gameforge build</code> ou <code>gameforge env verify</code> pode rodar ocultamente: o sistema deve exibir exatamente a linha de comando que será executada antes de iniciá-la e nunca executar escalada de privilégios administrativos automaticamente. 🟡</p>
+<ul class="rv-list">
+<li>Origem no legado: <code>_reversa_sdd/sdd/engine-adapter-advisor.md#7-requisitos-nao-funcionais</code> e <code>#12-seguranca-e-privacidade</code></li>
+<li>Tipo: nova</li>
+</ul>
+<p>5. <strong>RN-05:</strong> Caso <code>gameforge run</code>, <code>gameforge test</code> ou <code>gameforge build</code> seja invocado antes da seleção de engine ou com comando vazio/ausente, o sistema deve bloquear a execução com mensagem amigável em português orientando configurar a engine na Fase 3 (<code>/prototype</code>). 🟡</p>
+<ul class="rv-list">
+<li>Origem no legado: <code>_reversa_sdd/sdd/engine-adapter-advisor.md#11-edge-cases-e-tratamento-de-erros</code></li>
+<li>Tipo: nova</li>
+</ul>
+<p>6. <strong>RN-06:</strong> Se um executável de engine desaparecer do ambiente entre sessões (por exemplo, desinstalado ou ambiente virtual removido), o sistema deve informar a ausência com clareza e sugerir <code>gameforge env verify</code> sem corromper <code>.gameforge/state.json</code>. 🟡</p>
+<ul class="rv-list">
+<li>Origem no legado: <code>_reversa_sdd/sdd/engine-adapter-advisor.md#11-edge-cases-e-tratamento-de-erros</code></li>
+<li>Tipo: nova</li>
+</ul>
+<p>7. <strong>RN-07:</strong> O perfil de referência <code>web-html5</code> já deve contemplar empacotamento desktop (Electron ou Tauri) em seu contrato padrão de <code>build</code> e em sua lista de plataformas de exportação (<code>web</code>, <code>windows</code>, <code>linux</code>, <code>macos</code>), incluindo também a verificação de pré-requisitos de empacotamento desktop nas orientações geradas em <code>docs/game/tech-stack.md</code>. 🟢</p>
+<ul class="rv-list">
+<li>Origem no legado: <code>_reversa_sdd/sdd/engine-adapter-advisor.md#14-open-questions</code></li>
+<li>Tipo: nova</li>
+</ul></div></details>
+    </section>
+
+    <nav class="rv-pager" aria-label="Navegacao entre features">
+      <a class="rv-btn" href="003-studio-agents-registry.html">&larr; Registro de 19 Agentes e Instalador de Skills</a>
+      <a class="rv-btn rv-btn-primary" href="005-pipeline-orchestrator.html">Orquestrador do Pipeline de 7 Fases &rarr;</a>
+    </nav>
+
+    <footer class="rv-footer">
+      <span>GameForge | Feature 004-engine-adapter-advisor</span>
+      <span>Gerado pelo Reversa Docs Storyteller</span>
+    </footer>
+  </main>
+</body>
+</html>
