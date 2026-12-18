@@ -20,13 +20,18 @@ from gameforge.assets_gen import (
     list_asset_presets,
 )
 from gameforge.blender_pipeline import (
+    ART_STYLES,
     MODEL_PRESETS,
     SUPPORTED_EXPORT_FORMATS,
+    WORKFLOW_MODES,
     configure_blender,
     generate_blender_model_script,
+    generate_turnaround_preview,
     get_asset_orchestration_plan,
     get_blender_status,
     import_asset_to_engine,
+    init_art_bible,
+    inspect_asset_qa,
     install_blender_bridge,
     run_blender_script,
 )
@@ -1028,13 +1033,85 @@ def _handle_blender_status(args: argparse.Namespace) -> int:
     print(f"Executável: {st['executable_path'] or 'não encontrado'} ({'OK — ' + str(st['version']) if st['available'] else 'NÃO DETECTADO'})")
     print(f"Formato padrão: {st['export_format']} -> Importação na engine: {st['engine_import_dir']}")
     print(f"Ponte Blender: {st['bridge_script_path']} ({'OK' if st['bridge_script_present'] else 'não instalada'})")
+    print(f"Art Bible: {st['art_bible_path']} ({'OK — estilo ' + str(st['art_style'] or 'definido') if st['art_bible_present'] else 'pendente'})")
     print(
         f"Arquivos: {len(st['blend_files'])} .blend | {len(st['script_files'])} script(s) bpy | "
+        f"{len(st['preview_files'])} preview(s) | {len(st['qa_report_files'])} QA report(s) | "
         f"{len(st['export_files'])} exportado(s) | {len(st['imported_files'])} importado(s) | "
         f"{st['asset_docs_count']} MD(s) em docs/assets/"
     )
     print(f"Próximo passo: {st['prompt_for_user_ptbr']}")
     return EXIT_OK
+
+
+def _handle_blender_art_bible(args: argparse.Namespace) -> int:
+    project_root = _resolve_project_dir(args.project_dir)
+    res = init_art_bible(
+        project_root,
+        style=args.style,
+        camera=args.camera,
+        primary_color=args.primary_color,
+        accent_color=args.accent_color,
+        secondary_color=args.secondary_color,
+        default_workflow=args.workflow,
+        reference_notes=args.notes,
+        overwrite=args.overwrite,
+    )
+    if args.json:
+        _print_json(res)
+        return EXIT_OK
+
+    print(f"Art Bible criada em: {res['path']} (estilo: `{res['style']}`, fluxo padrão: `{res['default_workflow']}`)")
+    print(f"Pastas preparadas: {res['references_dir']} | {res['previews_dir']} | {res['reports_dir']}")
+    return EXIT_OK
+
+
+def _handle_blender_preview(args: argparse.Namespace) -> int:
+    project_root = _resolve_project_dir(args.project_dir)
+    res = generate_turnaround_preview(
+        project_root,
+        args.slug,
+        blend_path=args.blend,
+        resolution=args.resolution,
+        run_now=not args.no_run,
+        timeout_s=args.timeout,
+    )
+    if args.json:
+        _print_json(res)
+        return EXIT_OK
+
+    print(f"Turnaround 4 ângulos para `{res['slug']}` — script: {res['preview_script_path']}")
+    print(f"Previews gerados ({len(res['existing_previews'])}/{len(res['expected_previews'])}): {', '.join(res['existing_previews'] or res['expected_previews'])}")
+    print(f"Orientação: {res['guidance_ptbr']}")
+    return EXIT_OK
+
+
+def _handle_blender_qa(args: argparse.Namespace) -> int:
+    project_root = _resolve_project_dir(args.project_dir)
+    res = inspect_asset_qa(
+        project_root,
+        args.slug,
+        blend_path=args.blend,
+        poly_budget=args.poly_budget,
+        preset=args.preset,
+        run_blender=args.run_blender,
+        timeout_s=args.timeout,
+    )
+    if args.json:
+        _print_json(res)
+        return EXIT_OK if res["passed"] else EXIT_USER_ERROR
+
+    m = res["metrics"]
+    verdict = "PASS" if res["passed"] else "FAIL"
+    print(
+        f"QA Técnico 3D `{res['slug']}`: {verdict} (score {res['score']}/100) — "
+        f"{m['triangle_count']}/{res['poly_budget']} tris | UV: {'OK' if m['has_uv_map'] else 'AUSENTE'} | Pivô Z=0: {'OK' if m['pivot_at_ground_z0'] else 'FORA'}"
+    )
+    for issue in res["issues"]:
+        print(f"  [ERRO] {issue['code']}: {issue['message']} -> {issue['fix']}")
+    for warn in res["warnings"]:
+        print(f"  [AVISO] {warn['code']}: {warn['message']} -> {warn['fix']}")
+    return EXIT_OK if res["passed"] else EXIT_USER_ERROR
 
 
 def _handle_blender_install_bridge(args: argparse.Namespace) -> int:
@@ -1057,10 +1134,20 @@ def _handle_blender_create_script(args: argparse.Namespace) -> int:
         title=args.title,
         preset=args.preset,
         style=args.style,
+        workflow_mode=args.mode,
         export_format=args.export_format,
         primary_color=args.primary_color,
         accent_color=args.accent_color,
+        secondary_color=args.secondary_color,
         scale=args.scale,
+        target_height=args.target_height,
+        poly_budget=args.poly_budget,
+        source_mesh=args.source_mesh,
+        reference_front=args.reference_front,
+        reference_side=args.reference_side,
+        with_lods=args.with_lods,
+        with_collider=args.with_collider,
+        render_turnaround=not args.no_turnaround,
         notes=args.notes,
         overwrite=args.overwrite,
     )
@@ -1068,9 +1155,13 @@ def _handle_blender_create_script(args: argparse.Namespace) -> int:
         _print_json(res)
         return EXIT_OK
 
-    print(f"Script Blender gerado: {res['script_path']} (preset: {res['preset']}, formato: {res['export_format']})")
+    print(
+        f"Script Blender gerado: {res['script_path']} "
+        f"(modo: {res['workflow_mode']}, preset: {res['preset']}, formato: {res['export_format']}, budget: <= {res['poly_budget']} tris)"
+    )
     print(f"Asset documentado em: {res['doc_path']}")
     print(f"Saídas previstas: {res['blend_path']} -> {res['export_path']} -> {res['target_import_dir']}/")
+    print(f"QA & Turnaround: {res['qa_report_path']} | {len(res['preview_paths'])} vista(s) em assets/blender/previews/")
     print(f"Próximo passo: gameforge blender run-script {res['script_path']}")
     return EXIT_OK
 
@@ -1239,7 +1330,7 @@ def build_parser() -> argparse.ArgumentParser:
     )
     p_digest_build.set_defaults(func=_handle_digest_build)
 
-    p_agents = subparsers.add_parser("agents", parents=[common], help="Consulta os 19 agentes de estúdio em 3 Tiers.")
+    p_agents = subparsers.add_parser("agents", parents=[common], help="Consulta os 21 agentes de estúdio (2D e 3D) em 3 Tiers.")
     agents_sub = p_agents.add_subparsers(dest="agents_command")
 
     p_agents_list = agents_sub.add_parser("list", parents=[common], help="Lista agentes por Tier.")
@@ -1512,18 +1603,56 @@ def build_parser() -> argparse.ArgumentParser:
     p_bl_br.add_argument("--force", action="store_true", help="Sobrescreve ponte existente.")
     p_bl_br.set_defaults(func=_handle_blender_install_bridge)
 
-    p_bl_cs = bl_sub.add_parser("create-script", parents=[common], help="Gera script Blender (bpy) para um modelo e cria/atualiza docs/assets/<slug>.md.")
+    p_bl_ab = bl_sub.add_parser("art-bible", parents=[common], help="Cria/atualiza docs/assets/ART_BIBLE.md com direção visual, paleta, escala e poly budgets.")
+    p_bl_ab.add_argument("--style", default="stylized", help=f"Estilo visual ({', '.join(ART_STYLES)}).")
+    p_bl_ab.add_argument("--camera", default="3rd-person", help="Perspectiva de câmera (ex.: 3rd-person, isometric, 1st-person, side-scroller).")
+    p_bl_ab.add_argument("--workflow", choices=list(WORKFLOW_MODES), default="procedural", help="Fluxo 3D padrão (procedural, hybrid ou copilot).")
+    p_bl_ab.add_argument("--primary-color", default="#4dabf7", help="Cor primária em hex.")
+    p_bl_ab.add_argument("--secondary-color", default="#2b3a4a", help="Cor secundária em hex.")
+    p_bl_ab.add_argument("--accent-color", default="#ffd43b", help="Cor de destaque/emissão em hex.")
+    p_bl_ab.add_argument("--notes", default=None, help="Notas adicionais de referência visual.")
+    p_bl_ab.add_argument("--overwrite", action="store_true", help="Sobrescreve ART_BIBLE.md existente.")
+    p_bl_ab.set_defaults(func=_handle_blender_art_bible)
+
+    p_bl_cs = bl_sub.add_parser("create-script", parents=[common], help="Gera script Blender profissional (procedural/hybrid/copilot) e atualiza docs/assets/<slug>.md.")
     p_bl_cs.add_argument("slug", help="Slug do asset (ex.: heroi-2d, espada-ferro, arvore-pinheiro).")
     p_bl_cs.add_argument("--title", default=None, help="Título descritivo do modelo.")
     p_bl_cs.add_argument("--preset", choices=list(MODEL_PRESETS), default="prop", help="Preset base de geometria.")
-    p_bl_cs.add_argument("--style", default="stylized", help="Estilo visual (ex.: low-poly, stylized, cel-shading).")
+    p_bl_cs.add_argument("--style", default="stylized", help=f"Estilo visual ({', '.join(ART_STYLES)}).")
+    p_bl_cs.add_argument("--mode", choices=list(WORKFLOW_MODES), default="procedural", help="Modo de modelagem: procedural (bmesh+PBR), hybrid (base mesh Image-to-3D + acabamento), copilot (workspace + referências).")
     p_bl_cs.add_argument("--export-format", choices=list(SUPPORTED_EXPORT_FORMATS), default=None, help="Formato de exportação.")
     p_bl_cs.add_argument("--primary-color", default="#4dabf7", help="Cor primária em hex (ex.: #4dabf7).")
-    p_bl_cs.add_argument("--accent-color", default="#ffd43b", help="Cor de destaque em hex (ex.: #ffd43b).")
-    p_bl_cs.add_argument("--scale", type=float, default=1.0, help="Escala base do modelo.")
+    p_bl_cs.add_argument("--secondary-color", default="#2b3a4a", help="Cor secundária em hex.")
+    p_bl_cs.add_argument("--accent-color", default="#ffd43b", help="Cor de destaque/emissão em hex (ex.: #ffd43b).")
+    p_bl_cs.add_argument("--scale", type=float, default=1.0, help="Escala multiplicadora do modelo.")
+    p_bl_cs.add_argument("--target-height", type=float, default=None, help="Altura final exata em metros (ex.: 1.80).")
+    p_bl_cs.add_argument("--poly-budget", type=int, default=None, help="Teto de triângulos para QA e decimate automático.")
+    p_bl_cs.add_argument("--source-mesh", default=None, help="Caminho relativo da malha base (obrigatório em `--mode hybrid`).")
+    p_bl_cs.add_argument("--reference-front", default=None, help="Imagem de referência frontal (para `--mode copilot`).")
+    p_bl_cs.add_argument("--reference-side", default=None, help="Imagem de referência lateral (para `--mode copilot`).")
+    p_bl_cs.add_argument("--with-lods", action="store_true", help="Gera malhas LOD1 (50%%) e LOD2 (25%%).")
+    p_bl_cs.add_argument("--with-collider", action="store_true", help="Gera colisor simplificado (UCX_/COL_).")
+    p_bl_cs.add_argument("--no-turnaround", action="store_true", help="Não renderiza automaticamente o turnaround de 4 ângulos.")
     p_bl_cs.add_argument("--notes", default=None, help="Notas adicionais de modelagem.")
     p_bl_cs.add_argument("--overwrite", action="store_true", help="Sobrescreve script existente.")
     p_bl_cs.set_defaults(func=_handle_blender_create_script)
+
+    p_bl_prev = bl_sub.add_parser("preview", parents=[common], help="Renderiza turnaround de 4 ângulos (front/side/back/3/4) para revisão visual.")
+    p_bl_prev.add_argument("slug", help="Slug do asset no Blender.")
+    p_bl_prev.add_argument("--blend", default=None, help="Caminho relativo opcional de um arquivo .blend.")
+    p_bl_prev.add_argument("--resolution", type=int, default=768, help="Resolução quadrada em pixels (padrão: 768).")
+    p_bl_prev.add_argument("--no-run", action="store_true", help="Gera apenas o script de preview sem executar o Blender.")
+    p_bl_prev.add_argument("--timeout", type=float, default=120.0, help="Timeout em segundos.")
+    p_bl_prev.set_defaults(func=_handle_blender_preview)
+
+    p_bl_qa = bl_sub.add_parser("qa", parents=[common], help="Avalia QA técnico 3D (poly budget, UV, escala aplicada, pivô Z=0, N-gons) e atualiza o MD do asset.")
+    p_bl_qa.add_argument("slug", help="Slug do asset a auditar.")
+    p_bl_qa.add_argument("--blend", default=None, help="Caminho relativo opcional do .blend.")
+    p_bl_qa.add_argument("--preset", choices=list(MODEL_PRESETS), default="prop", help="Preset usado para orçamento padrão de triângulos.")
+    p_bl_qa.add_argument("--poly-budget", type=int, default=None, help="Teto de triângulos personalizado.")
+    p_bl_qa.add_argument("--run-blender", action="store_true", help="Executa inspeção ao vivo no Blender antes de avaliar.")
+    p_bl_qa.add_argument("--timeout", type=float, default=120.0, help="Timeout em segundos.")
+    p_bl_qa.set_defaults(func=_handle_blender_qa)
 
     p_bl_run = bl_sub.add_parser("run-script", parents=[common], help="Executa um script .py no Blender configurado em modo headless.")
     p_bl_run.add_argument("script_path", help="Caminho relativo do script .py (ex.: assets/blender/scripts/heroi.py).")

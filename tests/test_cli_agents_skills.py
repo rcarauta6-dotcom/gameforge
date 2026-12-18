@@ -36,7 +36,7 @@ class TestCLIAgentsSkills(unittest.TestCase):
             # agents list --json
             res_list = run_cli("agents", "list", "--json", cwd=project)
             self.assertEqual(res_list.returncode, 0, msg=res_list.stderr)
-            self.assertEqual(json.loads(res_list.stdout)["total"], 19)
+            self.assertEqual(json.loads(res_list.stdout)["total"], 21)
 
             # agents for-phase ideation --json
             res_phase = run_cli("agents", "for-phase", "ideation", "--json", cwd=project)
@@ -55,7 +55,7 @@ class TestCLIAgentsSkills(unittest.TestCase):
             self.assertEqual(res_inst.returncode, 0, msg=res_inst.stderr)
             inst_payload = json.loads(res_inst.stdout)
             self.assertEqual(inst_payload["root_skills_count"], 11)
-            self.assertEqual(inst_payload["agents_count"], 19)
+            self.assertEqual(inst_payload["agents_count"], 21)
 
             # target inválido retorna código 1 sem traceback
             res_bad = run_cli("install-skills", "--target", "desconhecido", cwd=project)
@@ -65,7 +65,7 @@ class TestCLIAgentsSkills(unittest.TestCase):
             # uninstall-skills limpa tudo do GameForge
             res_uninst = run_cli("uninstall-skills", "--json", cwd=project)
             self.assertEqual(res_uninst.returncode, 0)
-            self.assertEqual(json.loads(res_uninst.stdout)["removed_count"], 30)
+            self.assertEqual(json.loads(res_uninst.stdout)["removed_count"], 32)
 
 
 if __name__ == "__main__":

@@ -19,15 +19,19 @@ from gameforge.skills_installer import (
 
 
 class TestSkillsInstaller(unittest.TestCase):
-    def test_bundle_passes_audit_with_11_root_skills_and_19_agents(self) -> None:
+    def test_bundle_passes_audit_with_11_root_skills_and_21_agents(self) -> None:
         bundle = build_skill_bundle()
         root_skills = [k for k in bundle if k.endswith("/SKILL.md")]
         agent_docs = [k for k in bundle if k.startswith("gameforge/agents/") and k.endswith(".md")]
         self.assertEqual(len(root_skills), 11)
-        self.assertEqual(len(agent_docs), 19)
+        self.assertEqual(len(agent_docs), 21)
         self.assertIn("gameforge-docs-hub/SKILL.md", bundle)
         self.assertIn("gameforge-mcp-engines/SKILL.md", bundle)
         self.assertIn("gameforge-blender-assets/SKILL.md", bundle)
+        self.assertIn("gameforge/agents/3d-modeler.md", bundle)
+        self.assertIn("gameforge/agents/3d-rigger.md", bundle)
+        self.assertIn("ART_BIBLE.md", bundle["gameforge-blender-assets/SKILL.md"])
+        self.assertIn("gameforge blender qa", bundle["gameforge-blender-assets/SKILL.md"])
 
         audit = audit_skill_bundle()
         self.assertTrue(audit["passed"], msg=audit)
@@ -38,7 +42,7 @@ class TestSkillsInstaller(unittest.TestCase):
             root = Path(tmp)
             res = install_skills(root, target="antigravity")
             self.assertEqual(res["targets"], ["antigravity"])
-            self.assertEqual(res["installed_count"], 30)
+            self.assertEqual(res["installed_count"], 32)
             self.assertTrue((root / ".agents" / "skills" / "gameforge" / "SKILL.md").is_file())
             self.assertTrue((root / ".agents" / "skills" / "gameforge-docs-hub" / "SKILL.md").is_file())
             self.assertTrue((root / ".agents" / "skills" / "gameforge-mcp-engines" / "SKILL.md").is_file())
@@ -48,7 +52,7 @@ class TestSkillsInstaller(unittest.TestCase):
 
             # Reinstalar sem edição manual é idempotente
             res2 = install_skills(root, target="antigravity")
-            self.assertEqual(res2["installed_count"], 30)
+            self.assertEqual(res2["installed_count"], 32)
 
             # Edita manualmente um skill -> sem --force deve bloquear (EC-01)
             edited = root / ".agents" / "skills" / "gameforge-start" / "SKILL.md"
@@ -73,7 +77,7 @@ class TestSkillsInstaller(unittest.TestCase):
             self.assertTrue((root / ".agents" / "skills" / "gameforge" / "SKILL.md").is_file())
 
             removed = uninstall_skills(root)
-            self.assertEqual(removed["removed_count"], 30)
+            self.assertEqual(removed["removed_count"], 32)
             self.assertFalse((root / ".agents" / "skills" / "gameforge" / "SKILL.md").exists())
             self.assertFalse((root / ".gameforge" / "skills-manifest.json").exists())
             # Skill de terceiro (Reversa) intacto

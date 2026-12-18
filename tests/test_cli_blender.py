@@ -67,19 +67,56 @@ if "--python" in args:
             self.assertEqual(res_cfg.returncode, 0, msg=res_cfg.stderr)
             self.assertTrue(json.loads(res_cfg.stdout)["ready"])
 
+            res_ab = run_cli("blender", "art-bible", "--style", "stylized", "--workflow", "procedural", "--json", cwd=project)
+            self.assertEqual(res_ab.returncode, 0, msg=res_ab.stderr)
+            self.assertTrue((project / "docs" / "assets" / "ART_BIBLE.md").is_file())
+
             res_mcp = run_cli("mcp", "init", "--engine", "blender", "--client", "all", "--install-bridge", "--json", cwd=project)
             self.assertEqual(res_mcp.returncode, 0, msg=res_mcp.stderr)
             self.assertTrue((project / "assets" / "blender" / "gameforge_blender_bridge.py").is_file())
 
             res_sc = run_cli(
-                "blender", "create-script", "espada-luz", "--title", "Espada de Luz", "--preset", "weapon", "--json", cwd=project
+                "blender", "create-script", "espada-luz", "--title", "Espada de Luz", "--preset", "weapon",
+                "--mode", "procedural", "--with-lods", "--with-collider", "--json", cwd=project
             )
             self.assertEqual(res_sc.returncode, 0, msg=res_sc.stderr)
             sc_data = json.loads(res_sc.stdout)
             self.assertTrue((project / sc_data["doc_path"]).is_file())
+            self.assertEqual(sc_data["workflow_mode"], "procedural")
 
             res_run = run_cli("blender", "run-script", sc_data["script_path"], "--json", cwd=project)
             self.assertEqual(res_run.returncode, 0, msg=res_run.stderr)
+
+            res_prev = run_cli("blender", "preview", "espada-luz", "--no-run", "--json", cwd=project)
+            self.assertEqual(res_prev.returncode, 0, msg=res_prev.stderr)
+            self.assertEqual(len(json.loads(res_prev.stdout)["expected_previews"]), 4)
+
+            # Simula relatório QA gerado pelo Blender e valida via CLI `gameforge blender qa`
+            qa_report = project / "assets" / "blender" / "reports" / "espada-luz_qa.json"
+            qa_report.parent.mkdir(parents=True, exist_ok=True)
+            qa_report.write_text(
+                json.dumps(
+                    {
+                        "object_count": 5,
+                        "triangle_count": 1400,
+                        "vertex_count": 820,
+                        "polygon_count": 700,
+                        "ngon_count": 0,
+                        "non_manifold_edges": 0,
+                        "has_uv_map": True,
+                        "unapplied_scale_objects": [],
+                        "pivot_min_z": 0.0,
+                        "pivot_at_ground_z0": True,
+                        "dimensions_meters": {"x": 0.25, "y": 0.08, "z": 1.08},
+                        "material_count": 4,
+                        "poly_budget": 4000,
+                    }
+                ),
+                encoding="utf-8",
+            )
+            res_qa = run_cli("blender", "qa", "espada-luz", "--preset", "weapon", "--json", cwd=project)
+            self.assertEqual(res_qa.returncode, 0, msg=res_qa.stderr)
+            self.assertTrue(json.loads(res_qa.stdout)["passed"])
 
             res_imp = run_cli("blender", "import", "espada-luz", "--json", cwd=project)
             self.assertEqual(res_imp.returncode, 0, msg=res_imp.stderr)

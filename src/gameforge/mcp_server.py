@@ -14,10 +14,14 @@ from gameforge.blender_pipeline import (
     BLENDER_BRIDGE_REL_PATH,
     MODEL_PRESETS,
     SUPPORTED_EXPORT_FORMATS,
+    WORKFLOW_MODES,
     configure_blender,
     generate_blender_model_script,
+    generate_turnaround_preview,
     get_blender_status,
     import_asset_to_engine,
+    init_art_bible,
+    inspect_asset_qa,
     install_blender_bridge,
     run_blender_script,
 )
@@ -182,10 +186,13 @@ def list_mcp_engines() -> list[dict[str, Any]]:
                 "gameforge_append_story_note",
                 "gameforge_sync_index",
                 "blender_configure_path",
+                "blender_init_art_bible",
                 "blender_inspect_workspace",
                 "blender_create_asset_doc",
                 "blender_create_model_script",
                 "blender_run_script",
+                "blender_render_turnaround",
+                "blender_inspect_asset_qa",
                 "blender_import_to_engine",
                 "blender_queue_editor_command",
             ],
@@ -678,8 +685,25 @@ class GameForgeMcpServer:
                     },
                 },
                 {
+                    "name": "blender_init_art_bible",
+                    "description": "Cria/atualiza docs/assets/ART_BIBLE.md com direção visual, paleta, escala real, poly budgets e fluxo 3D padrão (procedural/hybrid/copilot).",
+                    "inputSchema": {
+                        "type": "object",
+                        "properties": {
+                            "style": {"type": "string"},
+                            "camera": {"type": "string"},
+                            "default_workflow": {"type": "string", "enum": list(WORKFLOW_MODES)},
+                            "primary_color": {"type": "string"},
+                            "secondary_color": {"type": "string"},
+                            "accent_color": {"type": "string"},
+                            "reference_notes": {"type": "string"},
+                            "overwrite": {"type": "boolean"},
+                        },
+                    },
+                },
+                {
                     "name": "blender_create_model_script",
-                    "description": "Gera um script Blender Python (bpy) em assets/blender/scripts/<slug>.py com materiais PBR, salvamento .blend e exportação (.glb/.fbx/.obj/.png) + atualiza docs/assets/<slug>.md.",
+                    "description": "Gera um script Blender profissional (bmesh + modificadores + PBR + UV + LOD/colisor + turnaround 4 ângulos + QA JSON) nos modos procedural, hybrid (Image-to-3D/base mesh) ou copilot + atualiza docs/assets/<slug>.md.",
                     "inputSchema": {
                         "type": "object",
                         "properties": {
@@ -687,10 +711,20 @@ class GameForgeMcpServer:
                             "title": {"type": "string"},
                             "preset": {"type": "string", "enum": list(MODEL_PRESETS)},
                             "style": {"type": "string"},
+                            "workflow_mode": {"type": "string", "enum": list(WORKFLOW_MODES)},
                             "export_format": {"type": "string", "enum": list(SUPPORTED_EXPORT_FORMATS)},
                             "primary_color": {"type": "string"},
+                            "secondary_color": {"type": "string"},
                             "accent_color": {"type": "string"},
                             "scale": {"type": "number"},
+                            "target_height": {"type": "number"},
+                            "poly_budget": {"type": "integer"},
+                            "source_mesh": {"type": "string"},
+                            "reference_front": {"type": "string"},
+                            "reference_side": {"type": "string"},
+                            "with_lods": {"type": "boolean"},
+                            "with_collider": {"type": "boolean"},
+                            "render_turnaround": {"type": "boolean"},
                             "notes": {"type": "string"},
                             "overwrite": {"type": "boolean"},
                         },
@@ -707,6 +741,37 @@ class GameForgeMcpServer:
                             "timeout_s": {"type": "number"},
                         },
                         "required": ["script_path"],
+                    },
+                },
+                {
+                    "name": "blender_render_turnaround",
+                    "description": "Renderiza turnaround de 4 ângulos (front, side, back, three_quarter) em PNG transparente para revisão visual com o criador.",
+                    "inputSchema": {
+                        "type": "object",
+                        "properties": {
+                            "slug": {"type": "string"},
+                            "blend_path": {"type": "string"},
+                            "resolution": {"type": "integer"},
+                            "run_now": {"type": "boolean"},
+                            "timeout_s": {"type": "number"},
+                        },
+                        "required": ["slug"],
+                    },
+                },
+                {
+                    "name": "blender_inspect_asset_qa",
+                    "description": "Audita qualidade técnica 3D (poly budget, UV, escala aplicada, pivô Z=0, N-gons, arestas non-manifold) e registra o veredito em docs/assets/<slug>.md.",
+                    "inputSchema": {
+                        "type": "object",
+                        "properties": {
+                            "slug": {"type": "string"},
+                            "blend_path": {"type": "string"},
+                            "preset": {"type": "string", "enum": list(MODEL_PRESETS)},
+                            "poly_budget": {"type": "integer"},
+                            "run_blender": {"type": "boolean"},
+                            "timeout_s": {"type": "number"},
+                        },
+                        "required": ["slug"],
                     },
                 },
                 {
@@ -1319,6 +1384,18 @@ if __name__ == "__main__":
                     export_format=args.get("export_format"),
                     import_dir=args.get("import_dir"),
                 )
+            if name == "blender_init_art_bible":
+                return init_art_bible(
+                    self.project_root,
+                    style=str(args.get("style", "stylized")),
+                    camera=str(args.get("camera", "3rd-person")),
+                    primary_color=str(args.get("primary_color", "#4dabf7")),
+                    secondary_color=str(args.get("secondary_color", "#2b3a4a")),
+                    accent_color=str(args.get("accent_color", "#ffd43b")),
+                    default_workflow=str(args.get("default_workflow", "procedural")),
+                    reference_notes=args.get("reference_notes"),
+                    overwrite=bool(args.get("overwrite", False)),
+                )
             if name == "blender_inspect_workspace":
                 return get_blender_status(self.project_root)
             if name == "blender_create_asset_doc":
@@ -1337,10 +1414,20 @@ if __name__ == "__main__":
                     title=args.get("title"),
                     preset=str(args.get("preset", "prop")),
                     style=str(args.get("style", "stylized")),
+                    workflow_mode=str(args.get("workflow_mode", "procedural")),
                     export_format=args.get("export_format"),
                     primary_color=str(args.get("primary_color", "#4dabf7")),
+                    secondary_color=str(args.get("secondary_color", "#2b3a4a")),
                     accent_color=str(args.get("accent_color", "#ffd43b")),
                     scale=float(args.get("scale", 1.0)),
+                    target_height=float(args["target_height"]) if args.get("target_height") is not None else None,
+                    poly_budget=int(args["poly_budget"]) if args.get("poly_budget") is not None else None,
+                    source_mesh=args.get("source_mesh"),
+                    reference_front=args.get("reference_front"),
+                    reference_side=args.get("reference_side"),
+                    with_lods=bool(args.get("with_lods", False)),
+                    with_collider=bool(args.get("with_collider", False)),
+                    render_turnaround=bool(args.get("render_turnaround", True)),
                     notes=args.get("notes"),
                     overwrite=bool(args.get("overwrite", False)),
                 )
@@ -1348,6 +1435,25 @@ if __name__ == "__main__":
                 return run_blender_script(
                     self.project_root,
                     str(args["script_path"]),
+                    timeout_s=float(args.get("timeout_s", 120.0)),
+                )
+            if name == "blender_render_turnaround":
+                return generate_turnaround_preview(
+                    self.project_root,
+                    str(args["slug"]),
+                    blend_path=args.get("blend_path"),
+                    resolution=int(args.get("resolution", 768)),
+                    run_now=bool(args.get("run_now", True)),
+                    timeout_s=float(args.get("timeout_s", 120.0)),
+                )
+            if name == "blender_inspect_asset_qa":
+                return inspect_asset_qa(
+                    self.project_root,
+                    str(args["slug"]),
+                    blend_path=args.get("blend_path"),
+                    poly_budget=int(args["poly_budget"]) if args.get("poly_budget") is not None else None,
+                    preset=str(args.get("preset", "prop")),
+                    run_blender=bool(args.get("run_blender", False)),
                     timeout_s=float(args.get("timeout_s", 120.0)),
                 )
             if name == "blender_import_to_engine":

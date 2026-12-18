@@ -8,13 +8,18 @@ from typing import Callable
 from gameforge.agents import render_agents_help
 from gameforge.assets_gen import PALETTES, generate_asset_pack
 from gameforge.blender_pipeline import (
+    ART_STYLES,
     MODEL_PRESETS,
     SUPPORTED_EXPORT_FORMATS,
+    WORKFLOW_MODES,
     configure_blender,
     generate_blender_model_script,
+    generate_turnaround_preview,
     get_asset_orchestration_plan,
     get_blender_status,
     import_asset_to_engine,
+    init_art_bible,
+    inspect_asset_qa,
     run_blender_script,
 )
 from gameforge.checkpoints import save_checkpoint
@@ -314,7 +319,7 @@ def _menu_run_test_build(project_root: Path, input_fn: InputFn, output_fn: Outpu
 
 def _menu_agents_and_skills(project_root: Path, input_fn: InputFn, output_fn: OutputFn) -> None:
     output_fn("\n--- Estúdio de Agentes e Agent Skills ---")
-    output_fn("  [1] Conhecer os 19 agentes do estúdio (português simples)")
+    output_fn("  [1] Conhecer os 21 agentes do estúdio 2D/3D (português simples)")
     output_fn("  [2] Instalar ou atualizar Agent Skills para sua IA")
     output_fn("  [0] Voltar")
     sub = input_fn("Escolha (0 a 2): ").strip()
@@ -326,15 +331,20 @@ def _menu_agents_and_skills(project_root: Path, input_fn: InputFn, output_fn: Ou
 
 def _menu_blender_and_models(project_root: Path, input_fn: InputFn, output_fn: OutputFn) -> None:
     st = get_blender_status(project_root)
-    output_fn("\n--- Blender MCP — Modelos 3D/2D, Documentação em docs/assets/ e Importação ---")
-    output_fn(f"  Blender: {st['executable_path'] or 'não configurado'} | Destino na engine: {st['engine_import_dir']}")
+    output_fn("\n--- Blender MCP — Modelagem Profissional 3D/2D, Art Bible, Turnaround & QA ---")
+    output_fn(
+        f"  Blender: {st['executable_path'] or 'não configurado'} | Art Bible: {'OK' if st['art_bible_present'] else 'pendente'} | "
+        f"Destino: {st['engine_import_dir']}"
+    )
     output_fn("  [1] Informar pasta onde o Blender está instalado + ativar MCP do Blender")
-    output_fn("  [2] Ver próximo passo guiado da orquestração de modelos")
-    output_fn("  [3] Criar novo modelo (gera MD em docs/assets/ + script bpy)")
-    output_fn("  [4] Executar script no Blender para gerar .blend e exportar")
-    output_fn("  [5] Importar modelo exportado para a engine ativa")
+    output_fn("  [2] Criar/atualizar Art Bible (estilo, paleta, escala real e poly budget)")
+    output_fn("  [3] Ver próximo passo guiado da orquestração de modelos")
+    output_fn("  [4] Criar novo modelo (procedural bmesh/PBR, hybrid Image-to-3D ou copilot)")
+    output_fn("  [5] Executar script no Blender (gera .blend, turnaround 4 ângulos, QA e export)")
+    output_fn("  [6] Renderizar turnaround 4 ângulos / Rodar QA técnico de malha")
+    output_fn("  [7] Importar modelo aprovado para a engine ativa")
     output_fn("  [0] Voltar")
-    sub = input_fn("Escolha (0 a 5): ").strip()
+    sub = input_fn("Escolha (0 a 7): ").strip()
     if sub == "1":
         path_in = input_fn("Em qual pasta o Blender está instalado? (Enter para detectar no PATH): ").strip() or "auto"
         fmt_in = input_fn(f"Formato padrão ({'/'.join(SUPPORTED_EXPORT_FORMATS)}, Enter=glb): ").strip().lower() or "glb"
@@ -343,22 +353,43 @@ def _menu_blender_and_models(project_root: Path, input_fn: InputFn, output_fn: O
         output_fn(res["prompt_for_user_ptbr"])
         output_fn(f"MCP Blender pronto em `{mcp_res['config_path']}` | Ponte: `{mcp_res['installed_bridge_path']}`.")
     elif sub == "2":
+        style_in = input_fn(f"Estilo visual ({'/'.join(ART_STYLES)}, Enter=stylized): ").strip().lower() or "stylized"
+        wf_in = input_fn(f"Fluxo padrão ({'/'.join(WORKFLOW_MODES)}, Enter=procedural): ").strip().lower() or "procedural"
+        res = init_art_bible(project_root, style=style_in, default_workflow=wf_in, overwrite=True)
+        output_fn(f"Art Bible salva em `{res['path']}` (estilo `{res['style']}`, fluxo `{res['default_workflow']}`).")
+    elif sub == "3":
         plan = get_asset_orchestration_plan(project_root)
         output_fn(f"Estágio: {plan['stage']}")
         output_fn(f"Pergunta: {plan['question_for_user_ptbr']}")
         output_fn(f"Comando sugerido: {plan['recommended_command']}")
-    elif sub == "3":
-        slug = input_fn("Slug do modelo (ex.: heroi-2d, inimigo-slime, espada-ferro): ").strip()
+    elif sub == "4":
+        slug = input_fn("Slug do modelo (ex.: heroi-3d, inimigo-slime, espada-ferro): ").strip()
         title = input_fn("Título descritivo do modelo: ").strip()
         preset = input_fn(f"Tipo ({'/'.join(MODEL_PRESETS)}, Enter=prop): ").strip().lower() or "prop"
+        mode = input_fn(f"Modo ({'/'.join(WORKFLOW_MODES)}, Enter=procedural): ").strip().lower() or "procedural"
+        src_mesh = input_fn("Caminho da base mesh (obrigatório só para hybrid, Enter para pular): ").strip() or None
         fmt = input_fn(f"Formato ({'/'.join(SUPPORTED_EXPORT_FORMATS)}, Enter=padrão): ").strip().lower() or None
-        res = generate_blender_model_script(project_root, slug, title=title or None, preset=preset, export_format=fmt)
-        output_fn(f"MD criado em `{res['doc_path']}` e script Blender em `{res['script_path']}`!")
-    elif sub == "4":
-        script_rel = input_fn("Caminho do script (ex.: assets/blender/scripts/heroi-2d.py): ").strip()
+        res = generate_blender_model_script(
+            project_root,
+            slug,
+            title=title or None,
+            preset=preset,
+            workflow_mode=mode,
+            source_mesh=src_mesh,
+            export_format=fmt,
+        )
+        output_fn(f"MD criado em `{res['doc_path']}` e script `{res['workflow_mode']}` em `{res['script_path']}`!")
+    elif sub == "5":
+        script_rel = input_fn("Caminho do script (ex.: assets/blender/scripts/heroi-3d.py): ").strip()
         res = run_blender_script(project_root, script_rel)
         output_fn(f"Blender finalizado (código {res['returncode']}).")
-    elif sub == "5":
+    elif sub == "6":
+        slug = input_fn("Slug do modelo para turnaround/QA: ").strip()
+        prev = generate_turnaround_preview(project_root, slug, run_now=False)
+        output_fn(f"Script de turnaround pronto em `{prev['preview_script_path']}`.")
+        qa = inspect_asset_qa(project_root, slug, run_blender=False)
+        output_fn(f"QA Técnico: {'PASS' if qa['passed'] else 'FAIL'} (score {qa['score']}/100).")
+    elif sub == "7":
         slug = input_fn("Slug do modelo exportado para importar na engine: ").strip()
         res = import_asset_to_engine(project_root, slug)
         output_fn(f"Modelo importado em `{res['imported_path']}` e documentado em `{res['doc_path']}`!")
@@ -396,7 +427,7 @@ def run_wizard(
             output_fn("  [4] Arte & Áudio procedural (gerar sprites PNG + sons WAV)")
             output_fn("  [5] Features (Fase 5) e Checkpoints")
             output_fn("  [6] Rodar, testar ou gerar build do jogo")
-            output_fn("  [7] Conhecer os 19 agentes e instalar Agent Skills")
+            output_fn("  [7] Conhecer os 21 agentes (2D/3D) e instalar Agent Skills")
             output_fn("  [8] Blender MCP — Configurar pasta, criar modelos e importar na engine")
             output_fn("  [0] Sair")
 

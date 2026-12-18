@@ -104,11 +104,11 @@ PHASE_SKILL_SPECS: tuple[PhaseSkillSpec, ...] = (
         artifact_type="art-audio-plan",
         artifact_path="docs/game/art-audio-plan.md",
         next_command="/implement-feature",
-        description="Conduz a Fase 4 do GameForge (Arte & Áudio 2D), planejando e importando sprites, animações e sons em passos pequenos.",
+        description="Conduz a Fase 4 do GameForge (Arte & Áudio 2D/3D), definindo Art Bible, produzindo/validando assets no Blender (turnaround 4 ângulos + QA técnico) e integrando sons.",
         steps=(
             "Carregue `gameforge context --json` e `docs/GAME_INDEX.md` para manter a direção de arte e áudio do GDD sem reler histórico longo.",
-            "Instancie `gameforge template init art-audio-plan` e documente cada modelo/asset visual em `docs/assets/<slug>.md` (`gameforge hub create asset ...`).",
-            "Para gráficos profissionais 3D ou sprites 2D renderizados, ative `/blender-asset`: pergunte a pasta do Blender (`gameforge blender configure --path \"<pasta>\"`), gere e rode os modelos e importe na engine (`gameforge blender import <slug>`).",
+            "Instancie `gameforge template init art-audio-plan`, crie a Art Bible (`gameforge blender art-bible`) e documente cada asset em `docs/assets/<slug>.md`.",
+            "Para modelos 3D ou sprites 2D renderizados de nível profissional, ative `/blender-asset`: alinhe o modo (`procedural`, `hybrid` Image-to-3D + acabamento Blender ou `copilot`), revise o turnaround de 4 ângulos com o usuário e valide `gameforge blender qa <slug>` antes de `gameforge blender import <slug>`.",
             "Se preferir placeholders rápidos 2D locais, use `gameforge assets generate-pack --palette <retro|neon|forest|dungeon>` e importe sem quebrar o protótipo.",
             "Valide `docs/game/art-audio-plan.md` com `gameforge validate`, atualize `docs/GAME_INDEX.md` e salve checkpoint antes de `/implement-feature`.",
         ),
@@ -190,7 +190,7 @@ Você é o orquestrador do **GameForge**, projetado para guiar criadores do conc
 - **Índice Mestre:** `docs/GAME_INDEX.md` — sempre pequeno (`<= 120` linhas), atualizado via `gameforge hub sync`.
 - **História & Ideias:** `docs/story/historia.md` — atualize com `gameforge story note "<decisão>"` sempre que novas ideias surgirem.
 - **MDs Modulares:** crie documentos separados para cada mecânica (`docs/mechanics/`), inimigo (`docs/enemies/`), cenário (`docs/world/`), sistema (`docs/systems/`) e **asset/modelo** (`docs/assets/`) com `gameforge hub create`.
-- **Pipeline Blender -> Engine (`/blender-asset`):** sempre pergunte a pasta onde o Blender está instalado (`gameforge blender configure --path "<pasta>"`), documente cada modelo em `docs/assets/<slug>.md`, crie/execute os scripts `bpy` no Blender e importe automaticamente para a engine ativa (`Unity`, `Unreal 5.9`, `Godot 4`, `GameMaker`).
+- **Pipeline Profissional Blender -> Engine (`/blender-asset`):** pergunte a pasta do Blender (`gameforge blender configure --path "<pasta>"`), crie a Art Bible (`docs/assets/ART_BIBLE.md`), escolha o modo certo (`procedural` bmesh+PBR, `hybrid` Image-to-3D + acabamento Blender ou `copilot`), revise visualmente o turnaround de 4 ângulos, passe no QA técnico (`gameforge blender qa <slug>`) e só então importe na engine (`Unity`, `Unreal 5.9`, `Godot 4`, `GameMaker`).
 - **Pergunte antes de codar ou modelar:** faça as perguntas de alinhamento (`gameforge hub questions <categoria>`) sobre o que o usuário quer e como prefere fazer.
 - **Documente o que está certo, feito e pendente:** atualize com `gameforge hub update <cat> <slug> --approved "..." --done "..." --todo "..."` para que o usuário possa fechar e reabrir o prompt a qualquer momento continuando exatamente de onde parou.
 
@@ -310,7 +310,7 @@ metadata:
 def _render_blender_assets_skill() -> str:
     return f"""---
 name: gameforge-blender-assets
-description: "Orquestra o pipeline completo do Blender no GameForge: pergunta a pasta do Blender, documenta cada modelo em docs/assets/, gera/executa scripts bpy, importa na engine ativa (Unity/Unreal/Godot/GameMaker) e valida um modelo por vez."
+description: "Orquestra o pipeline profissional de modelagem 3D/2D no Blender: Art Bible, modos procedural (bmesh+PBR), hybrid (Image-to-3D/base mesh -> acabamento) e copilot, revisão visual por turnaround 4 ângulos, QA técnico de malha e importação na engine."
 metadata:
   framework: gameforge
   version: "{__version__}"
@@ -318,26 +318,31 @@ metadata:
   role: blender-asset-orchestrator
 ---
 
-# Orquestração Blender -> Docs de Assets -> Engine (`/blender-asset`)
+# Pipeline Profissional Blender -> Turnaround & QA -> Engine (`/blender-asset`)
 
-> Conduz a criação iterativa de gráficos e modelos 3D/2D no **Blender** e a importação direta para **Unity**, **Unreal Engine 5.9**, **Godot 4** ou **GameMaker**, documentando cada asset em `docs/assets/<slug>.md` e mantendo `docs/GAME_INDEX.md` sempre atualizado.
+> Conduz a produção iterativa de modelos 3D/2D com padrão de estúdio no **Blender** e importação limpa para **Unity**, **Unreal Engine 5.9**, **Godot 4** ou **GameMaker**, respeitando exatamente o estilo que o usuário quer.
 
 ## Passo a Passo Obrigatório (Um Modelo por Vez)
-1. Leia `docs/GAME_INDEX.md` (`gameforge resume --json`) e verifique o status do Blender com `gameforge blender status --json` (ou tool MCP `blender_inspect_workspace`).
-2. **Pergunte a pasta do Blender se não estiver configurada:** se `needs_blender_path == true` ou `available == false`, pergunte claramente ao usuário em qual pasta o Blender está instalado e rode `gameforge blender configure --path "<pasta>" --export-format <glb|fbx|png_sprite>` + `gameforge mcp init --engine blender --client all --install-bridge`.
-3. **Pergunte qual modelo criar agora:** apresente a próxima etapa (`gameforge blender next --json`) e faça as perguntas de alinhamento visual (`gameforge hub questions asset`) sobre estilo, silhueta, cores, escala, animações e formato (`glb`/`fbx` para 3D ou `png_sprite` para 2D).
-4. **Documente antes de modelar:** crie ou atualize `docs/assets/<slug>.md` e gere o script Blender `bpy` com `gameforge blender create-script <slug> --title "<nome>" --preset <character|enemy|prop|weapon|building|environment|custom>` (ou tool MCP `blender_create_model_script`).
-5. **Execute no Blender e importe na engine:** rode `gameforge blender run-script assets/blender/scripts/<slug>.py` (ou enfileire via `blender_queue_editor_command` no Blender aberto) e depois importe automaticamente na engine com `gameforge blender import <slug>` (na Unity isso também dispara `refresh_assets` na ponte).
-6. **Valide visualmente com o criador:** peça para conferir escala, iluminação e visual na engine; registre o resultado em `docs/assets/<slug>.md` com `gameforge hub update asset <slug> --approved "..." --done "..." --todo "..."` (ou `--status done` se aprovado) e só então pergunte qual é o próximo modelo.
+1. **Contexto & Blender:** rode `gameforge resume --json` e `gameforge blender status --json` (ou `blender_inspect_workspace`). Se `needs_blender_path == true`, pergunte a pasta do Blender e rode `gameforge blender configure --path "<pasta>" --export-format <glb|fbx|png_sprite>` + `gameforge mcp init --engine blender --client all --install-bridge`.
+2. **Art Bible Primeiro:** se `art_bible_present == false`, alinhe com o usuário o estilo visual (`stylized`, `low-poly`, `hand-painted`, `realistic-pbr`, `ps1-retro`, `cel-shading`), paleta, câmera e poly budget, e crie `docs/assets/ART_BIBLE.md` com `gameforge blender art-bible` (ou `blender_init_art_bible`).
+3. **Escolha o Fluxo Certo com o Usuário (nunca fique em primitivas cruas):**
+   - `procedural` (`--mode procedural`): ideal para **armas, props, arquitetura, cenários modulares, veículos e personagens estilizados/low-poly** — sempre escreva geometria detalhada com `bmesh` + modificadores (`Bevel`, `Mirror`, `Subdivision`, `Solidify`) + shaders PBR procedurais (`Principled BSDF`, ruído, roughness, metallic, bump, emissão) + `Smart UV Project`.
+   - `hybrid` (`--mode hybrid --source-mesh <arquivo>`): ideal para **personagens orgânicos, rostos, criaturas e roupas complexas** — primeiro alinhe/aprove a referência visual (Concept Art frente/lado) com o usuário, obtenha a base mesh (Image-to-3D como Hunyuan3D/Tripo/Meshy/Trellis ou kitbash/Mixamo) e use o Blender do GameForge para acabamento profissional (escala real `1.80m`, pivô `Z=0`, limpeza de vértices, decimate no poly budget, UV, LODs, colisor e rig).
+   - `copilot` (`--mode copilot --reference-front <img1> --reference-side <img2>`): ideal quando o usuário quer esculpir/ajustar na mão dentro do Blender com gaiola de proporção real, planos de referência alinhados e inspeção ao vivo via ponte MCP (`inspect_mesh_qa`, `render_turnaround`).
+4. **Documente & Gere:** faça as perguntas de `gameforge hub questions asset`, crie o script com `gameforge blender create-script <slug> --preset <...> --mode <procedural|hybrid|copilot> --with-lods --with-collider` e personalize o código `bmesh`/PBR para bater exatamente com a descrição do usuário.
+5. **Execute & Faça o Loop Visual (Turnaround 4 Ângulos):** rode `gameforge blender run-script assets/blender/scripts/<slug>.py` (ou `gameforge blender preview <slug>`). **Inspecione visualmente** `assets/blender/previews/<slug>_front.png`, `_side.png`, `_back.png` e `_three_quarter.png` junto com o usuário e refine o script quantas rodadas forem necessárias até a silhueta, proporção e materiais ficarem exatamente como o usuário quer.
+6. **Gate de QA Técnico Obrigatório:** rode `gameforge blender qa <slug>` (ou `blender_inspect_asset_qa`). Corrija qualquer erro (`OVER_POLY_BUDGET`, `MISSING_UV`, `UNAPPLIED_SCALE`, `PIVOT_NOT_AT_Z0`) até `passed == true`.
+7. **Importe & Aprovado:** só após aprovação visual + QA `PASS`, rode `gameforge blender import <slug>`, valide na engine e registre em `docs/assets/<slug>.md` com `gameforge hub update asset <slug> --status done --approved "..."`.
 
-## Regra Anti-Amnésia
-- Todo asset criado ou alterado precisa constar em `docs/assets/<slug>.md` e aparecer em `docs/GAME_INDEX.md` (`gameforge hub sync`).
-- Nunca modele vários assets de uma vez sem validação visual do usuário.
+## Regras Inegociáveis de Qualidade
+- **Nunca entregue blockout de cubo/cilindro como modelo final.** Se o usuário pedir nível profissional, use `bmesh` + modificadores + PBR no `procedural` ou recomende explicitamente o fluxo `hybrid` (Referência -> Image-to-3D -> Acabamento no Blender) para orgânicos complexos.
+- **Sempre valide visualmente os 4 ângulos e rode `gameforge blender qa`** antes de importar na engine.
+- Todo asset criado ou refinado precisa constar em `docs/assets/<slug>.md` e aparecer em `docs/GAME_INDEX.md` (`gameforge hub sync`).
 """
 
 
 def build_skill_bundle() -> dict[str, str]:
-    """Constrói em memória os 11 skills raiz (`gameforge`, `gameforge-docs-hub`, `gameforge-mcp-engines`, `gameforge-blender-assets` + 7 fases) e os 19 papéis em `gameforge/agents/*.md`."""
+    """Constrói em memória os 11 skills raiz (`gameforge`, `gameforge-docs-hub`, `gameforge-mcp-engines`, `gameforge-blender-assets` + 7 fases) e os 21 papéis em `gameforge/agents/*.md`."""
     bundle: dict[str, str] = {
         "gameforge/SKILL.md": _render_orchestrator_skill(),
         "gameforge-docs-hub/SKILL.md": _render_docs_hub_skill(),

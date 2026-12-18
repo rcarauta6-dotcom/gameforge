@@ -1,4 +1,4 @@
-"""Testes unitários do catálogo de 19 agentes em 3 Tiers (T002)."""
+"""Testes unitários do catálogo de 21 agentes (2D e 3D) em 3 Tiers."""
 
 from __future__ import annotations
 
@@ -15,16 +15,19 @@ from gameforge.errors import InvalidPhaseError
 
 
 class TestAgentsRegistry(unittest.TestCase):
-    def test_catalog_contains_19_agents_across_3_tiers(self) -> None:
+    def test_catalog_contains_21_agents_across_3_tiers(self) -> None:
         all_agents = list_agents()
-        self.assertEqual(len(all_agents), 19)
+        self.assertEqual(len(all_agents), 21)
 
         tier1 = list_agents(tier=1)
         tier2 = list_agents(tier=2)
         tier3 = list_agents(tier=3)
         self.assertEqual(len(tier1), 3)
         self.assertEqual(len(tier2), 7)
-        self.assertEqual(len(tier3), 9)
+        self.assertEqual(len(tier3), 11)
+        tier3_ids = {a["id"] for a in tier3}
+        self.assertIn("3d-modeler", tier3_ids)
+        self.assertIn("3d-rigger", tier3_ids)
 
         for agent in all_agents:
             self.assertTrue(agent["id"])

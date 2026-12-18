@@ -94,11 +94,12 @@ DOC_CATEGORIES: tuple[CategorySpec, ...] = (
         label_ptbr="Asset / Modelo",
         plural_ptbr="Assets & Modelos (Blender / 2D / 3D)",
         discovery_questions=(
-            "Qual modelo ou asset visual vamos criar (personagem, inimigo, cenário, prop, arma, sprite) e qual estilo visual (low-poly, estilizado, pixel art, cel-shading)?",
-            "Quais proporções, silhueta, paleta de cores, materiais e detalhes visuais deixam esse modelo bonito e legível na câmera do jogo?",
-            "Este modelo precisa de rigging/esqueleto, animações (idle, andar, atacar, pular) ou malha de colisão simplificada?",
-            "Em qual formato vamos exportar do Blender (`.glb`, `.fbx`, `.obj` ou sprite 2D `.png` renderizado) e em qual pasta da engine será importado?",
-            "Como vamos validar visualmente dentro da engine (escala comparada ao jogador, pivô/origem, iluminação e acabamento) antes de aprovar?",
+            "Qual modelo ou asset visual vamos criar (personagem, inimigo, cenário, prop, arma, sprite) e qual estilo na Art Bible (`low-poly`, `stylized`, `hand-painted`, `realistic-pbr`, `ps1-retro`, `cel-shading`)?",
+            "Qual modo de produção faz mais sentido para este asset: `procedural` (bmesh + modificadores + PBR no Blender — ótimo para armas, props, cenários e estilizado), `hybrid` (Concept Art -> Image-to-3D/base mesh -> limpeza, LOD, UV e rig no Blender — ideal para personagens orgânicos) ou `copilot` (blockout + planos de referência no Blender para o usuário esculpir/editar com guia da IA)?",
+            "Quais referências visuais (frente/lado), proporções reais em metros (ex.: herói 1.80m), silhueta, paleta de cores e acabamento PBR (metálico, rugoso, emissivo, desgaste) definem exatamente o resultado que o usuário quer?",
+            "Qual orçamento de triângulos (poly budget), necessidade de LODs (`LOD0/LOD1/LOD2`), colisor simplificado e rigging/animações (`idle`, `walk`, `attack`, compatível com Unity Humanoid / Unreal Mannequin / Mixamo)?",
+            "Em qual formato vamos exportar do Blender (`.glb`, `.fbx`, `.obj` ou sprite 2D `.png`) e em qual pasta da engine será importado?",
+            "Como vamos validar antes de aprovar: revisão visual pelo turnaround de 4 ângulos (`front/side/back/3/4`) + relatório de QA técnico (`gameforge blender qa`) + checagem de escala e iluminação dentro da engine?",
         ),
     ),
     CategorySpec(
@@ -665,6 +666,8 @@ def list_hub_docs(project_root: Path, *, category: str | None = None) -> list[di
         for md_file in sorted(folder_abs.glob("*.md")):
             if spec.id == "story" and md_file.name == "historia.md":
                 continue
+            if spec.id == "asset" and md_file.name.upper() == "ART_BIBLE.MD":
+                continue
             slug = md_file.stem
             key = f"{spec.id}:{slug}"
             if key not in by_key:
@@ -730,14 +733,16 @@ def _detect_mcp_summary(project_root: Path, state: ProjectState) -> str:
     return "Opcional (suporte nativo a Unity, Unreal 5.9, Godot 4, GameMaker e Blender via `gameforge mcp init`)"
 
 
-def _detect_blender_summary(state: ProjectState) -> str:
+def _detect_blender_summary(project_root: Path, state: ProjectState) -> str:
     cfg = state.blender_config or {}
     exe = cfg.get("executable_path") or cfg.get("blender_dir")
+    art_bible_present = (project_root / "docs" / "assets" / "ART_BIBLE.md").is_file()
+    bible_tag = " | Art Bible: OK (`docs/assets/ART_BIBLE.md`)" if art_bible_present else " | Art Bible: pendente (`gameforge blender art-bible`)"
     if exe:
         fmt = cfg.get("export_format", "glb")
         imp = cfg.get("engine_import_dir", "assets/models")
-        return f"Configurado (`{exe}` | formato: `{fmt}` -> `{imp}`)"
-    return "Não configurado (informe a pasta com `gameforge blender configure --path \"<pasta>\"`)"
+        return f"Configurado (`{exe}` | formato: `{fmt}` -> `{imp}`{bible_tag})"
+    return f"Não configurado (informe a pasta com `gameforge blender configure --path \"<pasta>\"`{bible_tag})"
 
 
 def sync_game_index(project_root: Path, *, max_lines: int = DEFAULT_INDEX_MAX_LINES) -> dict[str, Any]:
@@ -771,7 +776,7 @@ def sync_game_index(project_root: Path, *, max_lines: int = DEFAULT_INDEX_MAX_LI
         "",
         "## 1. Resumo & Ponto de Retomada (Leia Primeiro)",
         f"- **Engine:** `{state.selected_engine or 'não definida'}` | **MCP:** {_detect_mcp_summary(project_root, state)}",
-        f"- **Blender:** {_detect_blender_summary(state)}",
+        f"- **Blender:** {_detect_blender_summary(project_root, state)}",
         f"- **Fase atual:** {phase_label} (`{state.phase_status}`) | **Último checkpoint:** `{state.last_checkpoint_id or 'nenhum'}`",
         f"- **Onde paramos:** {resume_focus}",
         f"- **História & Ideias:** [`docs/story/historia.md`](story/historia.md) — {story_synopsis}",

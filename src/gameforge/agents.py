@@ -1,4 +1,4 @@
-"""Catálogo declarativo da hierarquia de 19 agentes de estúdio em 3 Tiers (T004)."""
+"""Catálogo declarativo da hierarquia de 21 agentes de estúdio em 3 Tiers (2D e 3D)."""
 
 from __future__ import annotations
 
@@ -133,11 +133,11 @@ AGENTS_CATALOG: tuple[AgentDefinition, ...] = (
         phases=("design", "art_audio"),
         required_inputs=("docs/game/game-brief.md", "docs/game/gdd.md"),
         produced_outputs=("docs/game/art-audio-plan.md",),
-        summary_ptbr="Define o estilo visual 2D, paleta de cores, legibilidade e pipeline de importação de arte.",
+        summary_ptbr="Define a Art Bible, estilo visual 2D/3D, paleta, proporções, PBR e pipeline de importação de arte.",
         responsibilities=(
-            "Estabelecer paleta, proporções e contraste para que perigos e cenários sejam claros.",
-            "Organizar a lista enxuta de assets 2D e suas convenções de pasta no `art-audio-plan.md`.",
-            "Garantir coerência visual entre UI, sprites e animações.",
+            "Estabelecer Art Bible (estilo, paleta, orçamento de polígonos, texel density e contraste) antes de produzir assets.",
+            "Organizar a lista de assets 2D/3D e suas convenções de pasta/escala no `art-audio-plan.md` e `docs/assets/ART_BIBLE.md`.",
+            "Revisar visualmente turnarounds 4 ângulos e garantir coerência entre UI, sprites, modelos 3D e animações.",
         ),
     ),
     AgentDefinition(
@@ -204,7 +204,7 @@ AGENTS_CATALOG: tuple[AgentDefinition, ...] = (
             "Documentar changelog v1.0 e plano simples de suporte pós-lançamento.",
         ),
     ),
-    # ─── Tier 3: Especialistas 2D essenciais (9) ─────────────────────────────
+    # ─── Tier 3: Especialistas 2D/3D essenciais (11) ─────────────────────────
     AgentDefinition(
         id="gameplay-programmer",
         display_name="Gameplay Programmer",
@@ -286,6 +286,38 @@ AGENTS_CATALOG: tuple[AgentDefinition, ...] = (
         ),
     ),
     AgentDefinition(
+        id="3d-modeler",
+        display_name="3D Modeler & Technical Artist",
+        tier=3,
+        reports_to="art-director",
+        escalation_director="creative-director",
+        phases=("art_audio",),
+        required_inputs=("docs/game/art-audio-plan.md", "docs/assets/ART_BIBLE.md"),
+        produced_outputs=("docs/assets/ART_BIBLE.md", "docs/game/art-audio-plan.md"),
+        summary_ptbr="Modela e finaliza assets 3D no Blender (bmesh, PBR, UV, LODs, colisor, turnaround e acabamento de base meshes/Image-to-3D).",
+        responsibilities=(
+            "Produzir modelos 3D profissionais no Blender usando bmesh, modificadores, shaders PBR e UV limpo (ou finalizar base meshes Image-to-3D).",
+            "Garantir escala real (1m), pivô nos pés (Z=0), orçamento de triângulos (poly budget), LODs e malhas de colisão.",
+            "Renderizar turnarounds de 4 ângulos e rodar `gameforge blender qa` antes de importar qualquer modelo na engine.",
+        ),
+    ),
+    AgentDefinition(
+        id="3d-rigger",
+        display_name="3D Rigger & Animator",
+        tier=3,
+        reports_to="art-director",
+        escalation_director="creative-director",
+        phases=("art_audio",),
+        required_inputs=("docs/game/art-audio-plan.md", "docs/assets/ART_BIBLE.md"),
+        produced_outputs=("docs/game/art-audio-plan.md",),
+        summary_ptbr="Prepara esqueletos/armatures (Rigify/Mixamo/Humanoid), skinning e animações 3D prontas para Unity, Unreal e Godot.",
+        responsibilities=(
+            "Configurar armatures compatíveis com o alvo (Unity Humanoid, Unreal Mannequin ou Godot Skeleton3D) e pesos limpos.",
+            "Validar ciclos essenciais (idle, walk, run, jump, attack) sem deformações quebradas e com root motion consistente.",
+            "Exportar malha + rig + animações em `.glb` ou `.fbx` respeitando orientação de eixos da engine.",
+        ),
+    ),
+    AgentDefinition(
         id="animator",
         display_name="Animator",
         tier=3,
@@ -294,11 +326,11 @@ AGENTS_CATALOG: tuple[AgentDefinition, ...] = (
         phases=("art_audio",),
         required_inputs=("docs/game/art-audio-plan.md",),
         produced_outputs=("docs/game/art-audio-plan.md",),
-        summary_ptbr="Cria ciclos de animação 2D (parado, andando, pulando, ataque) e efeitos de partículas.",
+        summary_ptbr="Cria ciclos de animação 2D/3D (parado, andando, pulando, ataque) e efeitos de partículas.",
         responsibilities=(
-            "Montar spritesheets enxutos e fluidos para os estados principais dos personagens.",
+            "Montar spritesheets ou clipes de animação fluidos para os estados principais dos personagens.",
             "Adicionar transições visuais e partículas que elevem o 'game feel' do jogo.",
-            "Garantir que quadros de colisão e animação permaneçam sincronizados.",
+            "Garantir que quadros de colisão, timing de impacto e animação permaneçam sincronizados.",
         ),
     ),
     AgentDefinition(
@@ -360,7 +392,7 @@ def get_agent(agent_id: str) -> AgentDefinition:
         valid = ", ".join(AGENT_BY_ID.keys())
         raise InvalidPhaseError(
             f"Agente desconhecido: `{agent_id}`.",
-            suggestion=f"Use `gameforge agents list` para consultar os 19 agentes válidos ({valid}).",
+            suggestion=f"Use `gameforge agents list` para consultar os {len(AGENTS_CATALOG)} agentes válidos ({valid}).",
         )
     return agent
 
@@ -462,10 +494,10 @@ def render_agents_help(*, phase: str | None = None) -> str:
     tier_titles = {
         1: "Tier 1 — Diretores (definem o rumo e desempatam decisões importantes)",
         2: "Tier 2 — Líderes de Departamento (cuidam de cada área do jogo)",
-        3: "Tier 3 — Especialistas 2D (colocam a mão na massa em código, arte, som e testes)",
+        3: "Tier 3 — Especialistas 2D/3D (colocam a mão na massa em código, arte, modelagem 3D, som e testes)",
     }
     lines = [
-        "Catálogo de Agentes do Estúdio GameForge (19 papéis em 3 Tiers)",
+        f"Catálogo de Agentes do Estúdio GameForge ({len(AGENTS_CATALOG)} papéis em 3 Tiers)",
         "Você não precisa memorizar quem chamar: cada comando de fase ativa só os agentes certos!",
         "",
     ]

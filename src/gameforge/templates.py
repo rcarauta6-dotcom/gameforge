@@ -162,10 +162,10 @@ Gerado por GameForge (Fase 3 — Lead Programmer + Gameplay Programmer) em {time
         artifact_type="art-audio-plan",
         phase="art_audio",
         default_path="docs/game/art-audio-plan.md",
-        description="Plano de assets 2D, efeitos sonoros, trilha e pipeline de importação no projeto.",
+        description="Plano de assets 2D/3D (incluindo Art Bible, PBR, poly budget e Blender), efeitos sonoros, trilha e pipeline de importação.",
         required_sections=(
-            SectionSpec("Estilo Visual", ("estilo visual", "direcao visual", "paleta")),
-            SectionSpec("Lista de Assets 2D", ("lista de assets 2d", "assets 2d", "sprites e cenarios")),
+            SectionSpec("Estilo Visual", ("estilo visual", "direcao visual", "paleta", "art bible")),
+            SectionSpec("Lista de Assets 2D", ("lista de assets 2d", "lista de assets 2d/3d", "lista de assets", "assets 2d", "sprites e cenarios")),
             SectionSpec("Lista de Áudio e Trilha", ("lista de audio e trilha", "audio e trilha", "assets de audio")),
             SectionSpec("Pipeline de Importação", ("pipeline de importacao", "importacao", "organizacao de pastas")),
         ),
@@ -175,13 +175,13 @@ Gerado por GameForge (Fase 3 — Lead Programmer + Gameplay Programmer) em {time
 
 ## 1. Estilo Visual
 
-TODO: Resuma escala de sprites, paleta e padrão de animação 2D.
+TODO: Resuma estilo (2D ou 3D: low-poly, stylized, hand-painted, realistic-pbr, pixel art), paleta, escala real (`1m`), poly budget e link para `docs/assets/ART_BIBLE.md`.
 
-## 2. Lista de Assets 2D
+## 2. Lista de Assets 2D/3D
 
-| Asset | Tipo | Dimensão | Origem (procedural/gratuito/prompt) | Status |
-|-------|------|----------|-------------------------------------|--------|
-| TODO: personagem-principal | sprite | 32x32 | procedural | pendente |
+| Asset | Tipo | Dimensão / Poly Budget | Fluxo (`procedural`/`hybrid`/`copilot`/2D) | Status |
+|-------|------|------------------------|--------------------------------------------|--------|
+| TODO: personagem-principal | character | 1.8m / <= 15k tris (ou 32x32) | hybrid (Image-to-3D + Blender) ou procedural | pendente |
 
 ## 3. Lista de Áudio e Trilha
 
@@ -191,10 +191,10 @@ TODO: Resuma escala de sprites, paleta e padrão de animação 2D.
 
 ## 4. Pipeline de Importação
 
-TODO: Pastas onde os assets são salvos e convenções de nomenclatura na engine escolhida.
+TODO: Pastas onde os assets são salvos, formato (`.glb`/`.fbx`/`.png`), revisão de turnaround 4 ângulos e QA técnico (`gameforge blender qa`) antes de importar na engine.
 
 ---
-Gerado por GameForge (Fase 4 — Art Director, 2D Artist, Sound Designer) em {timestamp}
+Gerado por GameForge (Fase 4 — Art Director, 3D Modeler, 2D Artist, Sound Designer) em {timestamp}
 """,
     ),
     TemplateSpec(

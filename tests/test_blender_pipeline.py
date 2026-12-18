@@ -11,14 +11,20 @@ import unittest
 from pathlib import Path
 
 from gameforge.blender_pipeline import (
+    ART_BIBLE_REL_PATH,
     configure_blender,
+    evaluate_mesh_qa_report,
     generate_blender_model_script,
+    generate_turnaround_preview,
     get_asset_orchestration_plan,
     get_blender_status,
     import_asset_to_engine,
+    init_art_bible,
+    inspect_asset_qa,
     install_blender_bridge,
     run_blender_script,
 )
+from gameforge.errors import InvalidPhaseError
 from gameforge.docs_hub import GAME_INDEX_REL_PATH, get_discovery_questions, list_hub_docs
 from gameforge.engine_advisor import select_engine
 from gameforge.mcp_server import GameForgeMcpServer, init_mcp_config
@@ -240,6 +246,230 @@ class TestBlenderPipeline(unittest.TestCase):
             self.assertFalse(r_q["result"]["isError"])
             q_data = json.loads(r_q["result"]["content"][0]["text"])
             self.assertTrue((root / q_data["inbox_path"]).is_file())
+
+    def test_art_bible_workflow_modes_turnaround_and_mesh_qa_gate(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            base = Path(tmp)
+            blender_dir = base / "blender-4.4"
+            _create_fake_blender_in_dir(blender_dir)
+
+            root = base / "rpg-3d-pro"
+            root.mkdir()
+            init_project(root, "rpg-3d-pro")
+            select_engine(root, "unreal-5.9")
+            configure_blender(root, blender_path=str(blender_dir), export_format="glb")
+
+            # 1. Art Bible criada e registrada sem poluir contagem de asset_docs
+            ab = init_art_bible(
+                root,
+                style="stylized",
+                camera="3rd-person",
+                default_workflow="hybrid",
+                primary_color="#3b82f6",
+                accent_color="#f59e0b",
+            )
+            self.assertEqual(ab["path"], ART_BIBLE_REL_PATH)
+            self.assertTrue((root / ART_BIBLE_REL_PATH).is_file())
+            self.assertIn("UCX_", (root / ART_BIBLE_REL_PATH).read_text(encoding="utf-8"))
+            st = get_blender_status(root)
+            self.assertTrue(st["art_bible_present"])
+            self.assertEqual(st["asset_docs_count"], 0)
+
+            # 2. Modo procedural avançado (bmesh + PBR + UV + LODs + UCX collider + turnaround + QA)
+            sc_proc = generate_blender_model_script(
+                root,
+                "espada-runica",
+                title="Espada Rúnica",
+                preset="weapon",
+                workflow_mode="procedural",
+                with_lods=True,
+                with_collider=True,
+                poly_budget=3500,
+            )
+            proc_code = (root / sc_proc["script_path"]).read_text(encoding="utf-8")
+            self.assertIn("import bmesh", proc_code)
+            self.assertIn("make_pbr_material", proc_code)
+            self.assertIn("ensure_uv_unwrap", proc_code)
+            self.assertIn("generate_lods_and_collider", proc_code)
+            self.assertIn('COLLIDER_PREFIX = "UCX_"', proc_code)
+            self.assertIn("render_turnaround_views", proc_code)
+            self.assertIn("write_mesh_qa_report", proc_code)
+
+            # 3. Modo hybrid exige --source-mesh e gera script de limpeza/decimate/normalização
+            with self.assertRaises(InvalidPhaseError):
+                generate_blender_model_script(root, "chefe-falha", workflow_mode="hybrid")
+
+            sc_hyb = generate_blender_model_script(
+                root,
+                "chefe-dragao",
+                title="Chefe Dragão",
+                preset="enemy",
+                workflow_mode="hybrid",
+                source_mesh="assets/blender/references/dragao_raw.glb",
+                target_height=3.2,
+                poly_budget=12000,
+                with_lods=True,
+            )
+            hyb_code = (root / sc_hyb["script_path"]).read_text(encoding="utf-8")
+            self.assertIn("remove_doubles", hyb_code)
+            self.assertIn("GF_AutoBudgetDecimate", hyb_code)
+            self.assertIn("dragao_raw.glb", hyb_code)
+
+            # 4. Modo copilot gera gaiola de proporção e referências Front/Side
+            sc_cop = generate_blender_model_script(
+                root,
+                "armadura-real",
+                title="Armadura Real",
+                preset="character",
+                workflow_mode="copilot",
+                reference_front="assets/blender/references/armadura_front.png",
+                reference_side="assets/blender/references/armadura_side.png",
+                target_height=1.85,
+            )
+            cop_code = (root / sc_cop["script_path"]).read_text(encoding="utf-8")
+            self.assertIn("GF_ReferenceCage_1.85m", cop_code)
+            self.assertIn("Ref_Front", cop_code)
+            self.assertIn("Ref_Side", cop_code)
+
+            # 5. Preview turnaround gera script de 4 vistas
+            prev = generate_turnaround_preview(root, "espada-runica", run_now=False)
+            self.assertTrue((root / prev["preview_script_path"]).is_file())
+            self.assertEqual(len(prev["expected_previews"]), 4)
+
+            # 6. Avaliação determinística de QA técnico (PASS e FAIL)
+            qa_pass = evaluate_mesh_qa_report(
+                {
+                    "object_count": 3,
+                    "triangle_count": 1850,
+                    "vertex_count": 1020,
+                    "polygon_count": 920,
+                    "ngon_count": 0,
+                    "non_manifold_edges": 0,
+                    "has_uv_map": True,
+                    "unapplied_scale_objects": [],
+                    "pivot_min_z": 0.0,
+                    "pivot_at_ground_z0": True,
+                    "dimensions_meters": {"x": 0.3, "y": 0.1, "z": 1.05},
+                    "material_count": 3,
+                    "poly_budget": 3500,
+                }
+            )
+            self.assertTrue(qa_pass["passed"])
+            self.assertEqual(qa_pass["score"], 100)
+
+            qa_fail = evaluate_mesh_qa_report(
+                {
+                    "object_count": 1,
+                    "triangle_count": 45000,
+                    "vertex_count": 25000,
+                    "polygon_count": 22000,
+                    "ngon_count": 3000,
+                    "non_manifold_edges": 12,
+                    "has_uv_map": False,
+                    "unapplied_scale_objects": ["Sword_Bad"],
+                    "pivot_min_z": -0.45,
+                    "pivot_at_ground_z0": False,
+                    "material_count": 0,
+                    "poly_budget": 4000,
+                }
+            )
+            self.assertFalse(qa_fail["passed"])
+            codes = {i["code"] for i in qa_fail["issues"]}
+            self.assertEqual(codes, {"OVER_POLY_BUDGET", "MISSING_UV", "UNAPPLIED_SCALE", "PIVOT_NOT_AT_Z0"})
+
+            # 7. inspect_asset_qa lê JSON gravado e atualiza docs/assets/<slug>.md
+            report_abs = root / "assets" / "blender" / "reports" / "espada-runica_qa.json"
+            report_abs.parent.mkdir(parents=True, exist_ok=True)
+            report_abs.write_text(
+                json.dumps(
+                    {
+                        "object_count": 4,
+                        "triangle_count": 2100,
+                        "vertex_count": 1150,
+                        "polygon_count": 1050,
+                        "ngon_count": 0,
+                        "non_manifold_edges": 0,
+                        "has_uv_map": True,
+                        "unapplied_scale_objects": [],
+                        "pivot_min_z": 0.0,
+                        "pivot_at_ground_z0": True,
+                        "dimensions_meters": {"x": 0.32, "y": 0.09, "z": 1.05},
+                        "material_count": 4,
+                        "poly_budget": 3500,
+                    }
+                ),
+                encoding="utf-8",
+            )
+            qa_insp = inspect_asset_qa(root, "espada-runica", preset="weapon")
+            self.assertTrue(qa_insp["passed"])
+            self.assertIn("QA técnico aprovado", (root / "docs" / "assets" / "espada-runica.md").read_text(encoding="utf-8"))
+
+            # 8. Novas tools MCP: blender_init_art_bible, blender_render_turnaround, blender_inspect_asset_qa
+            server = GameForgeMcpServer(root, engine="blender")
+            r_qa = server.handle_request(
+                {
+                    "jsonrpc": "2.0",
+                    "id": 10,
+                    "method": "tools/call",
+                    "params": {"name": "blender_inspect_asset_qa", "arguments": {"slug": "espada-runica", "preset": "weapon"}},
+                }
+            )
+            assert r_qa is not None
+            self.assertFalse(r_qa["result"]["isError"])
+            self.assertTrue(json.loads(r_qa["result"]["content"][0]["text"])["passed"])
+
+    def test_all_generated_blender_scripts_parse_as_valid_python(self) -> None:
+        import ast
+        from gameforge.blender_pipeline import (
+            MODEL_PRESETS,
+            SUPPORTED_EXPORT_FORMATS,
+            build_blender_bridge_script,
+        )
+
+        # Bridge script deve ser Python sintaticamente válido
+        ast.parse(build_blender_bridge_script())
+
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            init_project(root, "syntax-check-3d")
+            select_engine(root, "unity")
+
+            # Testa todos os presets em modo procedural + todos os formatos de exportação
+            for idx, preset in enumerate(MODEL_PRESETS):
+                fmt = SUPPORTED_EXPORT_FORMATS[idx % len(SUPPORTED_EXPORT_FORMATS)]
+                sc = generate_blender_model_script(
+                    root,
+                    f"asset-{preset}",
+                    preset=preset,
+                    workflow_mode="procedural",
+                    export_format=fmt,
+                    with_lods=True,
+                    with_collider=True,
+                )
+                ast.parse((root / sc["script_path"]).read_text(encoding="utf-8"))
+
+            # Testa hybrid e copilot + preview script
+            sc_h = generate_blender_model_script(
+                root,
+                "asset-hybrid",
+                preset="character",
+                workflow_mode="hybrid",
+                source_mesh="assets/blender/references/base.glb",
+            )
+            ast.parse((root / sc_h["script_path"]).read_text(encoding="utf-8"))
+
+            sc_c = generate_blender_model_script(
+                root,
+                "asset-copilot",
+                preset="character",
+                workflow_mode="copilot",
+                reference_front="assets/blender/references/f.png",
+                reference_side="assets/blender/references/s.png",
+            )
+            ast.parse((root / sc_c["script_path"]).read_text(encoding="utf-8"))
+
+            prev = generate_turnaround_preview(root, "asset-character", run_now=False)
+            ast.parse((root / prev["preview_script_path"]).read_text(encoding="utf-8"))
 
 
 if __name__ == "__main__":
